@@ -38,11 +38,11 @@ endSubroutine:
 beginSubroutine: s32'Wakeup_Init'
     storeValue: Mem(ActReg6), Val(1)
     enableSuperArmor: 1
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOperation: (IS_GREATER_OR_EQUAL), Mem(ActionTime), Val(20)
             storeValue: Mem(ActReg6), Val(0)
             enableSuperArmor: 0
-            clearUpon: (FRAME_STEP)
+            clearUpon: (IDLING)
         endIf: 
     endUpon: 
 endSubroutine: 
@@ -156,21 +156,21 @@ beginSubroutine: s32'MobInit'
     storeValue: Mem(ActReg5), Val(0)
     storeValue: Mem(ActReg6), Val(0)
     storeValue: Mem(ActReg7), Val(0)
-    Unknown310: 13, 32, 2, 104, 0, 500000
-    Unknown310: 12, 32, 2, 109, 0, 10000
-    ifOperation: (PERCENT), Val(25), Val(100)
-        Unknown2835: 32, 999, 3
-    endIf: 
-    endIf: 
-    endIf: 
-    if: Mem(TrialExVal3)
-        Unknown310: 13, 33, 2, 104, 0, 500000
-        Unknown310: 12, 33, 2, 109, 0, 10000
-        ifOperation: (PERCENT), Val(25), Val(100)
-            Unknown2835: 33, 999, 3
+    objectIfOperation: (IS_LESSER_OR_EQUAL), 32, Mem(EnemyFrontDistance), Val(500000)
+        objectIfOperation: (IS_GREATER_OR_EQUAL), 32, Mem(Tension), Val(10000)
+            ifOperation: (PERCENT), Val(25), Val(100)
+                Unknown2835: 32, 999, 3
+            endIf: 
         endIf: 
     endIf: 
-    endIf: 
+    if: Mem(TrialExVal3)
+        objectIfOperation: (IS_LESSER_OR_EQUAL), 33, Mem(EnemyFrontDistance), Val(500000)
+            objectIfOperation: (IS_GREATER_OR_EQUAL), 33, Mem(Tension), Val(10000)
+                ifOperation: (PERCENT), Val(25), Val(100)
+                    Unknown2835: 33, 999, 3
+                endIf: 
+            endIf: 
+        endIf: 
     endIf: 
 endSubroutine: 
 
@@ -197,7 +197,7 @@ beginSubroutine: s32'SlimeInit'
         setPushboxWidth: 62500
         setPushboxHeight: 160000
     endElse: 
-    upon: 11
+    upon: (RECEIVE_ATTACK)
         modifyVar: (ADD), Mem(ObjReg0), Val(-1)
     endUpon: 
 endSubroutine: 
@@ -8509,10 +8509,10 @@ endSubroutine:
 
 beginState: s32'egn_Circle'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setObjectWidth: 600
         setObjectHeight: 600
         setObjectDepth: 400
@@ -8525,22 +8525,22 @@ beginState: s32'egn_Circle'
         endUpon: 
     endUpon: 
     sprite: s32'null', 300
-    Unknown1950: 0x7270675F636D6E5F4D435F6C6F6F705F50430000000000000000000000000000
+    Unknown1950: s32'rpg_cmn_MC_loop_PC'
     privateSE: s32'SE_RPG_EGN_MagicCircle'
     beginLabel: s32'End'
     sprite: s32'null', 60
-    Unknown1950: 0x7270675F636D6E5F4D435F656E645F5043000000000000000000000000000000
-    linkObjectPosition: 0
-    setLinkObjectDestroyOnStateChange: 0
-    stopLinkObject: 0
+    Unknown1950: s32'rpg_cmn_MC_end_PC'
+    linkObjectPosition: (NULL)
+    setLinkObjectDestroyOnStateChange: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'egn_Circle90'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setObjectSize: 600
         setObjectDepth: 300
         setAngleY: 58800
@@ -8554,22 +8554,22 @@ beginState: s32'egn_Circle90'
         endUpon: 
     endUpon: 
     sprite: s32'null', 300
-    Unknown1950: 0x7270675F636D6E5F4D435F6C6F6F705F50430000000000000000000000000000
+    Unknown1950: s32'rpg_cmn_MC_loop_PC'
     privateSE: s32'SE_RPG_EGN_MagicCircle'
     beginLabel: s32'End'
     sprite: s32'null', 60
-    Unknown1950: 0x7270675F636D6E5F4D435F656E645F5043000000000000000000000000000000
-    linkObjectPosition: 0
-    setLinkObjectDestroyOnStateChange: 0
-    stopLinkObject: 0
+    Unknown1950: s32'rpg_cmn_MC_end_PC'
+    linkObjectPosition: (NULL)
+    setLinkObjectDestroyOnStateChange: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'egn_Circle90_Ang'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setObjectSize: 600
         setObjectDepth: 300
         setAngleY: 58800
@@ -8583,22 +8583,22 @@ beginState: s32'egn_Circle90_Ang'
         endUpon: 
     endUpon: 
     sprite: s32'null', 300
-    Unknown1950: 0x7270675F636D6E5F4D435F6C6F6F705F50430000000000000000000000000000
+    Unknown1950: s32'rpg_cmn_MC_loop_PC'
     privateSE: s32'SE_RPG_EGN_MagicCircle'
     beginLabel: s32'End'
     sprite: s32'null', 60
-    Unknown1950: 0x7270675F636D6E5F4D435F656E645F5043000000000000000000000000000000
-    linkObjectPosition: 0
-    setLinkObjectDestroyOnStateChange: 0
-    stopLinkObject: 0
+    Unknown1950: s32'rpg_cmn_MC_end_PC'
+    linkObjectPosition: (NULL)
+    setLinkObjectDestroyOnStateChange: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'egn_Circle180'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setAngleX: 336000
         setObjectWidth: 600
         setObjectHeight: 600
@@ -8612,22 +8612,22 @@ beginState: s32'egn_Circle180'
         endUpon: 
     endUpon: 
     sprite: s32'null', 300
-    Unknown1950: 0x7270675F636D6E5F4D435F6C6F6F700000000000000000000000000000000000
+    Unknown1950: s32'rpg_cmn_MC_loop'
     privateSE: s32'SE_RPG_EGN_MagicCircle'
     beginLabel: s32'End'
     sprite: s32'null', 60
-    Unknown1950: 0x7270675F636D6E5F4D435F656E64000000000000000000000000000000000000
-    linkObjectPosition: 0
-    setLinkObjectDestroyOnStateChange: 0
-    stopLinkObject: 0
+    Unknown1950: s32'rpg_cmn_MC_end'
+    linkObjectPosition: (NULL)
+    setLinkObjectDestroyOnStateChange: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'egn_Circle45'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         callSubroutine: s32'Func_Color_LinkParticle'
         setObjectSize: 600
         setAngle: 45000
@@ -8639,23 +8639,23 @@ beginState: s32'egn_Circle45'
         endUpon: 
     endUpon: 
     sprite: s32'null', 300
-    Unknown1950: 0x7270675F636D6E5F4D435F6C6F6F705F50430000000000000000000000000000
+    Unknown1950: s32'rpg_cmn_MC_loop_PC'
     privateSE: s32'SE_RPG_EGN_MagicCircle'
     beginLabel: s32'End'
     sprite: s32'null', 60
-    Unknown1950: 0x7270675F636D6E5F4D435F656E645F5043000000000000000000000000000000
-    linkObjectPosition: 0
-    setLinkObjectDestroyOnStateChange: 0
-    stopLinkObject: 0
+    Unknown1950: s32'rpg_cmn_MC_end_PC'
+    linkObjectPosition: (NULL)
+    setLinkObjectDestroyOnStateChange: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'ims_206_Eff'
     upon: (IMMEDIATE)
-        linkObjectSize: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        setLinkObjectDestroyOnStateChange: 2
-        setLinkObjectDestroyOnDamage: 2
+        linkObjectSize: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        setLinkObjectDestroyOnDamage: (PARENT)
     endUpon: 
     sprite: s32'null', 3
     linkParticle: s32'ims_206_slash01'
@@ -8667,11 +8667,11 @@ endState:
 
 beginState: s32'ims_400_Eff'
     upon: (IMMEDIATE)
-        linkObjectSize: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        setLinkObjectDestroyOnStateChange: 2
-        setLinkObjectDestroyOnDamage: 2
+        linkObjectSize: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        setLinkObjectDestroyOnDamage: (PARENT)
     endUpon: 
     sprite: s32'null', 3
     linkParticle: s32'ims_400_slash01'
@@ -8683,11 +8683,11 @@ endState:
 
 beginState: s32'ims_401_Eff'
     upon: (IMMEDIATE)
-        linkObjectSize: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        setLinkObjectDestroyOnStateChange: 2
-        setLinkObjectDestroyOnDamage: 2
+        linkObjectSize: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        setLinkObjectDestroyOnDamage: (PARENT)
     endUpon: 
     sprite: s32'null', 3
     linkParticle: s32'ims_401_slash01'
@@ -8699,11 +8699,11 @@ endState:
 
 beginState: s32'ims_402_Eff'
     upon: (IMMEDIATE)
-        linkObjectSize: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        setLinkObjectDestroyOnStateChange: 2
-        setLinkObjectDestroyOnDamage: 3
+        linkObjectSize: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        setLinkObjectDestroyOnDamage: (PLAYER)
         upon: (SIGNAL_NAME)
             checkSignalName: s32'ims_402_Eff_End'
             if: Mem(Tmp)
@@ -8723,16 +8723,16 @@ endState:
 
 beginState: s32'iml_402_Thrust'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 3
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         flipDirection: 
-        upon: (SIGNAL_A)
+        upon: (SIGNAL0)
             createObject: s32'iml_402_Thrust02', (PLAYER)
         endUpon: 
-        upon: 24
+        upon: (SIGNAL1)
             createObject: s32'iml_402_Thrust03', (PLAYER)
         endUpon: 
     endUpon: 
@@ -8742,11 +8742,11 @@ endState:
 
 beginState: s32'iml_402_Thrust01'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 3
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 3
     linkParticle: s32'iml_402_thrust01'
@@ -8760,11 +8760,11 @@ endState:
 
 beginState: s32'iml_402_Thrust02'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 3
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         addPositionX: -186989
         addPositionY: 304113
         Unknown1727: 73327
@@ -8774,16 +8774,16 @@ beginState: s32'iml_402_Thrust02'
     linkParticle: s32'iml_402_thrust03'
     createParticleWithArg2: s32'iml_402_nokosi01', (PLAYER)
     sprite: s32'null', 10
-    linkObjectPosition: 0
+    linkObjectPosition: (NULL)
 endState: 
 
 beginState: s32'iml_402_Thrust03'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 3
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         addPositionX: -197978
         addPositionY: 175500
         Unknown1727: 61750
@@ -8794,16 +8794,16 @@ beginState: s32'iml_402_Thrust03'
     createArgAngle: 0, -25000
     createParticleWithArg2: s32'iml_402_nokosi01', (PLAYER)
     sprite: s32'null', 10
-    linkObjectPosition: 0
+    linkObjectPosition: (NULL)
 endState: 
 
 beginState: s32'imb_200_Eff'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
     endUpon: 
     sprite: s32'null', 3
     linkParticle: s32'imb_200_strike01'
@@ -8849,10 +8849,10 @@ beginState: s32'ArrowShot_Shot'
         linkParticle: s32'imb_401_Arrow01_loop'
         initializeDestroy: 
         destroyOnDamageCollision: 1
-        Unknown2207: 1
-        Unknown2208: 0
-        Unknown2209: 1
-        Unknown2210: 1
+        destroyOnEnemyDamage: 1
+        destroyOnEnemyGuard: 0
+        destroyOnHit: 1
+        destroyOnClash: 1
         upon: (ON_DESTROY)
             clearUpon: (ON_DESTROY)
             clearUpon: 86
@@ -8882,7 +8882,7 @@ endState:
 
 beginState: s32'ArrowShot_ShotImpact'
     upon: (IMMEDIATE)
-        linkObjectAngle: 2
+        linkObjectAngle: (PARENT)
         linkParticle: s32'imb_401_Arrow01_start'
     endUpon: 
     sprite: s32'null', 15
@@ -8890,11 +8890,11 @@ endState:
 
 beginState: s32'imc_206_Eff'
     upon: (IMMEDIATE)
-        linkObjectSize: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        setLinkObjectDestroyOnStateChange: 2
-        setLinkObjectDestroyOnDamage: 2
+        linkObjectSize: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        setLinkObjectDestroyOnDamage: (PARENT)
     endUpon: 
     sprite: s32'null', 3
     linkParticle: s32'imc_206_slash01'
@@ -8906,11 +8906,11 @@ endState:
 
 beginState: s32'imc_400_Eff'
     upon: (IMMEDIATE)
-        linkObjectSize: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        setLinkObjectDestroyOnStateChange: 2
-        setLinkObjectDestroyOnDamage: 2
+        linkObjectSize: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        setLinkObjectDestroyOnDamage: (PARENT)
     endUpon: 
     sprite: s32'null', 3
     linkParticle: s32'imc_400_slash01'
@@ -8922,11 +8922,11 @@ endState:
 
 beginState: s32'imc_401_Eff'
     upon: (IMMEDIATE)
-        linkObjectSize: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        setLinkObjectDestroyOnStateChange: 2
-        setLinkObjectDestroyOnDamage: 2
+        linkObjectSize: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        setLinkObjectDestroyOnDamage: (PARENT)
     endUpon: 
     sprite: s32'null', 3
     linkParticle: s32'imc_401_slash01'
@@ -8938,11 +8938,11 @@ endState:
 
 beginState: s32'imc_402_Eff'
     upon: (IMMEDIATE)
-        linkObjectSize: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        setLinkObjectDestroyOnStateChange: 2
-        setLinkObjectDestroyOnDamage: 3
+        linkObjectSize: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        setLinkObjectDestroyOnDamage: (PLAYER)
         upon: (SIGNAL_NAME)
             checkSignalName: s32'imc_402_Eff_End'
             if: Mem(Tmp)
@@ -8962,11 +8962,11 @@ endState:
 
 beginState: s32'gbs_200_01_Eff'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
     endUpon: 
     sprite: s32'null', 3
     linkParticle: s32'gbs_200_slash01'
@@ -8980,11 +8980,11 @@ endState:
 
 beginState: s32'gbs_200_02_Eff'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
     endUpon: 
     sprite: s32'null', 3
     linkParticle: s32'gbs_200_slash05'
@@ -8998,11 +8998,11 @@ endState:
 
 beginState: s32'gbs_200_02_after_Eff'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
     endUpon: 
     sprite: s32'null', 30
     linkParticle: s32'gbs_200_slash06'
@@ -9010,12 +9010,12 @@ endState:
 
 beginState: s32'gbs_400_Eff'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
-        gotoLabelUpon: (SIGNAL_A), s32'end'
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
+        gotoLabelUpon: (SIGNAL0), s32'end'
     endUpon: 
     beginLabel: s32'Loop'
     sprite: s32'null', 3
@@ -9032,11 +9032,11 @@ endState:
 
 beginState: s32'gbs_401_Eff'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        setLinkObjectDestroyOnDamage: 3
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        setLinkObjectDestroyOnDamage: (PLAYER)
         setMaxActionTime: 160
-        gotoLabelUpon: (SIGNAL_A), s32'end'
+        gotoLabelUpon: (SIGNAL0), s32'end'
     endUpon: 
     beginLabel: s32'Loop'
     sprite: s32'null', 12
@@ -9050,11 +9050,11 @@ endState:
 
 beginState: s32'gbs_404_Eff'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
     endUpon: 
     sprite: s32'null', 3
     linkParticle: s32'gbs_404_slash01'
@@ -9068,10 +9068,10 @@ endState:
 
 beginState: s32'gbm_WarpEff_Disp'
     upon: (IMMEDIATE)
-        linkObjectZ: 2
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
+        linkObjectZ: (PARENT)
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
         addPositionX: -20979
         addPositionY: 18947
         Unknown1727: 70906
@@ -9084,18 +9084,18 @@ beginState: s32'gbm_WarpEff_Disp'
     privateSE: s32'SE_RPG_GBM_MagicWarp'
     beginLabel: s32'Move'
     sprite: s32'null', 30
-    linkObjectPosition: 0
-    setLinkObjectDestroyOnStateChange: 0
+    linkObjectPosition: (NULL)
+    setLinkObjectDestroyOnStateChange: (NULL)
     ignoreSuperFreeze: 1
-    stopLinkObject: 0
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'gbm_WarpEff_Spawn'
     upon: (IMMEDIATE)
-        linkObjectZ: 2
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
+        linkObjectZ: (PARENT)
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
         addPositionX: -20979
         addPositionY: 18947
         Unknown1727: 70906
@@ -9111,11 +9111,11 @@ endState:
 
 beginState: s32'gbm_MagicChant'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
         upon: (SIGNAL_NAME)
             checkSignalName: s32'ims_402_Eff_End'
             if: Mem(Tmp)
@@ -9124,19 +9124,19 @@ beginState: s32'gbm_MagicChant'
         endUpon: 
     endUpon: 
     sprite: s32'null', 300
-    Unknown1950: 0x7270675F636D6E5F6368616E745F6C6F6F700000000000000000000000000000
+    Unknown1950: s32'rpg_cmn_chant_loop'
     privateSE: s32'SE_RPG_EGN_MagicAtkBoost'
     beginLabel: s32'End'
     sprite: s32'null', 30
-    Unknown1950: 0x7270675F636D6E5F6368616E745F656E64000000000000000000000000000000
+    Unknown1950: s32'rpg_cmn_chant_end'
 endState: 
 
 beginState: s32'gbm_MagicShot'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        setLinkObjectDestroyOnStateChange: 2
-        setLinkObjectDestroyOnDamage: 2
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        setLinkObjectDestroyOnDamage: (PARENT)
         normalAttack: 
         callSubroutine: s32'cmnNormalAtkLv3_Land_AtkInit'
         isAirUnblockable: 0
@@ -9144,29 +9144,29 @@ beginState: s32'gbm_MagicShot'
         callSubroutine: s32'Func_Color_LinkParticle'
         initializeDestroy: 
         destroyOnDamageCollision: 1
-        Unknown2207: 1
-        Unknown2208: 1
-        Unknown2209: 1
-        Unknown2210: 1
-        Unknown2212: 0
-        Unknown2213: 0
+        destroyOnEnemyDamage: 1
+        destroyOnEnemyGuard: 1
+        destroyOnHit: 1
+        destroyOnClash: 1
+        destroyOnPlayerEnemy: 0
+        destroyOnPlayerGuard: 0
         upon: (ON_DESTROY)
             haltMomentum: 1
             gotoLabelRequests: s32'Koware'
         endUpon: 
-        setEventTrigger: 13, 330
-        upon: 13
+        setEventTrigger: (TIMER), 330
+        upon: (TIMER)
             gotoLabelRequests: s32'Koware'
         endUpon: 
     endUpon: 
     sprite: s32'null', 30
-    Unknown1950: 0x7270675F636D6E5F4D535F5374616E6442790000000000000000000000000000
+    Unknown1950: s32'rpg_cmn_MS_StandBy'
     sprite: s32'gbm_shotcol', 4
-    linkObjectPosition: 0
-    stopLinkObject: 0
-    setLinkObjectDestroyOnStateChange: 0
-    setLinkObjectDestroyOnDamage: 0
-    Unknown1950: 0x7270675F636D6E5F4D535F4C6F6F700000000000000000000000000000000000
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
+    setLinkObjectDestroyOnStateChange: (NULL)
+    setLinkObjectDestroyOnDamage: (NULL)
+    Unknown1950: s32'rpg_cmn_MS_Loop'
     callSubroutine: s32'Func_Color_CreateParticle'
     createParticleWithArg2: s32'rpg_cmn_MS_Nokosi', (PLAYER)
     hit: 
@@ -9181,23 +9181,23 @@ beginState: s32'gbm_MagicShot'
     beginLabel: s32'Koware'
     sprite: s32'null', 60
     clearUpon: (ON_DESTROY)
-    clearUpon: 13
-    Unknown1950: 0x7270675F636D6E5F4D535F456E64000000000000000000000000000000000000
+    clearUpon: (TIMER)
+    Unknown1950: s32'rpg_cmn_MS_End'
     haltMomentum: 1
 endState: 
 
 beginState: s32'gbm_MagicWaveShot'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        setLinkObjectDestroyOnStateChange: 2
-        setLinkObjectDestroyOnDamage: 2
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        setLinkObjectDestroyOnDamage: (PARENT)
         normalAttack: 
         callSubroutine: s32'cmnNormalAtkLv3_Land_AtkInit'
         isAirUnblockable: 0
         counterHitType: 1
         callSubroutine: s32'Func_Color_LinkParticle'
-        upon: (FRAME_STEP)
+        upon: (IDLING)
             if: Mem(ActReg0)
                 modifyVar: (ADD), Mem(ActReg1), Val(1)
                 ifOperation: (IS_GREATER_OR_EQUAL), Mem(ActReg1), Val(4)
@@ -9209,29 +9209,29 @@ beginState: s32'gbm_MagicWaveShot'
         endUpon: 
         initializeDestroy: 
         destroyOnDamageCollision: 1
-        Unknown2207: 1
-        Unknown2208: 1
-        Unknown2209: 1
-        Unknown2210: 1
-        Unknown2212: 0
-        Unknown2213: 0
+        destroyOnEnemyDamage: 1
+        destroyOnEnemyGuard: 1
+        destroyOnHit: 1
+        destroyOnClash: 1
+        destroyOnPlayerEnemy: 0
+        destroyOnPlayerGuard: 0
         upon: (ON_DESTROY)
             haltMomentum: 1
             gotoLabelRequests: s32'Koware'
         endUpon: 
-        setEventTrigger: 13, 330
-        upon: 13
+        setEventTrigger: (TIMER), 330
+        upon: (TIMER)
             gotoLabelRequests: s32'Koware'
         endUpon: 
     endUpon: 
     sprite: s32'null', 30
-    Unknown1950: 0x7270675F636D6E5F4D535F5374616E6442790000000000000000000000000000
+    Unknown1950: s32'rpg_cmn_MS_StandBy'
     sprite: s32'gbm_shotcol', 40
-    linkObjectPosition: 0
-    stopLinkObject: 0
-    setLinkObjectDestroyOnStateChange: 0
-    setLinkObjectDestroyOnDamage: 0
-    Unknown1950: 0x7270675F636D6E5F4D535F4C6F6F700000000000000000000000000000000000
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
+    setLinkObjectDestroyOnStateChange: (NULL)
+    setLinkObjectDestroyOnDamage: (NULL)
+    Unknown1950: s32'rpg_cmn_MS_Loop'
     callSubroutine: s32'Func_Color_CreateParticle'
     createParticleWithArg2: s32'rpg_cmn_MS_Nokosi', (PLAYER)
     storeValue: Mem(ActReg0), Val(1)
@@ -9255,18 +9255,18 @@ beginState: s32'gbm_MagicWaveShot'
     gotoLabel: s32'Loop'
     beginLabel: s32'Koware'
     sprite: s32'null', 60
-    clearUpon: (FRAME_STEP)
+    clearUpon: (IDLING)
     clearUpon: (ON_DESTROY)
-    clearUpon: 13
-    Unknown1950: 0x7270675F636D6E5F4D535F456E64000000000000000000000000000000000000
+    clearUpon: (TIMER)
+    Unknown1950: s32'rpg_cmn_MS_End'
     haltMomentum: 1
 endState: 
 
 beginState: s32'gbm_MagicBeam'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
         normalAttack: 
         callSubroutine: s32'cmnNormalAtkLv4_Land_AtkInit'
         setProjectileDurability: 2
@@ -9278,8 +9278,8 @@ beginState: s32'gbm_MagicBeam'
         Unknown2295: 250
         callSubroutine: s32'Func_Color_LinkParticle'
         initializeDestroy: 
-        Unknown2212: 1
-        Unknown2213: 1
+        destroyOnPlayerEnemy: 1
+        destroyOnPlayerGuard: 1
         upon: (ON_DESTROY)
             gotoLabelRequests: s32'Koware'
         endUpon: 
@@ -9291,7 +9291,7 @@ beginState: s32'gbm_MagicBeam'
         endUpon: 
     endUpon: 
     sprite: s32'null', 15
-    Unknown1950: 0x67626D5F4D425F6C6F6F70000000000000000000000000000000000000000000
+    Unknown1950: s32'gbm_MB_loop'
     privateSE: s32'SE_RPG_GBM_MagicBeam'
     sprite: s32'gbm_beamcol', 300
     hit: 
@@ -9299,16 +9299,16 @@ beginState: s32'gbm_MagicBeam'
     sprite: s32'null', 30
     clearUpon: (ON_DESTROY)
     clearUpon: (SIGNAL_NAME)
-    Unknown1950: 0x67626D5F4D425F656E6400000000000000000000000000000000000000000000
-    setLinkObjectDestroyOnStateChange: 0
-    stopLinkObject: 0
+    Unknown1950: s32'gbm_MB_end'
+    setLinkObjectDestroyOnStateChange: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'gbm_MagicStagnation'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
         normalAttack: 
         callSubroutine: s32'cmnNormalAtkLv2_Land_AtkInit'
         damage: 300
@@ -9317,8 +9317,8 @@ beginState: s32'gbm_MagicStagnation'
         setObjectSize: 4000
         callSubroutine: s32'Func_Color_LinkParticle'
         initializeDestroy: 
-        Unknown2212: 1
-        Unknown2213: 1
+        destroyOnPlayerEnemy: 1
+        destroyOnPlayerGuard: 1
         upon: (ON_DESTROY)
             haltMomentum: 1
             gotoLabelRequests: s32'Koware'
@@ -9331,10 +9331,10 @@ beginState: s32'gbm_MagicStagnation'
         endUpon: 
     endUpon: 
     sprite: s32'null', 30
-    Unknown1950: 0x67626D5F6272656174685F5374616E6442790000000000000000000000000000
+    Unknown1950: s32'gbm_breath_StandBy'
     privateSE: s32'SE_RPG_GBM_MagicTame_1'
     sprite: s32'gbm_shotcol', 4
-    Unknown1950: 0x67626D5F6272656174685F4C6F6F700000000000000000000000000000000000
+    Unknown1950: s32'gbm_breath_Loop'
     hit: 
     privateSE: s32'SE_RPG_GBM_MagicTame_2'
     beginLabel: s32'Loop'
@@ -9348,19 +9348,19 @@ beginState: s32'gbm_MagicStagnation'
     sprite: s32'null', 60
     clearUpon: (ON_DESTROY)
     clearUpon: (SIGNAL_NAME)
-    Unknown1950: 0x67626D5F6272656174685F656E64000000000000000000000000000000000000
-    setLinkObjectDestroyOnStateChange: 0
-    stopLinkObject: 0
+    Unknown1950: s32'gbm_breath_end'
+    setLinkObjectDestroyOnStateChange: (NULL)
+    stopLinkObject: (NULL)
     haltMomentum: 1
 endState: 
 
 beginState: s32'gbb_200_Eff'
     upon: (IMMEDIATE)
-        linkObjectSize: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        setLinkObjectDestroyOnStateChange: 2
-        setLinkObjectDestroyOnDamage: 2
+        linkObjectSize: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        setLinkObjectDestroyOnDamage: (PARENT)
     endUpon: 
     sprite: s32'null', 3
     linkParticle: s32'gbb_200_slash01'
@@ -9372,11 +9372,11 @@ endState:
 
 beginState: s32'gbb_206_Eff'
     upon: (IMMEDIATE)
-        linkObjectSize: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        setLinkObjectDestroyOnStateChange: 2
-        setLinkObjectDestroyOnDamage: 2
+        linkObjectSize: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        setLinkObjectDestroyOnDamage: (PARENT)
     endUpon: 
     sprite: s32'null', 3
     linkParticle: s32'gbb_206_slash01'
@@ -9388,11 +9388,11 @@ endState:
 
 beginState: s32'gbb_206_shockwave_Eff'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
     endUpon: 
     sprite: s32'null', 30
     linkParticle: s32'gbb_206_shockwave'
@@ -9400,10 +9400,10 @@ endState:
 
 beginState: s32'gbb_400_Eff'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         flipDirection: 
         addPositionX: -189962
         addPositionY: 216072
@@ -9417,13 +9417,13 @@ endState:
 
 beginState: s32'gbb_402_short_Eff'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
         setMaxActionTime: 160
-        gotoLabelUpon: (SIGNAL_A), s32'end'
+        gotoLabelUpon: (SIGNAL0), s32'end'
     endUpon: 
     beginLabel: s32'Loop'
     sprite: s32'null', 12
@@ -9436,11 +9436,11 @@ endState:
 
 beginState: s32'gbd_200_01_Eff'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
     endUpon: 
     sprite: s32'null', 3
     linkParticle: s32'gbd_200_slash01'
@@ -9454,11 +9454,11 @@ endState:
 
 beginState: s32'gbd_200_02_Eff'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
     endUpon: 
     sprite: s32'null', 3
     linkParticle: s32'gbd_200_slash05'
@@ -9472,11 +9472,11 @@ endState:
 
 beginState: s32'gbd_200_02_after_Eff'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
     endUpon: 
     sprite: s32'null', 30
     linkParticle: s32'gbd_200_slash06'
@@ -9484,12 +9484,12 @@ endState:
 
 beginState: s32'gbd_400_Eff'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
-        gotoLabelUpon: (SIGNAL_A), s32'end'
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
+        gotoLabelUpon: (SIGNAL0), s32'end'
     endUpon: 
     beginLabel: s32'Loop'
     sprite: s32'null', 3
@@ -9506,11 +9506,11 @@ endState:
 
 beginState: s32'gbd_401_Eff'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        setLinkObjectDestroyOnDamage: 3
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        setLinkObjectDestroyOnDamage: (PLAYER)
         setMaxActionTime: 160
-        gotoLabelUpon: (SIGNAL_A), s32'end'
+        gotoLabelUpon: (SIGNAL0), s32'end'
     endUpon: 
     beginLabel: s32'Loop'
     sprite: s32'null', 12
@@ -9524,11 +9524,11 @@ endState:
 
 beginState: s32'gbd_404_Eff'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
     endUpon: 
     sprite: s32'null', 3
     linkParticle: s32'gbd_404_slash01'
@@ -9542,8 +9542,8 @@ endState:
 
 beginState: s32'CloseAttack_Atk'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectSize: 2
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectSize: (PARENT)
         normalAttack: 
         callSubroutine: s32'cmnNormalAtkLv3_Land_AtkInit'
         counterHitType: 1
@@ -9556,8 +9556,8 @@ endState:
 
 beginState: s32'JumpAttack_Atk'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectSize: 2
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectSize: (PARENT)
         normalAttack: 
         callSubroutine: s32'cmnNormalAtkLv3_Land_AtkInit'
         if: Mem(Hikitsugi0)
@@ -9576,10 +9576,10 @@ endState:
 
 beginState: s32'sln_200_Eff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
         addPositionX: 100000
     endUpon: 
     sprite: s32'null', 60
@@ -9588,10 +9588,10 @@ endState:
 
 beginState: s32'sls_200_Eff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
         addPositionX: 100000
     endUpon: 
     sprite: s32'null', 60
@@ -9600,10 +9600,10 @@ endState:
 
 beginState: s32'slg_200_Eff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
         addPositionX: 100000
     endUpon: 
     sprite: s32'null', 60
@@ -9612,9 +9612,9 @@ endState:
 
 beginState: s32'sln_208_Eff'
     upon: (IMMEDIATE)
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
     endUpon: 
     sprite: s32'null', 60
     linkParticle: s32'sln_200_shock01'
@@ -9622,9 +9622,9 @@ endState:
 
 beginState: s32'sls_208_Eff'
     upon: (IMMEDIATE)
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
     endUpon: 
     sprite: s32'null', 60
     linkParticle: s32'sls_200_shock01'
@@ -9632,9 +9632,9 @@ endState:
 
 beginState: s32'slg_208_Eff'
     upon: (IMMEDIATE)
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
     endUpon: 
     sprite: s32'null', 60
     linkParticle: s32'slg_200_shock01'
@@ -9642,10 +9642,10 @@ endState:
 
 beginState: s32'sli_Shot'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        setLinkObjectDestroyOnStateChange: 2
-        setLinkObjectDestroyOnDamage: 2
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        setLinkObjectDestroyOnDamage: (PARENT)
         normalAttack: 
         callSubroutine: s32'cmnNormalAtkLv3_Land_AtkInit'
         isAirUnblockable: 0
@@ -9653,29 +9653,29 @@ beginState: s32'sli_Shot'
         callSubroutine: s32'Func_Color_LinkParticle'
         initializeDestroy: 
         destroyOnDamageCollision: 1
-        Unknown2207: 1
-        Unknown2208: 1
-        Unknown2209: 1
-        Unknown2210: 1
-        Unknown2212: 0
-        Unknown2213: 0
+        destroyOnEnemyDamage: 1
+        destroyOnEnemyGuard: 1
+        destroyOnHit: 1
+        destroyOnClash: 1
+        destroyOnPlayerEnemy: 0
+        destroyOnPlayerGuard: 0
         upon: (ON_DESTROY)
             haltMomentum: 1
             gotoLabelRequests: s32'Koware'
         endUpon: 
-        setEventTrigger: 13, 330
-        upon: 13
+        setEventTrigger: (TIMER), 330
+        upon: (TIMER)
             gotoLabelRequests: s32'Koware'
         endUpon: 
     endUpon: 
     sprite: s32'null', 30
-    Unknown1950: 0x7270675F636D6E5F4D535F5374616E6442790000000000000000000000000000
+    Unknown1950: s32'rpg_cmn_MS_StandBy'
     sprite: s32'gbm_shotcol', 4
-    linkObjectPosition: 0
-    stopLinkObject: 0
-    setLinkObjectDestroyOnStateChange: 0
-    setLinkObjectDestroyOnDamage: 0
-    Unknown1950: 0x7270675F636D6E5F4D535F4C6F6F700000000000000000000000000000000000
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
+    setLinkObjectDestroyOnStateChange: (NULL)
+    setLinkObjectDestroyOnDamage: (NULL)
+    Unknown1950: s32'rpg_cmn_MS_Loop'
     callSubroutine: s32'Func_Color_CreateParticle'
     createParticleWithArg2: s32'rpg_cmn_MS_Nokosi', (PLAYER)
     hit: 
@@ -9690,17 +9690,17 @@ beginState: s32'sli_Shot'
     beginLabel: s32'Koware'
     sprite: s32'null', 60
     clearUpon: (ON_DESTROY)
-    clearUpon: 13
-    Unknown1950: 0x7270675F636D6E5F4D535F456E64000000000000000000000000000000000000
+    clearUpon: (TIMER)
+    Unknown1950: s32'rpg_cmn_MS_End'
     haltMomentum: 1
 endState: 
 
 beginState: s32'sli_CurveShot'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        setLinkObjectDestroyOnStateChange: 2
-        setLinkObjectDestroyOnDamage: 2
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        setLinkObjectDestroyOnDamage: (PARENT)
         normalAttack: 
         callSubroutine: s32'cmnNormalAtkLv3_Land_AtkInit'
         isAirUnblockable: 0
@@ -9708,12 +9708,12 @@ beginState: s32'sli_CurveShot'
         callSubroutine: s32'Func_Color_LinkParticle'
         initializeDestroy: 
         destroyOnDamageCollision: 1
-        Unknown2207: 1
-        Unknown2208: 1
-        Unknown2209: 1
-        Unknown2210: 1
-        Unknown2212: 0
-        Unknown2213: 0
+        destroyOnEnemyDamage: 1
+        destroyOnEnemyGuard: 1
+        destroyOnHit: 1
+        destroyOnClash: 1
+        destroyOnPlayerEnemy: 0
+        destroyOnPlayerGuard: 0
         upon: (ON_DESTROY)
             haltMomentum: 1
             gotoLabelRequests: s32'Koware'
@@ -9723,19 +9723,19 @@ beginState: s32'sli_CurveShot'
             haltMomentum: 1
             gotoLabelRequests: s32'Koware'
         endUpon: 
-        setEventTrigger: 13, 330
-        upon: 13
+        setEventTrigger: (TIMER), 330
+        upon: (TIMER)
             gotoLabelRequests: s32'Koware'
         endUpon: 
     endUpon: 
     sprite: s32'null', 30
-    Unknown1950: 0x7270675F636D6E5F4D535F5374616E6442790000000000000000000000000000
+    Unknown1950: s32'rpg_cmn_MS_StandBy'
     sprite: s32'gbm_shotcol', 4
-    linkObjectPosition: 0
-    stopLinkObject: 0
-    setLinkObjectDestroyOnStateChange: 0
-    setLinkObjectDestroyOnDamage: 0
-    Unknown1950: 0x7270675F636D6E5F4D535F4C6F6F700000000000000000000000000000000000
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
+    setLinkObjectDestroyOnStateChange: (NULL)
+    setLinkObjectDestroyOnDamage: (NULL)
+    Unknown1950: s32'rpg_cmn_MS_Loop'
     callSubroutine: s32'Func_Color_CreateParticle'
     createParticleWithArg2: s32'rpg_cmn_MS_Nokosi', (PLAYER)
     hit: 
@@ -9753,17 +9753,17 @@ beginState: s32'sli_CurveShot'
     sprite: s32'null', 60
     clearUpon: (ON_DESTROY)
     clearUpon: (TOUCH_GROUND)
-    clearUpon: 13
-    Unknown1950: 0x7270675F636D6E5F4D535F456E64000000000000000000000000000000000000
+    clearUpon: (TIMER)
+    Unknown1950: s32'rpg_cmn_MS_End'
     haltMomentum: 1
 endState: 
 
 beginState: s32'sli_MidShot'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        setLinkObjectDestroyOnStateChange: 2
-        setLinkObjectDestroyOnDamage: 2
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        setLinkObjectDestroyOnDamage: (PARENT)
         normalAttack: 
         callSubroutine: s32'cmnNormalAtkLv3_Land_AtkInit'
         isAirUnblockable: 0
@@ -9771,12 +9771,12 @@ beginState: s32'sli_MidShot'
         callSubroutine: s32'Func_Color_LinkParticle'
         initializeDestroy: 
         destroyOnDamageCollision: 1
-        Unknown2207: 1
-        Unknown2208: 1
-        Unknown2209: 1
-        Unknown2210: 1
-        Unknown2212: 0
-        Unknown2213: 0
+        destroyOnEnemyDamage: 1
+        destroyOnEnemyGuard: 1
+        destroyOnHit: 1
+        destroyOnClash: 1
+        destroyOnPlayerEnemy: 0
+        destroyOnPlayerGuard: 0
         upon: (ON_DESTROY)
             haltMomentum: 1
             gotoLabelRequests: s32'Koware'
@@ -9786,19 +9786,19 @@ beginState: s32'sli_MidShot'
             haltMomentum: 1
             gotoLabelRequests: s32'Koware'
         endUpon: 
-        setEventTrigger: 13, 330
-        upon: 13
+        setEventTrigger: (TIMER), 330
+        upon: (TIMER)
             gotoLabelRequests: s32'Koware'
         endUpon: 
     endUpon: 
     sprite: s32'null', 30
-    Unknown1950: 0x7270675F636D6E5F4D535F5374616E6442790000000000000000000000000000
+    Unknown1950: s32'rpg_cmn_MS_StandBy'
     sprite: s32'gbm_shotcol', 4
-    linkObjectPosition: 0
-    stopLinkObject: 0
-    setLinkObjectDestroyOnStateChange: 0
-    setLinkObjectDestroyOnDamage: 0
-    Unknown1950: 0x7270675F636D6E5F4D535F4C6F6F700000000000000000000000000000000000
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
+    setLinkObjectDestroyOnStateChange: (NULL)
+    setLinkObjectDestroyOnDamage: (NULL)
+    Unknown1950: s32'rpg_cmn_MS_Loop'
     callSubroutine: s32'Func_Color_CreateParticle'
     createParticleWithArg2: s32'rpg_cmn_MS_Nokosi', (PLAYER)
     hit: 
@@ -9815,17 +9815,17 @@ beginState: s32'sli_MidShot'
     sprite: s32'null', 60
     clearUpon: (ON_DESTROY)
     clearUpon: (TOUCH_GROUND)
-    clearUpon: 13
-    Unknown1950: 0x7270675F636D6E5F4D535F456E64000000000000000000000000000000000000
+    clearUpon: (TIMER)
+    Unknown1950: s32'rpg_cmn_MS_End'
     haltMomentum: 1
 endState: 
 
 beginState: s32'sln_LowShot'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         normalAttack: 
         callSubroutine: s32'cmnNormalAtkLv3_Land_AtkInit'
         isAirUnblockable: 0
@@ -9833,12 +9833,12 @@ beginState: s32'sln_LowShot'
         callSubroutine: s32'Func_Color_LinkParticle'
         initializeDestroy: 
         destroyOnDamageCollision: 1
-        Unknown2207: 1
-        Unknown2208: 1
-        Unknown2209: 1
-        Unknown2210: 1
-        Unknown2212: 0
-        Unknown2213: 0
+        destroyOnEnemyDamage: 1
+        destroyOnEnemyGuard: 1
+        destroyOnHit: 1
+        destroyOnClash: 1
+        destroyOnPlayerEnemy: 0
+        destroyOnPlayerGuard: 0
         upon: (ON_DESTROY)
             haltMomentum: 1
             gotoLabelRequests: s32'Koware'
@@ -9849,29 +9849,29 @@ beginState: s32'sln_LowShot'
                 gotoLabelRequests: s32'Koware'
             endIf: 
         endUpon: 
-        setEventTrigger: 13, 300
-        upon: 13
+        setEventTrigger: (TIMER), 300
+        upon: (TIMER)
             gotoLabelRequests: s32'Koware'
         endUpon: 
     endUpon: 
     sprite: s32'null', 10
-    Unknown1950: 0x736C6E5F3430345F6D6167696372696E675F6C6F6F7000000000000000000000
+    Unknown1950: s32'sln_404_magicring_loop'
     sprite: s32'slnatkcol2', 300
     hit: 
     beginLabel: s32'Koware'
     sprite: s32'null', 60
     clearUpon: (ON_DESTROY)
-    clearUpon: 13
-    Unknown1950: 0x736C6E5F3430345F6D6167696372696E675F656E640000000000000000000000
+    clearUpon: (TIMER)
+    Unknown1950: s32'sln_404_magicring_end'
     haltMomentum: 1
 endState: 
 
 beginState: s32'sls_LowShot'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         normalAttack: 
         callSubroutine: s32'cmnNormalAtkLv3_Land_AtkInit'
         isAirUnblockable: 0
@@ -9879,12 +9879,12 @@ beginState: s32'sls_LowShot'
         callSubroutine: s32'Func_Color_LinkParticle'
         initializeDestroy: 
         destroyOnDamageCollision: 1
-        Unknown2207: 1
-        Unknown2208: 1
-        Unknown2209: 1
-        Unknown2210: 1
-        Unknown2212: 0
-        Unknown2213: 0
+        destroyOnEnemyDamage: 1
+        destroyOnEnemyGuard: 1
+        destroyOnHit: 1
+        destroyOnClash: 1
+        destroyOnPlayerEnemy: 0
+        destroyOnPlayerGuard: 0
         upon: (ON_DESTROY)
             haltMomentum: 1
             gotoLabelRequests: s32'Koware'
@@ -9895,29 +9895,29 @@ beginState: s32'sls_LowShot'
                 gotoLabelRequests: s32'Koware'
             endIf: 
         endUpon: 
-        setEventTrigger: 13, 300
-        upon: 13
+        setEventTrigger: (TIMER), 300
+        upon: (TIMER)
             gotoLabelRequests: s32'Koware'
         endUpon: 
     endUpon: 
     sprite: s32'null', 10
-    Unknown1950: 0x736C735F3430345F6D6167696372696E675F6C6F6F7000000000000000000000
+    Unknown1950: s32'sls_404_magicring_loop'
     sprite: s32'slnatkcol2', 300
     hit: 
     beginLabel: s32'Koware'
     sprite: s32'null', 60
     clearUpon: (ON_DESTROY)
-    clearUpon: 13
-    Unknown1950: 0x736C735F3430345F6D6167696372696E675F656E640000000000000000000000
+    clearUpon: (TIMER)
+    Unknown1950: s32'sls_404_magicring_end'
     haltMomentum: 1
 endState: 
 
 beginState: s32'slg_LowShot'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         normalAttack: 
         callSubroutine: s32'cmnNormalAtkLv3_Land_AtkInit'
         isAirUnblockable: 0
@@ -9925,12 +9925,12 @@ beginState: s32'slg_LowShot'
         callSubroutine: s32'Func_Color_LinkParticle'
         initializeDestroy: 
         destroyOnDamageCollision: 1
-        Unknown2207: 1
-        Unknown2208: 1
-        Unknown2209: 1
-        Unknown2210: 1
-        Unknown2212: 0
-        Unknown2213: 0
+        destroyOnEnemyDamage: 1
+        destroyOnEnemyGuard: 1
+        destroyOnHit: 1
+        destroyOnClash: 1
+        destroyOnPlayerEnemy: 0
+        destroyOnPlayerGuard: 0
         upon: (ON_DESTROY)
             haltMomentum: 1
             gotoLabelRequests: s32'Koware'
@@ -9941,29 +9941,29 @@ beginState: s32'slg_LowShot'
                 gotoLabelRequests: s32'Koware'
             endIf: 
         endUpon: 
-        setEventTrigger: 13, 300
-        upon: 13
+        setEventTrigger: (TIMER), 300
+        upon: (TIMER)
             gotoLabelRequests: s32'Koware'
         endUpon: 
     endUpon: 
     sprite: s32'null', 10
-    Unknown1950: 0x736C675F3430345F6D6167696372696E675F6C6F6F7000000000000000000000
+    Unknown1950: s32'slg_404_magicring_loop'
     sprite: s32'slnatkcol2', 300
     hit: 
     beginLabel: s32'Koware'
     sprite: s32'null', 60
     clearUpon: (ON_DESTROY)
-    clearUpon: 13
-    Unknown1950: 0x736C675F3430345F6D6167696372696E675F656E640000000000000000000000
+    clearUpon: (TIMER)
+    Unknown1950: s32'slg_404_magicring_end'
     haltMomentum: 1
 endState: 
 
 beginState: s32'ang_MagicShot'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        setLinkObjectDestroyOnStateChange: 2
-        setLinkObjectDestroyOnDamage: 2
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        setLinkObjectDestroyOnDamage: (PARENT)
         normalAttack: 
         callSubroutine: s32'cmnNormalAtkLv3_Land_AtkInit'
         isAirUnblockable: 0
@@ -9975,29 +9975,29 @@ beginState: s32'ang_MagicShot'
         endUpon: 
         initializeDestroy: 
         destroyOnDamageCollision: 1
-        Unknown2207: 1
-        Unknown2208: 1
-        Unknown2209: 1
-        Unknown2210: 1
-        Unknown2212: 0
-        Unknown2213: 0
+        destroyOnEnemyDamage: 1
+        destroyOnEnemyGuard: 1
+        destroyOnHit: 1
+        destroyOnClash: 1
+        destroyOnPlayerEnemy: 0
+        destroyOnPlayerGuard: 0
         upon: (ON_DESTROY)
             haltMomentum: 1
             gotoLabelRequests: s32'Koware'
         endUpon: 
-        setEventTrigger: 13, 330
-        upon: 13
+        setEventTrigger: (TIMER), 330
+        upon: (TIMER)
             gotoLabelRequests: s32'Koware'
         endUpon: 
     endUpon: 
     sprite: s32'null', 20
-    Unknown1950: 0x7270675F636D6E5F4D535F5374616E6442790000000000000000000000000000
+    Unknown1950: s32'rpg_cmn_MS_StandBy'
     sprite: s32'gbm_shotcol', 4
-    linkObjectPosition: 0
-    stopLinkObject: 0
-    setLinkObjectDestroyOnStateChange: 0
-    setLinkObjectDestroyOnDamage: 0
-    Unknown1950: 0x7270675F636D6E5F4D535F4C6F6F700000000000000000000000000000000000
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
+    setLinkObjectDestroyOnStateChange: (NULL)
+    setLinkObjectDestroyOnDamage: (NULL)
+    Unknown1950: s32'rpg_cmn_MS_Loop'
     Unknown2275: 0, -8380161
     createParticleWithArg2: s32'rpg_cmn_MS_Nokosi', (PLAYER)
     privateSE: s32'SE_RPG_EGN_MagicShot'
@@ -10018,8 +10018,8 @@ beginState: s32'ang_MagicShot'
     Unknown2294: 500
     clearUpon: (ON_DESTROY)
     clearUpon: (TOUCH_GROUND)
-    clearUpon: 13
-    Unknown1950: 0x7270675F636D6E5F4D535F456E64000000000000000000000000000000000000
+    clearUpon: (TIMER)
+    Unknown1950: s32'rpg_cmn_MS_End'
     haltMomentum: 1
     sprite: s32'null', 60
     endSprite: 
@@ -10028,17 +10028,17 @@ beginState: s32'ang_MagicShot'
     sprite: s32'null', 60
     clearUpon: (ON_DESTROY)
     clearUpon: (TOUCH_GROUND)
-    clearUpon: 13
-    Unknown1950: 0x7270675F636D6E5F4D535F456E64000000000000000000000000000000000000
+    clearUpon: (TIMER)
+    Unknown1950: s32'rpg_cmn_MS_End'
     haltMomentum: 1
 endState: 
 
 beginState: s32'ang_MagicBeam30'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setLightColor: -8380161
         upon: (SIGNAL_NAME)
             checkSignalName: s32'ang_MagicBeam_End'
@@ -10052,7 +10052,7 @@ beginState: s32'ang_MagicBeam30'
     createObject: s32'ang_MagicBeam_Eye', (PLAYER)
     stackObject: (STACK0), (PREVIOUS)
     sprite: s32'null', 300
-    Unknown1950: 0x616E675F73686F636B52696E6700000000000000000000000000000000000000
+    Unknown1950: s32'ang_shockRing'
     createObject: s32'ang_MagicBeam_Hontai', (PLAYER)
     stackObject: (STACK1), (PREVIOUS)
     createObject: s32'ang_MagicBeam_Atk', (PLAYER)
@@ -10065,10 +10065,10 @@ endState:
 
 beginState: s32'ang_MagicBeam60'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setLightColor: -8380161
         upon: (SIGNAL_NAME)
             checkSignalName: s32'ang_MagicBeam_End'
@@ -10082,7 +10082,7 @@ beginState: s32'ang_MagicBeam60'
     createObject: s32'ang_MagicBeam_Eye', (PLAYER)
     stackObject: (STACK0), (PREVIOUS)
     sprite: s32'null', 300
-    Unknown1950: 0x616E675F73686F636B52696E6700000000000000000000000000000000000000
+    Unknown1950: s32'ang_shockRing'
     createObject: s32'ang_MagicBeam_Hontai', (PLAYER)
     stackObject: (STACK1), (PREVIOUS)
     createObject: s32'ang_MagicBeam_Atk', (PLAYER)
@@ -10095,10 +10095,10 @@ endState:
 
 beginState: s32'ang_MagicBeam_Eye'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setLightColor: -8380161
         upon: (SIGNAL_NAME)
             checkSignalName: s32'ang_MagicBeam_End'
@@ -10110,19 +10110,19 @@ beginState: s32'ang_MagicBeam_Eye'
         setZOffset: -10
     endUpon: 
     sprite: s32'null', 300
-    Unknown1950: 0x616E675F6265616D5F4579654C6F6F7000000000000000000000000000000000
+    Unknown1950: s32'ang_beam_EyeLoop'
     beginLabel: s32'End'
     sprite: s32'null', 30
-    Unknown1950: 0x616E675F6265616D5F457965456E640000000000000000000000000000000000
+    Unknown1950: s32'ang_beam_EyeEnd'
 endState: 
 
 beginState: s32'ang_MagicBeam_Hontai'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectAngle: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectAngle: (PARENT)
         setLightColor: -8380161
         upon: (SIGNAL_NAME)
             checkSignalName: s32'ang_MagicBeam_End'
@@ -10132,7 +10132,7 @@ beginState: s32'ang_MagicBeam_Hontai'
         endUpon: 
     endUpon: 
     sprite: s32'null', 8
-    Unknown1950: 0x616E675F6265616D5F4C6F6F7000000000000000000000000000000000000000
+    Unknown1950: s32'ang_beam_Loop'
     setObjectWidthScaleSpeed: 1000
     sprite: s32'null', 300
     objectWidthScaleSpeedPercent: 250
@@ -10140,16 +10140,16 @@ beginState: s32'ang_MagicBeam_Hontai'
     sprite: s32'null', 30
     setObjectSize: 1000
     setObjectWidthScaleSpeed: 0
-    Unknown1950: 0x616E675F6265616D5F456E640000000000000000000000000000000000000000
+    Unknown1950: s32'ang_beam_End'
 endState: 
 
 beginState: s32'ang_MagicBeam_Atk'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectAngle: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectAngle: (PARENT)
         normalAttack: 
         callSubroutine: s32'cmnNormalAtkLv2_Land_AtkInit'
         isAirUnblockable: 0
@@ -10163,10 +10163,10 @@ endState:
 
 beginState: s32'ang_Barrier'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         normalAttack: 
         callSubroutine: s32'cmnNormalAtkLv2_Land_AtkInit'
         isAirUnblockable: 0
@@ -10183,20 +10183,20 @@ beginState: s32'ang_Barrier'
         endUpon: 
     endUpon: 
     sprite: s32'null', 5
-    Unknown1950: 0x616E675F626172726965725F6C6F6F7000000000000000000000000000000000
+    Unknown1950: s32'ang_barrier_loop'
     sprite: s32'gbm_shotcol', 300
     hit: 
     beginLabel: s32'End'
     sprite: s32'null', 30
-    Unknown1950: 0x616E675F626172726965725F656E640000000000000000000000000000000000
+    Unknown1950: s32'ang_barrier_end'
 endState: 
 
 beginState: s32'aan_MagicShot'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        setLinkObjectDestroyOnStateChange: 2
-        setLinkObjectDestroyOnDamage: 2
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        setLinkObjectDestroyOnDamage: (PARENT)
         normalAttack: 
         callSubroutine: s32'cmnNormalAtkLv3_Land_AtkInit'
         isAirUnblockable: 0
@@ -10209,29 +10209,29 @@ beginState: s32'aan_MagicShot'
         endUpon: 
         initializeDestroy: 
         destroyOnDamageCollision: 1
-        Unknown2207: 1
-        Unknown2208: 1
-        Unknown2209: 1
-        Unknown2210: 1
-        Unknown2212: 0
-        Unknown2213: 0
+        destroyOnEnemyDamage: 1
+        destroyOnEnemyGuard: 1
+        destroyOnHit: 1
+        destroyOnClash: 1
+        destroyOnPlayerEnemy: 0
+        destroyOnPlayerGuard: 0
         upon: (ON_DESTROY)
             haltMomentum: 1
             gotoLabelRequests: s32'Koware'
         endUpon: 
-        setEventTrigger: 13, 330
-        upon: 13
+        setEventTrigger: (TIMER), 330
+        upon: (TIMER)
             gotoLabelRequests: s32'Koware'
         endUpon: 
     endUpon: 
     sprite: s32'null', 20
-    Unknown1950: 0x7270675F636D6E5F4D535F5374616E6442790000000000000000000000000000
+    Unknown1950: s32'rpg_cmn_MS_StandBy'
     sprite: s32'gbm_shotcol', 4
-    linkObjectPosition: 0
-    stopLinkObject: 0
-    setLinkObjectDestroyOnStateChange: 0
-    setLinkObjectDestroyOnDamage: 0
-    Unknown1950: 0x7270675F636D6E5F4D535F4C6F6F700000000000000000000000000000000000
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
+    setLinkObjectDestroyOnStateChange: (NULL)
+    setLinkObjectDestroyOnDamage: (NULL)
+    Unknown1950: s32'rpg_cmn_MS_Loop'
     Unknown2275: 0, -8380161
     createParticleWithArg2: s32'rpg_cmn_MS_Nokosi', (PLAYER)
     privateSE: s32'SE_RPG_EGN_MagicShot'
@@ -10252,8 +10252,8 @@ beginState: s32'aan_MagicShot'
     Unknown2294: 500
     clearUpon: (ON_DESTROY)
     clearUpon: (TOUCH_GROUND)
-    clearUpon: 13
-    Unknown1950: 0x7270675F636D6E5F4D535F456E64000000000000000000000000000000000000
+    clearUpon: (TIMER)
+    Unknown1950: s32'rpg_cmn_MS_End'
     haltMomentum: 1
     sprite: s32'null', 60
     endSprite: 
@@ -10262,17 +10262,17 @@ beginState: s32'aan_MagicShot'
     sprite: s32'null', 60
     clearUpon: (ON_DESTROY)
     clearUpon: (TOUCH_GROUND)
-    clearUpon: 13
-    Unknown1950: 0x7270675F636D6E5F4D535F456E64000000000000000000000000000000000000
+    clearUpon: (TIMER)
+    Unknown1950: s32'rpg_cmn_MS_End'
     haltMomentum: 1
 endState: 
 
 beginState: s32'aan_MagicBeam30'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setLightColor: -8380161
         upon: (SIGNAL_NAME)
             checkSignalName: s32'aan_MagicBeam_End'
@@ -10286,7 +10286,7 @@ beginState: s32'aan_MagicBeam30'
     createObject: s32'aan_MagicBeam_Eye', (PLAYER)
     stackObject: (STACK0), (PREVIOUS)
     sprite: s32'null', 300
-    Unknown1950: 0x61616E5F73686F636B52696E6700000000000000000000000000000000000000
+    Unknown1950: s32'aan_shockRing'
     createObject: s32'aan_MagicBeam_Hontai', (PLAYER)
     stackObject: (STACK1), (PREVIOUS)
     createObject: s32'aan_MagicBeam_Atk', (PLAYER)
@@ -10299,10 +10299,10 @@ endState:
 
 beginState: s32'aan_MagicBeam60'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setLightColor: -8380161
         upon: (SIGNAL_NAME)
             checkSignalName: s32'aan_MagicBeam_End'
@@ -10316,7 +10316,7 @@ beginState: s32'aan_MagicBeam60'
     createObject: s32'aan_MagicBeam_Eye', (PLAYER)
     stackObject: (STACK0), (PREVIOUS)
     sprite: s32'null', 300
-    Unknown1950: 0x61616E5F73686F636B52696E6700000000000000000000000000000000000000
+    Unknown1950: s32'aan_shockRing'
     createObject: s32'aan_MagicBeam_Hontai', (PLAYER)
     stackObject: (STACK1), (PREVIOUS)
     createObject: s32'aan_MagicBeam_Atk', (PLAYER)
@@ -10329,10 +10329,10 @@ endState:
 
 beginState: s32'aan_MagicBeam_Eye'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setLightColor: -8380161
         upon: (SIGNAL_NAME)
             checkSignalName: s32'aan_MagicBeam_End'
@@ -10344,19 +10344,19 @@ beginState: s32'aan_MagicBeam_Eye'
         setZOffset: -10
     endUpon: 
     sprite: s32'null', 300
-    Unknown1950: 0x61616E5F6265616D5F4579654C6F6F7000000000000000000000000000000000
+    Unknown1950: s32'aan_beam_EyeLoop'
     beginLabel: s32'End'
     sprite: s32'null', 30
-    Unknown1950: 0x61616E5F6265616D5F457965456E640000000000000000000000000000000000
+    Unknown1950: s32'aan_beam_EyeEnd'
 endState: 
 
 beginState: s32'aan_MagicBeam_Hontai'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectAngle: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectAngle: (PARENT)
         setLightColor: -8380161
         upon: (SIGNAL_NAME)
             checkSignalName: s32'aan_MagicBeam_End'
@@ -10366,7 +10366,7 @@ beginState: s32'aan_MagicBeam_Hontai'
         endUpon: 
     endUpon: 
     sprite: s32'null', 8
-    Unknown1950: 0x61616E5F6265616D5F4C6F6F7000000000000000000000000000000000000000
+    Unknown1950: s32'aan_beam_Loop'
     setObjectWidthScaleSpeed: 1000
     sprite: s32'null', 300
     objectWidthScaleSpeedPercent: 250
@@ -10374,16 +10374,16 @@ beginState: s32'aan_MagicBeam_Hontai'
     sprite: s32'null', 30
     setObjectSize: 1000
     setObjectWidthScaleSpeed: 0
-    Unknown1950: 0x61616E5F6265616D5F456E640000000000000000000000000000000000000000
+    Unknown1950: s32'aan_beam_End'
 endState: 
 
 beginState: s32'aan_MagicBeam_Atk'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectAngle: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectAngle: (PARENT)
         normalAttack: 
         callSubroutine: s32'cmnNormalAtkLv2_Land_AtkInit'
         isAirUnblockable: 0
@@ -10397,10 +10397,10 @@ endState:
 
 beginState: s32'aan_Barrier'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         normalAttack: 
         callSubroutine: s32'cmnNormalAtkLv2_Land_AtkInit'
         isAirUnblockable: 0
@@ -10417,19 +10417,19 @@ beginState: s32'aan_Barrier'
         endUpon: 
     endUpon: 
     sprite: s32'null', 5
-    Unknown1950: 0x61616E5F626172726965725F6C6F6F7000000000000000000000000000000000
+    Unknown1950: s32'aan_barrier_loop'
     sprite: s32'gbm_shotcol', 300
     hit: 
     beginLabel: s32'End'
     sprite: s32'null', 30
-    Unknown1950: 0x61616E5F626172726965725F656E640000000000000000000000000000000000
+    Unknown1950: s32'aan_barrier_end'
 endState: 
 
 beginState: s32'ctp_405_Catapila'
     upon: (IMMEDIATE)
         setZOffset: -15
-        linkObjectPosition: 2
-        stopLinkObject: 2
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
     endUpon: 
     sprite: s32'null', 5
     createObject: s32'ctp_405_Beam', (PLAYER)
@@ -10448,24 +10448,24 @@ beginState: s32'ctp_405_Catapila'
     exPointFReset: (PLAYER), 75000, 200000
     createArgAngle: 0, 7000
     createParticleWithArg2: s32'ctp_405_shockRing', (EX_POINT_F)
-    sendSignalToAction: s32'ctp_405_Beam', (SIGNAL_A)
-    sendSignalToAction: s32'ctp_405_Eye', (SIGNAL_A)
+    sendSignalToAction: s32'ctp_405_Beam', (SIGNAL0)
+    sendSignalToAction: s32'ctp_405_Eye', (SIGNAL0)
     exPointFReset: (PLAYER), -20000, 160000
     createObject: s32'ctp_beam_Atk', (EX_POINT_F)
     sprite: s32'null', 30
-    sendSignalToAction: s32'ctp_405_Beam', 24
-    sendSignalToAction: s32'ctp_405_Eye', 24
+    sendSignalToAction: s32'ctp_405_Beam', (SIGNAL1)
+    sendSignalToAction: s32'ctp_405_Eye', (SIGNAL1)
     deactivateObjectByName: s32'ctp_beam_Atk'
 endState: 
 
 beginState: s32'ctp_405_Beam'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        setLinkObjectDestroyOnStateChange: 2
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
         setAngle: 7000
-        gotoLabelUpon: (SIGNAL_A), s32'AtkLoop'
-        gotoLabelUpon: 24, s32'End'
+        gotoLabelUpon: (SIGNAL0), s32'AtkLoop'
+        gotoLabelUpon: (SIGNAL1), s32'End'
         setZOffset: -15
     endUpon: 
     sprite: s32'null', 100
@@ -10488,12 +10488,12 @@ endState:
 
 beginState: s32'ctp_405_Eye'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        setLinkObjectDestroyOnStateChange: 2
-        setLinkObjectDestroyOnDamage: 3
-        gotoLabelUpon: (SIGNAL_A), s32'AtkLoop'
-        gotoLabelUpon: 24, s32'End'
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        gotoLabelUpon: (SIGNAL0), s32'AtkLoop'
+        gotoLabelUpon: (SIGNAL1), s32'End'
         setZOffset: -15
     endUpon: 
     sprite: s32'null', 100
@@ -10508,8 +10508,8 @@ endState:
 
 beginState: s32'ctp_beam_Atk'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        stopLinkObject: 2
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
         specialAttack: 
         callSubroutine: s32'cmnNormalAtkLv3_Land_AtkInit'
         setProjectileDurability: 3
@@ -10526,18 +10526,18 @@ beginState: s32'ctp_beam_Atk'
         projectileHitstopClash: 1
         isAirUnblockable: 0
         counterHitType: 1
-        Unknown2212: 0
-        Unknown2213: 0
+        destroyOnPlayerEnemy: 0
+        destroyOnPlayerGuard: 0
         damageEffect: 4, s32'cmn_hit_m'
         upon: (HIT)
             clearUpon: (HIT)
             createParticle: s32'ctp_405_beamDamage', (ENEMY_CENTER)
         endUpon: 
-        upon: 8
-            clearUpon: 8
+        upon: (HIT_OR_GUARD_ANY_OBJECT)
+            clearUpon: (HIT_OR_GUARD_ANY_OBJECT)
             recoveryState: 
         endUpon: 
-        gotoLabelUpon: 24, s32'End'
+        gotoLabelUpon: (SIGNAL1), s32'End'
     endUpon: 
     sprite: s32'null', 6
     setAngleX: 7500
@@ -10570,20 +10570,20 @@ beginState: s32'ctp_405_Catapila_Tojo'
     sprite: s32'null', 10
     exPointFReset: (PLAYER), 75000, 200000
     createArgAngle: 0, 7000
-    sendSignalToAction: s32'ctp_405_Beam_Tojo', (SIGNAL_A)
-    sendSignalToAction: s32'ctp_405_Eye_Tojo', (SIGNAL_A)
+    sendSignalToAction: s32'ctp_405_Beam_Tojo', (SIGNAL0)
+    sendSignalToAction: s32'ctp_405_Eye_Tojo', (SIGNAL0)
     sprite: s32'null', 30
-    sendSignalToAction: s32'ctp_405_Beam_Tojo', 24
-    sendSignalToAction: s32'ctp_405_Eye_Tojo', 24
+    sendSignalToAction: s32'ctp_405_Beam_Tojo', (SIGNAL1)
+    sendSignalToAction: s32'ctp_405_Eye_Tojo', (SIGNAL1)
 endState: 
 
 beginState: s32'ctp_405_Beam_Tojo'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
         setAngle: 7000
-        gotoLabelUpon: (SIGNAL_A), s32'AtkLoop'
-        gotoLabelUpon: 24, s32'End'
+        gotoLabelUpon: (SIGNAL0), s32'AtkLoop'
+        gotoLabelUpon: (SIGNAL1), s32'End'
         setZOffset: -15
         ignoreSuperFreezeFromAlly: 1
     endUpon: 
@@ -10607,11 +10607,11 @@ endState:
 
 beginState: s32'ctp_405_Eye_Tojo'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        setLinkObjectDestroyOnDamage: 3
-        gotoLabelUpon: (SIGNAL_A), s32'AtkLoop'
-        gotoLabelUpon: 24, s32'End'
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        gotoLabelUpon: (SIGNAL0), s32'AtkLoop'
+        gotoLabelUpon: (SIGNAL1), s32'End'
         setZOffset: -15
         ignoreSuperFreezeFromAlly: 1
     endUpon: 
@@ -10645,7 +10645,7 @@ beginState: s32'ctp_406_Catapila'
         comboLimitScaling: 3
         blockstunAmount: 10
         damageEffect: 4, s32''
-        Unknown1113: 0x7878787878787878787878000000000000000000000000000000000000000000
+        Unknown1113: s32'xxxxxxxxxxx'
         projectileHitstopClash: 1
         attackReflect: 1
         isAirUnblockable: 0
@@ -10653,12 +10653,12 @@ beginState: s32'ctp_406_Catapila'
         worldOutToEliminate: 1
         initializeDestroy: 
         destroyOnDamageCollision: 1
-        Unknown2207: 1
-        Unknown2208: 1
-        Unknown2209: 1
-        Unknown2210: 1
-        Unknown2212: 0
-        Unknown2213: 0
+        destroyOnEnemyDamage: 1
+        destroyOnEnemyGuard: 1
+        destroyOnHit: 1
+        destroyOnClash: 1
+        destroyOnPlayerEnemy: 0
+        destroyOnPlayerGuard: 0
         upon: (ON_DESTROY)
             haltMomentum: 1
             gotoLabelRequests: s32'Koware'
@@ -10676,21 +10676,21 @@ beginState: s32'ctp_406_Catapila'
         setGravity: 1800
         setAngle: 10000
         setAngleY: -15000
-        upon: (FRAME_STEP)
+        upon: (IDLING)
             addObjectSize: -25
         endUpon: 
-        setEventTrigger: 13, 15
-        upon: 13
+        setEventTrigger: (TIMER), 15
+        upon: (TIMER)
             linkParticle: s32'ctp_406_Missile'
-            clearUpon: 13
+            clearUpon: (TIMER)
             objectHeightScaleSpeedPercent: 20
             setGravity: 0
             setAngle: 0
             setAngleY: 30000
-            upon: (FRAME_STEP)
+            upon: (IDLING)
                 addObjectSize: 15
                 ifOnFrame: Val(20)
-                    Unknown2024: 0x0200000016000000740000000000000000000000000000000000000000000000A861000000000000E8030000
+                    Unknown2024: 2, 22, 116, 0, 0, 0, 0, 0, 25000, 0, 1000
                 endIf: 
                 ifOnFrame: Val(28)
                     Unknown2020: 
@@ -10706,21 +10706,21 @@ beginState: s32'ctp_406_Catapila'
         setGravity: -800
         setAngle: -10000
         setAngleY: -15000
-        upon: (FRAME_STEP)
+        upon: (IDLING)
             addObjectSize: 25
         endUpon: 
-        setEventTrigger: 13, 15
-        upon: 13
+        setEventTrigger: (TIMER), 15
+        upon: (TIMER)
             linkParticle: s32'ctp_406_Missile'
-            clearUpon: 13
+            clearUpon: (TIMER)
             objectHeightScaleSpeedPercent: 20
             setGravity: 0
             setAngle: 0
             setAngleY: -30000
-            upon: (FRAME_STEP)
+            upon: (IDLING)
                 addObjectSize: -5
                 ifOnFrame: Val(20)
-                    Unknown2024: 0x0200000016000000740000000000000000000000000000000000000000000000A861000000000000E8030000
+                    Unknown2024: 2, 22, 116, 0, 0, 0, 0, 0, 25000, 0, 1000
                 endIf: 
                 ifOnFrame: Val(28)
                     Unknown2020: 
@@ -10737,21 +10737,21 @@ beginState: s32'ctp_406_Catapila'
         setObjectSize: 2000
         setAngle: 5000
         setAngleY: -10000
-        upon: (FRAME_STEP)
+        upon: (IDLING)
             addObjectSize: -25
         endUpon: 
-        setEventTrigger: 13, 15
-        upon: 13
+        setEventTrigger: (TIMER), 15
+        upon: (TIMER)
             linkParticle: s32'ctp_406_Missile1'
-            clearUpon: 13
+            clearUpon: (TIMER)
             objectHeightScaleSpeedPercent: 20
             setGravity: 0
             setAngle: 0
             setAngleY: 10000
-            upon: (FRAME_STEP)
+            upon: (IDLING)
                 addObjectSize: 15
                 ifOnFrame: Val(20)
-                    Unknown2024: 0x02000000160000007400000000000000000000000000000000000000000000003075000000000000E8030000
+                    Unknown2024: 2, 22, 116, 0, 0, 0, 0, 0, 30000, 0, 1000
                 endIf: 
                 ifOnFrame: Val(28)
                     Unknown2020: 
@@ -10768,21 +10768,21 @@ beginState: s32'ctp_406_Catapila'
         setObjectSize: 2000
         setAngle: -5000
         setAngleY: -18000
-        upon: (FRAME_STEP)
+        upon: (IDLING)
             addObjectSize: 20
         endUpon: 
-        setEventTrigger: 13, 15
-        upon: 13
+        setEventTrigger: (TIMER), 15
+        upon: (TIMER)
             linkParticle: s32'ctp_406_Missile1'
-            clearUpon: 13
+            clearUpon: (TIMER)
             objectHeightScaleSpeedPercent: 20
             setGravity: 0
             setAngle: 0
             setAngleY: -18000
-            upon: (FRAME_STEP)
+            upon: (IDLING)
                 addObjectSize: -5
                 ifOnFrame: Val(20)
-                    Unknown2024: 0x02000000160000007400000000000000000000000000000000000000000000003075000000000000E8030000
+                    Unknown2024: 2, 22, 116, 0, 0, 0, 0, 0, 30000, 0, 1000
                 endIf: 
                 ifOnFrame: Val(28)
                     Unknown2020: 
@@ -10809,9 +10809,9 @@ beginState: s32'ctp_406_op_bom1'
     upon: (IMMEDIATE)
         setZOffset: -15
         setMaxActionTime: 240
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 2
-        setLinkObjectDestroyOnDamage: 2
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        setLinkObjectDestroyOnDamage: (PARENT)
         setPositionX: -19996
         setPositionY: -24975
         setDepth: -1090
@@ -10825,7 +10825,7 @@ endState:
 
 beginState: s32'CTP_End_bomb'
     upon: (IMMEDIATE)
-        linkObjectPosition: 0
+        linkObjectPosition: (NULL)
         linkParticle: s32'CTP_End_bomb'
         addPositionX: 9998
         addPositionY: -2616
@@ -11392,7 +11392,7 @@ beginState: s32'IMS_DamageAir'
     createParticle: s32'rpg_cmn_mobDie', (HAND_R_3D)
     createParticle: s32'rpg_cmn_mobDie', (CALF_L_3D)
     createParticle: s32'rpg_cmn_mobDie', (FOOT_R_3D)
-    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL_A)
+    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL0)
     Unknown2719: 
     sprite: s32'keep', 2147483647
     deactivateObjectById: (SELF)
@@ -12387,7 +12387,7 @@ beginState: s32'IML_DamageAir'
     createParticle: s32'rpg_cmn_mobDie', (HAND_R_3D)
     createParticle: s32'rpg_cmn_mobDie', (CALF_L_3D)
     createParticle: s32'rpg_cmn_mobDie', (FOOT_R_3D)
-    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL_A)
+    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL0)
     Unknown2719: 
     sprite: s32'keep', 2147483647
     deactivateObjectById: (SELF)
@@ -12468,20 +12468,20 @@ beginState: s32'IML_Atk_Assault'
     hit: 
     velocityXPercent: 400
     velocityXPercentEachFrame: 105
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     privateSE: s32'SE_RPG_IMx_Move'
     privateSE: s32'SE_RPG_IML_Attack_L'
     sprite: s32'iml400_06', 3
     sprite: s32'iml400_07', 3
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     privateSE: s32'SE_RPG_IMx_Move'
     sprite: s32'iml400_08', 3
     sprite: s32'iml400_05', 3
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     privateSE: s32'SE_RPG_IMx_Move'
     sprite: s32'iml400_06', 3
     sprite: s32'iml400_07', 3
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     privateSE: s32'SE_RPG_IMx_Move'
     sprite: s32'iml400_08', 3
     sprite: s32'iml400_09', 3
@@ -12545,20 +12545,20 @@ beginState: s32'IML_Atk_BackStepAssault'
     hit: 
     velocityXPercent: 400
     velocityXPercentEachFrame: 105
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     privateSE: s32'SE_RPG_IMx_Move'
     privateSE: s32'SE_RPG_IML_Attack_L'
     sprite: s32'iml400_06', 3
     sprite: s32'iml400_07', 3
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     privateSE: s32'SE_RPG_IMx_Move'
     sprite: s32'iml400_08', 3
     sprite: s32'iml400_05', 3
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     privateSE: s32'SE_RPG_IMx_Move'
     sprite: s32'iml400_06', 3
     sprite: s32'iml400_07', 3
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     privateSE: s32'SE_RPG_IMx_Move'
     sprite: s32'iml400_08', 3
     sprite: s32'iml400_09', 3
@@ -12603,17 +12603,17 @@ beginState: s32'IML_Atk_MultiAssault'
     sprite: s32'iml402_06', 3
     hit: 
     atkAngle: 20
-    sendSignalToAction: s32'iml_402_Thrust', (SIGNAL_A)
+    sendSignalToAction: s32'iml_402_Thrust', (SIGNAL0)
     privateSE: s32'SE_RPG_IML_Attack_M'
     sprite: s32'iml402_07', 3
     hit: 
     atkAngle: -20
-    sendSignalToAction: s32'iml_402_Thrust', 24
+    sendSignalToAction: s32'iml_402_Thrust', (SIGNAL1)
     privateSE: s32'SE_RPG_IML_Attack_M'
     endSprite: 
     modifyVar: (ADD), Mem(ActReg0), Val(-1)
     gotoLabelIf: s32'Loop', Mem(ActReg0)
-    sendSignalToAction: s32'iml_402_Thrust', 25
+    sendSignalToAction: s32'iml_402_Thrust', (SIGNAL2)
     sprite: s32'iml402_08', 4
     sprite: s32'iml402_09', 4
     sprite: s32'iml402_10', 4
@@ -12652,17 +12652,17 @@ beginState: s32'IML_Atk_MultiAssault2'
     sprite: s32'iml402_06', 3
     hit: 
     atkAngle: 20
-    sendSignalToAction: s32'iml_402_Thrust', (SIGNAL_A)
+    sendSignalToAction: s32'iml_402_Thrust', (SIGNAL0)
     privateSE: s32'SE_RPG_IML_Attack_M'
     sprite: s32'iml402_07', 3
     hit: 
     atkAngle: -20
-    sendSignalToAction: s32'iml_402_Thrust', 24
+    sendSignalToAction: s32'iml_402_Thrust', (SIGNAL1)
     privateSE: s32'SE_RPG_IML_Attack_M'
     endSprite: 
     modifyVar: (ADD), Mem(ActReg0), Val(-1)
     gotoLabelIf: s32'Loop', Mem(ActReg0)
-    sendSignalToAction: s32'iml_402_Thrust', 25
+    sendSignalToAction: s32'iml_402_Thrust', (SIGNAL2)
     sprite: s32'iml402_08', 4
     sprite: s32'iml402_09', 4
     sprite: s32'iml402_10', 4
@@ -12701,17 +12701,17 @@ beginState: s32'IML_Atk_MultiAssault3'
     sprite: s32'iml402_06', 3
     hit: 
     atkAngle: 20
-    sendSignalToAction: s32'iml_402_Thrust', (SIGNAL_A)
+    sendSignalToAction: s32'iml_402_Thrust', (SIGNAL0)
     privateSE: s32'SE_RPG_IML_Attack_M'
     sprite: s32'iml402_07', 3
     hit: 
     atkAngle: -20
-    sendSignalToAction: s32'iml_402_Thrust', 24
+    sendSignalToAction: s32'iml_402_Thrust', (SIGNAL1)
     privateSE: s32'SE_RPG_IML_Attack_M'
     endSprite: 
     modifyVar: (ADD), Mem(ActReg0), Val(-1)
     gotoLabelIf: s32'Loop', Mem(ActReg0)
-    sendSignalToAction: s32'iml_402_Thrust', 25
+    sendSignalToAction: s32'iml_402_Thrust', (SIGNAL2)
     sprite: s32'iml402_08', 4
     sprite: s32'iml402_09', 4
     sprite: s32'iml402_10', 4
@@ -12750,17 +12750,17 @@ beginState: s32'IML_Atk_MultiAssault4'
     sprite: s32'iml402_06', 3
     hit: 
     atkAngle: 20
-    sendSignalToAction: s32'iml_402_Thrust', (SIGNAL_A)
+    sendSignalToAction: s32'iml_402_Thrust', (SIGNAL0)
     privateSE: s32'SE_RPG_IML_Attack_M'
     sprite: s32'iml402_07', 3
     hit: 
     atkAngle: -20
-    sendSignalToAction: s32'iml_402_Thrust', 24
+    sendSignalToAction: s32'iml_402_Thrust', (SIGNAL1)
     privateSE: s32'SE_RPG_IML_Attack_M'
     endSprite: 
     modifyVar: (ADD), Mem(ActReg0), Val(-1)
     gotoLabelIf: s32'Loop', Mem(ActReg0)
-    sendSignalToAction: s32'iml_402_Thrust', 25
+    sendSignalToAction: s32'iml_402_Thrust', (SIGNAL2)
     sprite: s32'iml402_08', 4
     sprite: s32'iml402_09', 4
     sprite: s32'iml402_10', 4
@@ -13293,7 +13293,7 @@ beginState: s32'IMB_DamageAir'
     createParticle: s32'rpg_cmn_mobDie', (HAND_R_3D)
     createParticle: s32'rpg_cmn_mobDie', (CALF_L_3D)
     createParticle: s32'rpg_cmn_mobDie', (FOOT_R_3D)
-    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL_A)
+    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL0)
     Unknown2719: 
     sprite: s32'keep', 2147483647
     deactivateObjectById: (SELF)
@@ -14627,7 +14627,7 @@ beginState: s32'IMC_DamageAir'
     createParticle: s32'rpg_cmn_mobDie', (HAND_R_3D)
     createParticle: s32'rpg_cmn_mobDie', (CALF_L_3D)
     createParticle: s32'rpg_cmn_mobDie', (FOOT_R_3D)
-    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL_A)
+    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL0)
     Unknown2719: 
     sprite: s32'keep', 2147483647
     deactivateObjectById: (SELF)
@@ -15332,7 +15332,7 @@ beginSubroutine: s32'IMCBOSSActions'
     endIf: 
     if: Mem(ObjReg3)
         ifOperation: (IS_EQUAL), Mem(ActReg4), Val(0)
-            upon: 36
+            upon: (FRAME_STEP)
                 ifOperation: (IS_GREATER_OR_EQUAL), Mem(ObjReg4), Val(1)
                     enableSuperArmor: 1
                     superArmorType: (ARMOR)
@@ -15351,18 +15351,18 @@ beginSubroutine: s32'IMCBOSSActions'
             endUpon: 
         endIf: 
         ifOperation: (IS_EQUAL), Mem(ActReg4), Val(1)
-            clearUpon: 36
+            clearUpon: (FRAME_STEP)
         endIf: 
         ifOperation: (IS_EQUAL), Mem(ActReg4), Val(3)
-            clearUpon: 36
+            clearUpon: (FRAME_STEP)
         endIf: 
-        upon: 43
-            checkSomething: 24, 1
+        upon: (INVULN_PRE_HITSTOP)
+            checkStateAttackType: (ATTACKER), 1
             if: Mem(Tmp)
                 modifyVar: (ADD), Mem(ObjReg4), Val(-1)
             endIf: 
             else: 
-                checkSomething: 24, 2
+                checkStateAttackType: (ATTACKER), 2
                 if: Mem(Tmp)
                     modifyVar: (ADD), Mem(ObjReg4), Val(-1)
                 endIf: 
@@ -15717,7 +15717,7 @@ beginState: s32'IMCBOSS_DamageAir'
     createParticle: s32'rpg_cmn_mobDie', (HAND_R_3D)
     createParticle: s32'rpg_cmn_mobDie', (CALF_L_3D)
     createParticle: s32'rpg_cmn_mobDie', (FOOT_R_3D)
-    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL_A)
+    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL0)
     Unknown2719: 
     sprite: s32'keep', 2147483647
     deactivateObjectById: (SELF)
@@ -16784,7 +16784,7 @@ beginState: s32'GBS_DamageAir'
     createParticle: s32'rpg_cmn_mobDie', (HAND_R_3D)
     createParticle: s32'rpg_cmn_mobDie', (CALF_L_3D)
     createParticle: s32'rpg_cmn_mobDie', (FOOT_R_3D)
-    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL_A)
+    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL0)
     Unknown2719: 
     sprite: s32'keep', 2147483647
     deactivateObjectById: (SELF)
@@ -16911,7 +16911,7 @@ beginState: s32'GBS_Atk_JumpGiri'
         counterHitType: 1
         gotoLabelUpon: 4, s32'Top'
         upon: (TOUCH_GROUND)
-            sendSignalToAction: s32'gbs_400_Eff', (SIGNAL_A)
+            sendSignalToAction: s32'gbs_400_Eff', (SIGNAL0)
             pawnAnimation: 4, s32'ims_402_Eff_End', 0
             haltMomentum: 1
             landingEffect: 100, 1, 0
@@ -17003,7 +17003,7 @@ beginState: s32'GBS_Atk_Sliding'
     sprite: s32'gbs401_08', 3
     sprite: s32'gbs401_09', 3
     haltMomentum: 1
-    sendSignalToAction: s32'gbs_401_Eff', (SIGNAL_A)
+    sendSignalToAction: s32'gbs_401_Eff', (SIGNAL0)
     sprite: s32'gbs401_10', 3
     sprite: s32'gbs401_11', 3
     sprite: s32'gbs401_12', 3
@@ -17534,7 +17534,7 @@ beginState: s32'GBB_DamageAir'
     createParticle: s32'rpg_cmn_mobDie', (HAND_R_3D)
     createParticle: s32'rpg_cmn_mobDie', (CALF_L_3D)
     createParticle: s32'rpg_cmn_mobDie', (FOOT_R_3D)
-    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL_A)
+    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL0)
     Unknown2719: 
     sprite: s32'keep', 2147483647
     deactivateObjectById: (SELF)
@@ -17594,8 +17594,8 @@ beginState: s32'GBB_RevengeGuard'
         Unknown1821: 1
         superArmorType: (ARMOR)
         superArmorThrow: 0
-        upon: 41
-            clearUpon: 41
+        upon: (ARMOR)
+            clearUpon: (ARMOR)
             gotoLabelRequests: s32'Revenge'
         endUpon: 
     endUpon: 
@@ -17777,16 +17777,16 @@ beginState: s32'GBB_Atk_ShieldBash'
         disableHitstopForSelf: 0
         counterHitType: 1
         storeValue: Mem(ActReg1), Val(3)
-        upon: 41
-            clearUpon: 41
+        upon: (ARMOR)
+            clearUpon: (ARMOR)
             storeValue: Mem(ActReg0), Val(15)
             modifyVar: (ADD), Mem(ActReg1), Val(1)
         endUpon: 
-        upon: (FRAME_STEP)
+        upon: (IDLING)
             if: Mem(ActReg0)
                 modifyVar: (ADD), Mem(ActReg0), Val(-1)
                 ifNot: Mem(ActReg0)
-                    clearUpon: (FRAME_STEP)
+                    clearUpon: (IDLING)
                     hit: 
                 endIf: 
             endIf: 
@@ -17826,13 +17826,13 @@ beginState: s32'GBB_Atk_ShieldBash'
     modifyVar: (ADD), Mem(ActReg1), Val(-1)
     gotoIfOperation: s32'Loop', (IS_GREATER_OR_EQUAL), Mem(ActReg1), Val(1)
     sprite: s32'gbb402_05', 4
-    clearUpon: 41
-    clearUpon: (FRAME_STEP)
+    clearUpon: (ARMOR)
+    clearUpon: (IDLING)
     enableSuperArmor: 0
     setPushboxWidth: -1
     velocityXPercent: 50
     velocityXPercentEachFrame: 90
-    sendSignalToAction: s32'gbb_402_short_Eff', (SIGNAL_A)
+    sendSignalToAction: s32'gbb_402_short_Eff', (SIGNAL0)
     sprite: s32'gbb402_06', 4
     sprite: s32'gbb402_07', 4
     sprite: s32'gbb402_08', 4
@@ -18282,7 +18282,7 @@ beginState: s32'GBM_DamageAir'
     createParticle: s32'rpg_cmn_mobDie', (HAND_R_3D)
     createParticle: s32'rpg_cmn_mobDie', (CALF_L_3D)
     createParticle: s32'rpg_cmn_mobDie', (FOOT_R_3D)
-    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL_A)
+    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL0)
     Unknown2719: 
     sprite: s32'keep', 2147483647
     deactivateObjectById: (SELF)
@@ -19218,7 +19218,7 @@ beginState: s32'GBD_DamageAir'
     createParticle: s32'rpg_cmn_mobDie', (HAND_R_3D)
     createParticle: s32'rpg_cmn_mobDie', (CALF_L_3D)
     createParticle: s32'rpg_cmn_mobDie', (FOOT_R_3D)
-    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL_A)
+    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL0)
     Unknown2719: 
     sprite: s32'keep', 2147483647
     deactivateObjectById: (SELF)
@@ -19346,7 +19346,7 @@ beginState: s32'GBD_Atk_JumpGiri'
         counterHitType: 1
         gotoLabelUpon: 4, s32'Top'
         upon: (TOUCH_GROUND)
-            sendSignalToAction: s32'gbd_400_Eff', (SIGNAL_A)
+            sendSignalToAction: s32'gbd_400_Eff', (SIGNAL0)
             pawnAnimation: 4, s32'ims_402_Eff_End', 0
             haltMomentum: 1
             landingEffect: 100, 1, 0
@@ -19437,7 +19437,7 @@ beginState: s32'GBD_Atk_Sliding'
     sprite: s32'gbd401_08', 3
     sprite: s32'gbd401_09', 3
     haltMomentum: 1
-    sendSignalToAction: s32'gbd_401_Eff', (SIGNAL_A)
+    sendSignalToAction: s32'gbd_401_Eff', (SIGNAL0)
     sprite: s32'gbd401_10', 3
     sprite: s32'gbd401_11', 3
     sprite: s32'gbd401_12', 3
@@ -19523,7 +19523,7 @@ beginState: s32'GBD_Atk_Throw'
     sprite: s32'gbd000_06', 3
     sprite: s32'gbd000_07', 3
     sprite: s32'gbd030_00', 6
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOperation: (IS_LESSER_OR_EQUAL), Mem(EnemyDistanceX), Val(200000)
             gotoLabelRequests: s32'Throw'
         endIf: 
@@ -19545,7 +19545,7 @@ beginState: s32'GBD_Atk_Throw'
     sprite: s32'gbd030_12', 6
     beginLabel: s32'Throw'
     sprite: s32'gbd405_00', 3
-    clearUpon: (FRAME_STEP)
+    clearUpon: (IDLING)
     haltMomentum: 1
     sprite: s32'gbd405_01', 3
     smartRandomVoiceLine: s16'vNEP_ATK_01_a', 60, s16'vNEP_ATK_01_b', 50, s16'vNEP_ATK_01_c', 50, s16'', 50
@@ -19638,7 +19638,7 @@ beginState: s32'GBD_Atk_Throw2'
     sprite: s32'gbd000_06', 3
     sprite: s32'gbd000_07', 3
     sprite: s32'gbd030_00', 6
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOperation: (IS_LESSER_OR_EQUAL), Mem(EnemyDistanceX), Val(200000)
             gotoLabelRequests: s32'Throw'
         endIf: 
@@ -19660,7 +19660,7 @@ beginState: s32'GBD_Atk_Throw2'
     sprite: s32'gbd030_12', 6
     beginLabel: s32'Throw'
     sprite: s32'gbd405_00', 3
-    clearUpon: (FRAME_STEP)
+    clearUpon: (IDLING)
     haltMomentum: 1
     sprite: s32'gbd405_01', 3
     smartRandomVoiceLine: s16'vNEP_ATK_04_a', 60, s16'vNEP_ATK_04_b', 50, s16'vNEP_ATK_04_c', 50, s16'', 50
@@ -20165,7 +20165,7 @@ beginState: s32'SLN_Damage'
     createParticle: s32'rpg_cmn_mobDie', (HEAD_3D)
     createParticle: s32'rpg_cmn_mobDie', (CHEST_3D)
     createParticle: s32'rpg_cmn_mobDie', (PELVIS_3D)
-    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL_A)
+    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL0)
     Unknown2719: 
     sprite: s32'keep', 2147483647
     deactivateObjectById: (SELF)
@@ -20275,7 +20275,7 @@ beginState: s32'SLN_Damage2'
     createParticle: s32'rpg_cmn_mobDie', (HEAD_3D)
     createParticle: s32'rpg_cmn_mobDie', (CHEST_3D)
     createParticle: s32'rpg_cmn_mobDie', (PELVIS_3D)
-    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL_A)
+    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL0)
     Unknown2719: 
     sprite: s32'keep', 2147483647
     deactivateObjectById: (SELF)
@@ -21164,7 +21164,7 @@ beginState: s32'SLS_Damage'
     createParticle: s32'rpg_cmn_mobDie', (HEAD_3D)
     createParticle: s32'rpg_cmn_mobDie', (CHEST_3D)
     createParticle: s32'rpg_cmn_mobDie', (PELVIS_3D)
-    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL_A)
+    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL0)
     Unknown2719: 
     sprite: s32'keep', 2147483647
     deactivateObjectById: (SELF)
@@ -22052,7 +22052,7 @@ beginState: s32'SLG_Damage'
     createParticle: s32'rpg_cmn_mobDie', (HEAD_3D)
     createParticle: s32'rpg_cmn_mobDie', (CHEST_3D)
     createParticle: s32'rpg_cmn_mobDie', (PELVIS_3D)
-    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL_A)
+    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL0)
     Unknown2719: 
     sprite: s32'keep', 2147483647
     deactivateObjectById: (SELF)
@@ -22927,7 +22927,7 @@ beginState: s32'WON_Damage'
     createParticle: s32'rpg_cmn_mobDie', (HAND_R_3D)
     createParticle: s32'rpg_cmn_mobDie', (CALF_L_3D)
     createParticle: s32'rpg_cmn_mobDie', (FOOT_R_3D)
-    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL_A)
+    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL0)
     Unknown2719: 
     sprite: s32'keep', 2147483647
     deactivateObjectById: (SELF)
@@ -23877,7 +23877,7 @@ beginState: s32'WOS_Damage'
     createParticle: s32'rpg_cmn_mobDie', (HAND_R_3D)
     createParticle: s32'rpg_cmn_mobDie', (CALF_L_3D)
     createParticle: s32'rpg_cmn_mobDie', (FOOT_R_3D)
-    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL_A)
+    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL0)
     Unknown2719: 
     sprite: s32'keep', 2147483647
     deactivateObjectById: (SELF)
@@ -24854,7 +24854,7 @@ beginState: s32'WOR_Damage'
     createParticle: s32'rpg_cmn_mobDie', (HAND_R_3D)
     createParticle: s32'rpg_cmn_mobDie', (CALF_L_3D)
     createParticle: s32'rpg_cmn_mobDie', (FOOT_R_3D)
-    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL_A)
+    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL0)
     Unknown2719: 
     sprite: s32'keep', 2147483647
     deactivateObjectById: (SELF)
@@ -25530,7 +25530,7 @@ beginState: s32'ANG_Tojo_VLT01'
     beginLabel: s32'loop_stand'
     sprite: s32'ang000_00', 6
     setGravity: 50
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOperation: (IS_LESSER_OR_EQUAL), Mem(PosY), Val(330000)
             physicsYImpulse: 3000
         endIf: 
@@ -25648,7 +25648,7 @@ endState:
 beginState: s32'ANG_Stand'
     upon: (IMMEDIATE)
         callSubroutine: s32'ANGActions'
-        upon: (FRAME_STEP)
+        upon: (IDLING)
             ifOperation: (IS_LESSER_OR_EQUAL), Mem(PosY), Val(330000)
                 physicsYImpulse: 3000
             endIf: 
@@ -25694,7 +25694,7 @@ endState:
 beginState: s32'ANG_StandLoop'
     upon: (IMMEDIATE)
         callSubroutine: s32'ANGActions'
-        upon: (FRAME_STEP)
+        upon: (IDLING)
             ifOperation: (IS_LESSER_OR_EQUAL), Mem(PosY), Val(330000)
                 physicsYImpulse: 3000
             endIf: 
@@ -25933,7 +25933,7 @@ beginState: s32'ANG_Damage'
     createParticle: s32'rpg_cmn_mobDie', (HAND_R_3D)
     createParticle: s32'rpg_cmn_mobDie', (FOOT_L_3D)
     createParticle: s32'rpg_cmn_mobDie', (FOOT_R_3D)
-    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL_A)
+    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL0)
     Unknown2719: 
     sprite: s32'keep', 2147483647
     deactivateObjectById: (SELF)
@@ -26370,7 +26370,7 @@ beginState: s32'AAN_Tojo_GCY00'
     beginLabel: s32'loop'
     sprite: s32'aan000_00', 6
     setGravity: 50
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOperation: (IS_LESSER_OR_EQUAL), Mem(PosY), Val(330000)
             physicsYImpulse: 3000
         endIf: 
@@ -26416,7 +26416,7 @@ endState:
 beginState: s32'AAN_Stand'
     upon: (IMMEDIATE)
         callSubroutine: s32'AANActions'
-        upon: (FRAME_STEP)
+        upon: (IDLING)
             ifOperation: (IS_LESSER_OR_EQUAL), Mem(PosY), Val(330000)
                 physicsYImpulse: 3000
             endIf: 
@@ -26462,7 +26462,7 @@ endState:
 beginState: s32'AAN_StandLoop'
     upon: (IMMEDIATE)
         callSubroutine: s32'AANActions'
-        upon: (FRAME_STEP)
+        upon: (IDLING)
             ifOperation: (IS_LESSER_OR_EQUAL), Mem(PosY), Val(330000)
                 physicsYImpulse: 3000
             endIf: 
@@ -26701,7 +26701,7 @@ beginState: s32'AAN_Damage'
     createParticle: s32'rpg_cmn_mobDie', (HAND_R_3D)
     createParticle: s32'rpg_cmn_mobDie', (FOOT_L_3D)
     createParticle: s32'rpg_cmn_mobDie', (FOOT_R_3D)
-    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL_A)
+    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL0)
     Unknown2719: 
     sprite: s32'keep', 2147483647
     deactivateObjectById: (SELF)
@@ -27367,7 +27367,7 @@ beginState: s32'CTP_Damage'
     setLightRedColor: 400
     setLightGreenColor: 400
     setLightBlueColor: 400
-    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL_A)
+    sendSignalToAction: s32'rpg_GetTreasureBoxBoss', (SIGNAL0)
     Unknown2719: 
     sprite: s32'keep', 2147483647
     deactivateObjectById: (SELF)

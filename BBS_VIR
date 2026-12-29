@@ -1375,7 +1375,6 @@ beginSubroutine: s32'RoundInit'
         addMoveFlag: (REQUIRES_50_METER)
         Unknown1431: 919
         Unknown1514: 2
-        forceDisableFlag: 262144
         movePriority: 30
         addMoveFlag: (VARIABLE_0_FALSE)
     endMove: 
@@ -1390,7 +1389,6 @@ beginSubroutine: s32'RoundInit'
         addMoveFlag: (REQUIRES_50_METER)
         Unknown1431: 919
         Unknown1514: 2
-        forceDisableFlag: 262144
         movePriority: 70
         addMoveFlag: (VARIABLE_0_TRUE)
     endMove: 
@@ -1883,6 +1881,12 @@ beginSubroutine: s32'RoundInit'
     vsCharaMouthTable: s16'VS_SOK', s16'vVIR_APR_01_a', s32'c4r20c7r17c56r9c4r26c3r4c3r39c2r', s32'25c68r4c4r65c34r9c3r98c16', s32'', s32''
     vsCharaMouthTable: s16'VS_SOK', s16'vVIR_APR_01_b', s32'c4r30c1r1c4r26c3r55c16', s32'', s32'', s32''
     vsCharaMouthTable: s16'VS_SOK', s16'vVIR_WIN_01', s32'c4r18c2r53c37r14c3r12c25', s32'', s32'', s32''
+    vsCharaMouthTable: s16'VS_KSH', s16'vVIR_APR_00_a', s32'c4r39c3r28c10', s32'', s32'', s32''
+    vsCharaMouthTable: s16'VS_KSH', s16'vVIR_APR_00_b', s32'c4r34c30r25c2r20c1r6c1r49c55r12c', s32'1r60c6r10c9r40c2r69c12', s32'', s32''
+    vsCharaMouthTable: s16'VS_KSH', s16'vVIR_APR_00_c', s32'c4r37c11', s32'', s32'', s32''
+    vsCharaMouthTable: s16'VS_KSH', s16'vVIR_APR_01_a', s32'c5r40c2r6c1r76c1r38c2r14c31r7c2r', s32'6c1r24c2r57c3r90c16', s32'', s32''
+    vsCharaMouthTable: s16'VS_KSH', s16'vVIR_APR_01_b', s32'c4r11c1r7c2r61c10', s32'', s32'', s32''
+    vsCharaMouthTable: s16'VS_KSH', s16'vVIR_WIN_01', s32'c4r30c30r50c10', s32'', s32'', s32''
     linkPawn: s32''
     beginMeshSet: s32'high'
         addToMeshSet: s32'Body'
@@ -2216,7 +2220,7 @@ beginSubroutine: s32'RoundInit'
     resetMaterialSet: 
     changeDefaultMeshSet: 
     if: Mem(IsTrainingMode)
-        getTrainingItemVal: s32'ETMI_UniqueGauge_VIR_Transform', 2, 61
+        getTrainingItemVal: s32'ETMI_UniqueGauge_VIR_Transform', Mem(GTmpReg0)
         if: Mem(GTmpReg0)
             callSubroutine: s32'MeshSet_Limited_Setting'
             storeValue: Mem(PlayerVal0), Val(1)
@@ -2227,12 +2231,12 @@ endSubroutine:
 beginSubroutine: s32'MeshSet_Limited_Setting'
     swapMeshSet: s32'limited'
     setDefaultMeshSet: s32'limited'
-    Unknown2314: 0x4D535F32000000000000000000000000000000000000000000000000000000004D535F325F6C696D697465640000000000000000000000000000000000000000
-    Unknown2314: 0x4D535F33000000000000000000000000000000000000000000000000000000004D535F335F6C696D697465640000000000000000000000000000000000000000
-    Unknown2314: 0x4D535F34000000000000000000000000000000000000000000000000000000004D535F345F6C696D697465640000000000000000000000000000000000000000
-    Unknown2314: 0x4D535F31320000000000000000000000000000000000000000000000000000004D535F31325F6C696D6974656400000000000000000000000000000000000000
-    Unknown2314: 0x4D535F31330000000000000000000000000000000000000000000000000000004D535F31335F6C696D6974656400000000000000000000000000000000000000
-    Unknown2314: 0x4D535F31340000000000000000000000000000000000000000000000000000004D535F31345F6C696D6974656400000000000000000000000000000000000000
+    meshSetNameExchange: s32'MS_2', s32'MS_2_limited'
+    meshSetNameExchange: s32'MS_3', s32'MS_3_limited'
+    meshSetNameExchange: s32'MS_4', s32'MS_4_limited'
+    meshSetNameExchange: s32'MS_12', s32'MS_12_limited'
+    meshSetNameExchange: s32'MS_13', s32'MS_13_limited'
+    meshSetNameExchange: s32'MS_14', s32'MS_14_limited'
 endSubroutine: 
 
 beginSubroutine: s32'MeshSet_Limited_sabun_Setting'
@@ -2249,7 +2253,7 @@ endSubroutine:
 beginSubroutine: s32'OnFrameStep'
     callSubroutine: s32'cmnTest'
     if: Mem(PlayerVal0)
-        counterHitFrozenTime: 0, 1250
+        tensionMultiplier: Val(1250)
     endIf: 
 endSubroutine: 
 
@@ -2291,7 +2295,7 @@ endSubroutine:
 
 beginSubroutine: s32'OnActionBegin'
     callSubroutine: s32'cmn_FN_OnActionBegin'
-    checkSomething: 3, 3
+    checkStateAttackType: (PLAYER), 3
     if: Mem(Tmp)
         Unknown1924: 0, 1
         Unknown1924: 1, 1
@@ -2548,8 +2552,10 @@ beginSubroutine: s32'OnActionBegin'
                             Unknown1631: s32'AntiAir_A_SA'
                         endIf: 
                         ifOperation: (IS_LESSER_OR_EQUAL), Mem(EnemyDistanceX), Val(650000)
-                            Unknown1631: s32'SpecialChevalier_D_SA'
-                            Unknown1631: s32'SpecialChevalier_D_Lmt_SA'
+                            ifOperation: (IS_LESSER), Mem(441), Val(1)
+                                Unknown1631: s32'SpecialChevalier_D_SA'
+                                Unknown1631: s32'SpecialChevalier_D_Lmt_SA'
+                            endIf: 
                         endIf: 
                     endElse: 
                     checkMoveFlag: 38
@@ -2868,8 +2874,10 @@ beginSubroutine: s32'OnActionBegin'
                     endIf: 
                     ifOperation: (IS_LESSER_OR_EQUAL), Mem(EnemyDistanceX), Val(650000)
                         ifOperation: (IS_LESSER_OR_EQUAL), Mem(EnemyDistanceY), Val(0)
-                            Unknown1631: s32'SpecialChevalier_D_SA'
-                            Unknown1631: s32'SpecialChevalier_D_Lmt_SA'
+                            ifOperation: (IS_LESSER), Mem(441), Val(1)
+                                Unknown1631: s32'SpecialChevalier_D_SA'
+                                Unknown1631: s32'SpecialChevalier_D_Lmt_SA'
+                            endIf: 
                         endIf: 
                     endIf: 
                     checkMoveFlag: 38
@@ -2985,8 +2993,10 @@ beginSubroutine: s32'OnActionBegin'
                             Unknown1631: s32'AntiAir_A_SA'
                         endIf: 
                         ifOperation: (IS_LESSER_OR_EQUAL), Mem(EnemyDistanceX), Val(650000)
-                            Unknown1631: s32'SpecialChevalier_D_SA'
-                            Unknown1631: s32'SpecialChevalier_D_Lmt_SA'
+                            ifOperation: (IS_LESSER), Mem(441), Val(1)
+                                Unknown1631: s32'SpecialChevalier_D_SA'
+                                Unknown1631: s32'SpecialChevalier_D_Lmt_SA'
+                            endIf: 
                         endIf: 
                     endElse: 
                     checkMoveFlag: 38
@@ -3421,10 +3431,10 @@ beginSubroutine: s32'StandBy_Photo'
     setAngleX: 2000
     setAngleY: 16000
     setAngle: 4000
-    upon: 36
+    upon: (FRAME_STEP)
         storeValue: Mem(ObjReg0), Val(0)
     endUpon: 
-    stackObjectEx: (SELF), 11, 22, 11
+    stackObjectEx: (SELF), (STACK7), (ENEMY), (STACK7)
     runOnObject: (STACK7)
         addPositionX: 182500
         addPositionY: 337000
@@ -3442,8 +3452,8 @@ beginSubroutine: s32'StandBy_Photo2'
     setAngleX: 0
     setAngleY: 352000
     setAngle: 0
-    clearUpon: 36
-    stackObjectEx: (SELF), 11, 22, 11
+    clearUpon: (FRAME_STEP)
+    stackObjectEx: (SELF), (STACK7), (ENEMY), (STACK7)
     runOnObject: (STACK7)
         setPositionX: 0
         setPositionY: 0
@@ -3459,10 +3469,10 @@ endSubroutine:
 
 beginState: s32'CmnActStand'
     startEyeBlinkEx: -1, 0, 1000
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         if: Mem(MatchEnd)
             if: Mem(PlayerVal0)
-                clearUpon: (FRAME_STEP)
+                clearUpon: (IDLING)
                 Unknown2100: 600
                 gotoLabelRequests: s32'kaijo'
             endIf: 
@@ -3698,7 +3708,7 @@ beginState: s32'CmnActFWalk'
     sprite: s32'vir030_00', 5
     beginLabel: s32'loop'
     sprite: s32'vir030_01', 5
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     if: Mem(PlayerVal0)
         cmnSfx: s32'SE_BTL_MetalArmorNormal_2'
     endIf: 
@@ -3711,7 +3721,7 @@ beginState: s32'CmnActFWalk'
     sprite: s32'vir030_05', 5
     sprite: s32'vir030_06', 5
     sprite: s32'vir030_07', 5
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     if: Mem(PlayerVal0)
         cmnSfx: s32'SE_BTL_MetalArmorNormal_2'
     endIf: 
@@ -3732,7 +3742,7 @@ beginState: s32'CmnActBWalk'
     sprite: s32'vir031_00', 5
     beginLabel: s32'loop'
     sprite: s32'vir031_01', 5
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     if: Mem(PlayerVal0)
         cmnSfx: s32'SE_BTL_MetalArmorNormal_2'
     endIf: 
@@ -3745,7 +3755,7 @@ beginState: s32'CmnActBWalk'
     sprite: s32'vir031_05', 5
     sprite: s32'vir031_06', 5
     sprite: s32'vir031_07', 5
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     if: Mem(PlayerVal0)
         cmnSfx: s32'SE_BTL_MetalArmorNormal_2'
     endIf: 
@@ -3769,7 +3779,7 @@ beginState: s32'CmnActFDash'
     callSubroutine: s32'MeshSet_Limited_sabun_Setting'
     beginLabel: s32'loop'
     sprite: s32'vir033_01', 4
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     if: Mem(PlayerVal0)
         cmnSfx: s32'SE_BTL_MetalArmorNormal_2'
     endIf: 
@@ -3781,7 +3791,7 @@ beginState: s32'CmnActFDash'
     sprite: s32'vir033_04', 4
     sprite: s32'vir033_05', 4
     sprite: s32'vir033_06', 4
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     if: Mem(PlayerVal0)
         cmnSfx: s32'SE_BTL_MetalArmorNormal_2'
     endIf: 
@@ -3797,9 +3807,9 @@ beginState: s32'CmnActFDash'
 endState: 
 
 beginState: s32'CmnActFDashStop'
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOperation: (IS_EQUAL), Mem(OnIdlingTime), Val(5)
-            clearUpon: (FRAME_STEP)
+            clearUpon: (IDLING)
             callSubroutine: s32'cmnNandemoCancel'
         endIf: 
     endUpon: 
@@ -4040,14 +4050,14 @@ beginState: s32'entry_1p01'
         Unknown1665: 
         setPositionX: 0
     endUpon: 
-    upon: (SIGNAL_B)
+    upon: (SIGNAL9)
         jumpToState: s32'entry_1p03'
     endUpon: 
     sprite: s32'null', 2147483647
     if: Mem(248)
         swapMeshSet: s32'high'
         playAnimation: s32'vir700cs_1P_01', 0
-        upon: (FRAME_STEP)
+        upon: (IDLING)
             ifOnFrame: Val(0)
                 callSubroutine: s32'cmnEntry1p01PP'
                 createObject: s32'cmn_OverrayBinet', (PLAYER)
@@ -4105,7 +4115,7 @@ beginState: s32'entry_2p01'
     swapMeshSet: s32'high_all'
     playAnimation: s32'vir700cs_2p_01', 0
     playCameraAnimation: s32'vir700cs_2p_cam01', 23, 0, -1
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOnFrame: Val(71)
             characterSfx: s32'vir_entry_2P_00'
         endIf: 
@@ -4154,8 +4164,8 @@ beginState: s32'entry_2p01'
         if: Mem(ActReg0)
             ifNot: Mem(IsMouthDoing)
                 storeValue: Mem(ActReg0), Val(0)
-                clearUpon: (FRAME_STEP)
-                upon: (FRAME_STEP)
+                clearUpon: (IDLING)
+                upon: (IDLING)
                     ifOnFrame: Val(1)
                         if: Mem(ActReg6)
                             playAnimation: s32'vir701cs_2p_03', 0
@@ -4309,7 +4319,7 @@ beginState: s32'entry_1p03'
         endElse: 
     endElse: 
     swapMeshSet: s32'high'
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOnFrame: Val(0)
             createObject: s32'cmn_OverrayBinet', (PLAYER)
             Unknown2583: 4200, 0, 3, 243300, 41200, 5400
@@ -4364,8 +4374,8 @@ beginState: s32'entry_1p03'
     beginLabel: s32'vir700cs_1P_05'
     sprite: s32'null', 2147483647
     storeValue: Mem(ActReg0), Val(0)
-    clearUpon: (FRAME_STEP)
-    upon: (FRAME_STEP)
+    clearUpon: (IDLING)
+    upon: (IDLING)
         ifNot: Mem(IsMouthDoing)
             ifOnFrame: Val(1)
                 updateOrthoBlend: 1
@@ -4454,12 +4464,12 @@ beginState: s32'entry_2p03'
     upon: (IMMEDIATE)
         Unknown1665: 
     endUpon: 
-    upon: (SIGNAL_B)
+    upon: (SIGNAL9)
         gotoLabelRequests: s32'end'
     endUpon: 
     sprite: s32'null', 2147483647
     swapMeshSet: s32'high'
-    upon: (FRAME_STEP)
+    upon: (IDLING)
     endUpon: 
     Unknown2050: 0
     endSprite: 
@@ -4473,7 +4483,7 @@ beginState: s32'entry_2p03'
 endState: 
 
 beginState: s32'CmnActRoundWin'
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOperation: (IS_EQUAL), Mem(OnIdlingTime), Val(300)
             Unknown1703: 
         endIf: 
@@ -4487,7 +4497,7 @@ beginState: s32'CmnActRoundWin'
     sprite: s32'vir600_03', 5
     sprite: s32'vir600_04', 5
     sprite: s32'vir600_05', 5
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     if: Mem(PlayerVal0)
         cmnSfx: s32'SE_BTL_MetalArmorNormal_2'
     endIf: 
@@ -4559,7 +4569,7 @@ beginState: s32'CmnActMatchWin'
     hideAllButSelf: 1
     swapMeshSet: s32'high_matchwin'
     callSubroutine: s32'UniqueE_ColorChange'
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOnFrame: Val(0)
             createObject: s32'cmn_OverrayBinet', (PLAYER)
             setMotionBlurAmount: 0
@@ -4664,7 +4674,7 @@ beginState: s32'CmnActMatchWin'
     hideAllButSelf: 1
     swapMeshSet: s32'high_matchwin'
     callSubroutine: s32'UniqueE_ColorChange'
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOnFrame: Val(0)
             createObject: s32'cmn_OverrayBinet', (PLAYER)
             setMotionBlurAmount: 0
@@ -4775,7 +4785,7 @@ beginState: s32'CmnActMatchWinKaihouOugi'
     playCameraAnimation: s32'vir442cs', 23, 0, -1
     hideAllButSelf: 1
     swapMeshSet: s32'high'
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOnFrame: Val(0)
             ifNot: Mem(PlayerVal0)
                 createObject: s32'vir_442_CSWhiteOut', (PLAYER)
@@ -4833,7 +4843,7 @@ beginState: s32'CmnActMatchWinKaihouOugi'
     playCameraAnimation: s32'vir445cs', 23, 0, -1
     hideAllButSelf: 1
     swapMeshSet: s32'high_matchwin_KaihouOugi'
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOnFrame: Val(0)
             deactivateObjectByName: s32'vir_444_CSWhiteOut'
             createObject: s32'vir_445_CSWhiteOut', (PLAYER)
@@ -4895,7 +4905,7 @@ beginState: s32'CmnActMatchWinKaihouOugi'
     playCameraAnimation: s32'vir446cs', 23, 0, -1
     hideAllButSelf: 1
     swapMeshSet: s32'high_shadow_limited'
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOnFrame: Val(0)
             deactivateObjectByName: s32'vir_444_CSWhiteOut'
             createObject: s32'vir_445_CSWhiteOut', (PLAYER)
@@ -5126,7 +5136,7 @@ beginState: s32'GC_Attack'
     sprite: s32'vir350_05', 3
     sprite: s32'vir350_06', 3
     sprite: s32'vir350_07', 1
-    sendSignalToAction: s32'vir_350_Eff', (SIGNAL_A)
+    sendSignalToAction: s32'vir_350_Eff', (SIGNAL0)
     createObject: s32'vir_350_Slash_Eff', (PLAYER)
     sprite: s32'vir350_08', 2
     sprite: s32'vir350_09', 3
@@ -5137,7 +5147,7 @@ beginState: s32'GC_Attack'
     sprite: s32'vir350_13', 3
     sprite: s32'vir350_14', 3
     sprite: s32'vir350_15', 3
-    sendSignalToAction: s32'vir_350_Eff', 24
+    sendSignalToAction: s32'vir_350_Eff', (SIGNAL1)
     sprite: s32'vir350_16', 3
     sprite: s32'vir350_17', 3
     sprite: s32'vir350_18', 3
@@ -5160,7 +5170,7 @@ beginState: s32'CancelDash'
     sprite: s32'vir033_00', 2
     beginLabel: s32'loop'
     sprite: s32'vir033_01', 4
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     if: Mem(PlayerVal0)
         cmnSfx: s32'SE_BTL_MetalArmorNormal_2'
     endIf: 
@@ -5172,7 +5182,7 @@ beginState: s32'CancelDash'
     sprite: s32'vir033_04', 4
     sprite: s32'vir033_05', 4
     sprite: s32'vir033_06', 4
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     if: Mem(PlayerVal0)
         cmnSfx: s32'SE_BTL_MetalArmorNormal_2'
     endIf: 
@@ -5212,7 +5222,7 @@ beginState: s32'CancelDash'
     sprite: s32'vir306_10', 1
     zLine: 0, 1
     haltMomentum: 1
-    sendSignalToAction: s32'vir_306_BurstEff', (SIGNAL_A)
+    sendSignalToAction: s32'vir_306_BurstEff', (SIGNAL0)
     createObject: s32'vir_306_nokoshiEff', (PLAYER)
     sprite: s32'vir306_11', 2
     attackEndDelay: 
@@ -5249,14 +5259,17 @@ beginState: s32'CancelDash'
     hit: 
     damageEffect: 2, s32'VIR_SPHitEff_Long'
     createObject: s32'vir_310_BurstEff', (PLAYER)
-    smartRandomVoiceLine: s16'vVIR_ATKHard_01', 100, s16'', 0, s16'', 0, s16'', 0
+    checkCurrentStateEntryName: s32'CancelDash_Ex'
+    ifNot: Mem(Tmp)
+        smartRandomVoiceLine: s16'vVIR_ATKHard_01', 100, s16'', 0, s16'', 0, s16'', 0
+    endIf: 
     cmnSfx: s32'SE_BTL_SwingWeaponRodL'
     characterSfx: s32'vir_12_2'
     beginLabel: s32'Limited_Landing'
     sprite: s32'vir310_10', 1
     zLine: 0, 1
     haltMomentum: 1
-    sendSignalToAction: s32'vir_310_BurstEff', (SIGNAL_A)
+    sendSignalToAction: s32'vir_310_BurstEff', (SIGNAL0)
     createObject: s32'vir_310_nokoshiEff', (PLAYER)
     Unknown412: 0, 1, 8, 0
     Unknown413: 4, 1, 8, 0
@@ -5387,7 +5400,7 @@ endState:
 beginState: s32'NmlAtk5A3rd_B'
     upon: (IMMEDIATE)
         callSubroutine: s32'cmnAtk5A3rdLow_AtkInit'
-        wallPushback: 0, 1400
+        wallPushback: Val(1400)
         hitEffectSlash: 1
         atkAngle: 340
     endUpon: 
@@ -5420,8 +5433,8 @@ endState:
 beginState: s32'NmlAtk5A3rd_C'
     upon: (IMMEDIATE)
         callSubroutine: s32'cmnAtk5A3rdMid_AtkInit'
-        wallPushback: 0, 1450
-        wallPushbackOnHit: 0, 1750
+        wallPushback: Val(1450)
+        wallPushbackOnHit: Val(1750)
         hitEffectSlash: 1
         atkAngle: 300
     endUpon: 
@@ -5725,7 +5738,7 @@ beginState: s32'NmlAtk5D'
         attackLockAction: s32'Atk5DExe'
         Unknown1042: 1
         Unknown1131: 0
-        upon: (FRAME_STEP)
+        upon: (IDLING)
             ifOperation: (IS_GREATER_OR_EQUAL), Mem(ActionTime), Val(24)
                 ifOperation: (IS_LESSER_OR_EQUAL), Mem(EnemyFrontDistance), Val(200000)
                     gotoLabelRequests: s32'Atk'
@@ -5749,7 +5762,7 @@ beginState: s32'NmlAtk5D'
     Unknown455: s32'bg_dash', 100
     sprite: s32'vir208_19', 3
     sprite: s32'vir033_01', 4
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     cmnSfx: s32'SE_BTL_MetalArmorLight'
     Unknown455: s32'bg_dash', 100
     sprite: s32'vir033_02', 4
@@ -5758,7 +5771,7 @@ beginState: s32'NmlAtk5D'
     sprite: s32'vir033_04', 4
     beginLabel: s32'Atk'
     sprite: s32'vir208_00', 1
-    clearUpon: (FRAME_STEP)
+    clearUpon: (IDLING)
     setAcceleration: 0
     velocityXPercentEachFrame: 50
     Unknown455: s32'bg_dash', 100
@@ -5905,8 +5918,8 @@ beginState: s32'NmlAtk5D_Limited'
         addWhiffCancelOption: s32'NmlAtk5D_Limited_Attack'
         whiffCancelOptionBufferTime: s32'NmlAtk5D_Limited_Attack', 10
         exitStateUpon: (ACTION_END), s32'NmlAtk5D_Limited_Stand'
-        upon: 11
-            sendSignalToAction: s32'vir_210_Bit', (SIGNAL_B)
+        upon: (RECEIVE_ATTACK)
+            sendSignalToAction: s32'vir_210_Bit', (SIGNAL9)
         endUpon: 
     endUpon: 
     sprite: s32'vir210_00', 2
@@ -5956,18 +5969,18 @@ beginState: s32'NmlAtk5D_Limited_Stand'
         addWhiffCancelOption: s32'NmlAtk5D_Limited_Jump'
         addWhiffCancelOption: s32'NmlAtk5D_Limited_Down'
         addWhiffCancelOption: s32'NmlAtk5D_Limited_Attack'
-        upon: (FRAME_STEP)
+        upon: (IDLING)
             modifyVar: (ADD), Mem(ActReg0), Val(1)
             ifNot: Mem(BattleDoing)
                 modifyVar: (ADD), Mem(ActReg0), Val(10)
             endIf: 
             ifOperation: (IS_GREATER_OR_EQUAL), Mem(ActReg0), Val(120)
-                clearUpon: (FRAME_STEP)
+                clearUpon: (IDLING)
                 gotoLabelRequests: s32'End'
             endIf: 
         endUpon: 
-        upon: 11
-            sendSignalToAction: s32'vir_210_Bit', (SIGNAL_B)
+        upon: (RECEIVE_ATTACK)
+            sendSignalToAction: s32'vir_210_Bit', (SIGNAL9)
         endUpon: 
     endUpon: 
     beginLabel: s32'Loop'
@@ -5986,7 +5999,7 @@ beginState: s32'NmlAtk5D_Limited_Stand'
     sprite: s32'vir020_00ex01', 3
     physicsYImpulse: 8000
     resetGravity: 
-    sendSignalToAction: s32'vir_210_Bit', (SIGNAL_B)
+    sendSignalToAction: s32'vir_210_Bit', (SIGNAL9)
     callSubroutine: s32'MeshSet_Limited_sabun_Setting'
     enableWhiffCancel: 0
     landingRecovery: 3, 1
@@ -6020,7 +6033,7 @@ beginState: s32'NmlAtk5D_Limited_FDash'
     sprite: s32'vir212_02', 1
     sprite: s32'vir212_03', 2
     physicsXImpulse: 50000
-    sendSignalToAction: s32'vir_210_Bit', (SIGNAL_B)
+    sendSignalToAction: s32'vir_210_Bit', (SIGNAL9)
     smartRandomVoiceLine: s16'vVIR_ATKAby_05', 100, s16'', 100, s16'', 0, s16'', 0
     sprite: s32'vir212_04', 2
     enableWhiffCancel: 1
@@ -6056,7 +6069,7 @@ beginState: s32'NmlAtk5D_Limited_BDash'
     sprite: s32'vir213_01', 1
     sprite: s32'vir213_02', 2
     sprite: s32'vir213_03', 3
-    sendSignalToAction: s32'vir_210_Bit', (SIGNAL_B)
+    sendSignalToAction: s32'vir_210_Bit', (SIGNAL9)
     physicsXImpulse: -15000
     physicsYImpulse: 15000
     setGravity: 1800
@@ -6088,7 +6101,7 @@ beginState: s32'NmlAtk5D_Limited_Jump'
     endUpon: 
     sprite: s32'vir214_00', 1
     haltMomentum: 1
-    sendSignalToAction: s32'vir_210_Bit', (SIGNAL_B)
+    sendSignalToAction: s32'vir_210_Bit', (SIGNAL9)
     createObject: s32'vir_214_Limited_Jump_Bit', (PLAYER)
     sprite: s32'vir214_01', 1
     sprite: s32'vir214_02', 2
@@ -6149,7 +6162,7 @@ beginState: s32'NmlAtk5D_Limited_Down'
     haltMomentum: 1
     physicsYImpulse: 8000
     resetGravity: 
-    sendSignalToAction: s32'vir_210_Bit', (SIGNAL_B)
+    sendSignalToAction: s32'vir_210_Bit', (SIGNAL9)
     callSubroutine: s32'MeshSet_Limited_sabun_Setting'
     landingRecovery: 3, 1
     sprite: s32'vir020_03ex01', 3
@@ -6183,12 +6196,12 @@ beginState: s32'NmlAtk5D_Limited_Attack'
         counterHitGroundBounceYVelocityPercent: 30
         groundHitEffect: (FORCE_CROUCH)
         enemyHitstopAddition: 0, 0, 2
-        wallPushback: 0, 787
+        wallPushback: Val(787)
         clashLevel: 2
         hitEffectFire: 1
         damageEffect: 4, s32'cmn_thrust_l'
         atkAngle: -20
-        ignorePushbackXScaling: 3
+        Unknown988: 3
         enableSpecialCancel: 0
         gotoLabelUpon: (TOUCH_GROUND), s32'Landing'
     endUpon: 
@@ -6202,11 +6215,11 @@ beginState: s32'NmlAtk5D_Limited_Attack'
     physicsYImpulse: 15000
     setGravity: 3300
     setPushboxHeight: 350000
-    sendSignalToAction: s32'vir_210_Bit', (SIGNAL_B)
-    upon: (FRAME_STEP)
+    sendSignalToAction: s32'vir_210_Bit', (SIGNAL9)
+    upon: (IDLING)
         ifOperation: (IS_GREATER_OR_EQUAL), Mem(EnemyFrontDistance), Val(0)
             ifOperation: (IS_LESSER_OR_EQUAL), Mem(EnemyFrontDistance), Val(150000)
-                clearUpon: (FRAME_STEP)
+                clearUpon: (IDLING)
                 velocityXPercent: 30
             endIf: 
         endIf: 
@@ -6236,9 +6249,9 @@ beginState: s32'NmlAtk5D_Limited_Attack'
     gotoLabel: s32'Loop'
     beginLabel: s32'Landing'
     sprite: s32'vir211_11', 3
-    clearUpon: (FRAME_STEP)
+    clearUpon: (IDLING)
     setPushboxHeight: -1
-    sendSignalToAction: s32'vir_211_ThurustEff', (SIGNAL_A)
+    sendSignalToAction: s32'vir_211_ThurustEff', (SIGNAL0)
     sprite: s32'vir211_12', 3
     sprite: s32'vir010_21', 2
 endState: 
@@ -6406,7 +6419,7 @@ beginState: s32'GuardCrash'
     sprite: s32'vir350_06', 3
     sprite: s32'vir350_07', 1
     hit: 
-    sendSignalToAction: s32'vir_350_Eff', (SIGNAL_A)
+    sendSignalToAction: s32'vir_350_Eff', (SIGNAL0)
     createObject: s32'vir_350_Slash_Eff', (PLAYER)
     sprite: s32'vir350_08', 2
     sprite: s32'vir350_09', 3
@@ -6416,7 +6429,7 @@ beginState: s32'GuardCrash'
     sprite: s32'vir350_13', 3
     sprite: s32'vir350_14', 3
     sprite: s32'vir350_15', 3
-    sendSignalToAction: s32'vir_350_Eff', 24
+    sendSignalToAction: s32'vir_350_Eff', (SIGNAL1)
     sprite: s32'vir350_16', 3
     sprite: s32'vir350_17', 3
     sprite: s32'vir350_18', 3
@@ -6611,7 +6624,7 @@ beginState: s32'AirDash'
     endUpon: 
     sprite: s32'vir214_00ex01', 3
     haltMomentum: 1
-    sendSignalToAction: s32'vir_210_Bit', (SIGNAL_B)
+    sendSignalToAction: s32'vir_210_Bit', (SIGNAL9)
     sprite: s32'vir214_01ex01', 3
     createObject: s32'vir_214_Bit', (PLAYER)
     sprite: s32'vir214_02ex01', 3
@@ -6736,7 +6749,7 @@ beginState: s32'ThrowExe'
     sprite: s32'vir301_04', 3
     sprite: s32'vir301_05', 3
     sprite: s32'vir301_06', 3
-    sendSignalToAction: s32'vir_301_prickle', (SIGNAL_A)
+    sendSignalToAction: s32'vir_301_prickle', (SIGNAL0)
     grabOrRelease: 
     sprite: s32'vir301_07', 3
     attackEndDelay: 
@@ -6848,7 +6861,7 @@ beginState: s32'BackThrowExe'
     dontAddComboCount: 0
     nextHitActionName: s32''
     clearUpon: (HIT)
-    sendSignalToAction: s32'vir_309_prickle', (SIGNAL_A)
+    sendSignalToAction: s32'vir_309_prickle', (SIGNAL0)
     sprite: s32'vir309_05', 5
     attackEndDelay: 
     setNoCollision: 1
@@ -6882,7 +6895,6 @@ beginState: s32'NmlAtkAirThrow'
     cmnSfx: s32'SE_BTL_SwingBlowM'
     sprite: s32'vir302_02', 5
     hit: 
-    landingRecovery: 5, 1
     sprite: s32'vir302_03', 3
     attackEndDelay: 
     sprite: s32'vir302_04', 3
@@ -6931,6 +6943,7 @@ beginState: s32'AirThrowExe'
     cmnSfx: s32'SE_BTL_ThrowCatch1'
     sprite: s32'vir303_00', 3
     Unknown1675: 
+    landingRecovery: 5, 1
     sprite: s32'vir303_01', 3
     zLine: 0, 5
     backThrowDirection: 
@@ -7033,7 +7046,7 @@ beginState: s32'SpecialMultiAttack_A'
     sprite: s32'vir400_06', 2
     createObject: s32'vir_401_Smoke', (PLAYER)
     physicsXImpulse: 40000
-    velocityXPercentEachFrame: 80
+    velocityXPercentEachFrame: 85
     sprite: s32'vir400_07', 1
     storeValue: Mem(ActReg0), Val(1)
     hit: 
@@ -7110,6 +7123,9 @@ beginState: s32'SpecialMultiAttack_B'
     sprite: s32'vir400_04', 2
     sprite: s32'vir400_05', 2
     sprite: s32'vir400_06', 2
+    createObject: s32'vir_401_Smoke', (PLAYER)
+    physicsXImpulse: 25000
+    velocityXPercentEachFrame: 85
     sprite: s32'vir400_07', 1
     storeValue: Mem(ActReg0), Val(1)
     hit: 
@@ -7284,7 +7300,7 @@ beginState: s32'SpecialMultiAttack_C'
     sprite: s32'vir400_06', 2
     createObject: s32'vir_401_Smoke', (PLAYER)
     physicsXImpulse: 55000
-    velocityXPercentEachFrame: 80
+    velocityXPercentEachFrame: 85
     sprite: s32'vir400_07', 1
     storeValue: Mem(ActReg0), Val(1)
     hit: 
@@ -7333,7 +7349,7 @@ beginState: s32'SpecialMultiAttack_C'
         storeValue: Mem(ActReg3), Val(1)
         if: Mem(PlayerVal0)
             enemyHitstopAddition: 4, 3, 3
-            wallPushback: 0, 2200
+            wallPushback: Val(2200)
         endIf: 
     endIf: 
     sprite: s32'vir400_08', 1
@@ -7351,7 +7367,7 @@ beginState: s32'SpecialMultiAttack_C'
     sprite: s32'vir401_01', 2
     physicsXImpulse: 45000
     velocityXPercentEachFrame: 90
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOperation: (IS_LESSER_OR_EQUAL), Mem(FrontWallDistance), Val(220000)
             haltMomentum: 1
         endIf: 
@@ -7400,7 +7416,7 @@ beginState: s32'SpecialMultiAttack_C'
     sprite: s32'vir402_01', 2
     physicsXImpulse: 45000
     velocityXPercentEachFrame: 90
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOperation: (IS_LESSER_OR_EQUAL), Mem(FrontWallDistance), Val(220000)
             haltMomentum: 1
         endIf: 
@@ -7803,17 +7819,17 @@ beginState: s32'AntiAir_A'
     velocityXPercentEachFrame: 90
     physicsYImpulse: 25000
     resetGravity: 
-    sendSignalToAction: s32'vir_403_Slash', (SIGNAL_A)
+    sendSignalToAction: s32'vir_403_Slash', (SIGNAL0)
     createParticle: s32'bg_GroundBurst', (PLAYER_LAND)
     sprite: s32'vir403_06', 2
     damage: 500
     hitAirPushbackY: 26000
-    sendSignalToAction: s32'vir_403_Slash', 24
+    sendSignalToAction: s32'vir_403_Slash', (SIGNAL1)
     sprite: s32'vir403_07', 2
     sprite: s32'vir403_08', 2
     sprite: s32'vir403_09', 3
     attackEndDelay: 
-    sendSignalToAction: s32'vir_403_Slash', 25
+    sendSignalToAction: s32'vir_403_Slash', (SIGNAL2)
     sprite: s32'vir403_10', 3
     sprite: s32'vir403_11', 3
     sprite: s32'vir403_12', 3
@@ -7870,7 +7886,7 @@ beginState: s32'AntiAir_B'
     velocityXPercentEachFrame: 96
     physicsYImpulse: 40000
     resetGravity: 
-    sendSignalToAction: s32'vir_403_Slash', (SIGNAL_A)
+    sendSignalToAction: s32'vir_403_Slash', (SIGNAL0)
     createParticle: s32'bg_GroundBurst', (PLAYER_LAND)
     cmnSfx: s32'SE_BTL_HighJump'
     sprite: s32'vir403_06', 2
@@ -7878,7 +7894,7 @@ beginState: s32'AntiAir_B'
     damage: 400
     isAirUnblockable: 0
     hitAirPushbackX: 17000
-    sendSignalToAction: s32'vir_403_Slash', 24
+    sendSignalToAction: s32'vir_403_Slash', (SIGNAL1)
     sprite: s32'vir403_07', 2
     callSubroutine: s32'cmnMuteki_False'
     sprite: s32'vir403_08', 2
@@ -7886,8 +7902,8 @@ beginState: s32'AntiAir_B'
     sprite: s32'vir403_07', 2
     sprite: s32'vir403_08', 2
     sprite: s32'vir403_09', 3
-    Unknown1302: 
-    sendSignalToAction: s32'vir_403_Slash', 25
+    counterhitAttackEndDelay: 
+    sendSignalToAction: s32'vir_403_Slash', (SIGNAL2)
     sprite: s32'vir403_10', 3
     sprite: s32'vir403_11', 3
     sprite: s32'vir403_12', 3
@@ -7925,15 +7941,15 @@ beginState: s32'AntiAir_B'
     untechAmount: 60
     counterUntechAmount: 60
     hitstop: 20
-    wallPushback: 0, 1000
+    wallPushback: Val(1000)
     enemyHitstopAddition: 3, 0, 0
     upon: (HIT)
         clearUpon: (HIT)
         storeValue: Mem(ActReg0), Val(1)
         setPushboxHeight: 300000
-        Unknown310: 12, 22, 2, 18, 0, 150000
-        setPushboxHeight: 450000
-    endIf: 
+        objectIfOperation: (IS_GREATER_OR_EQUAL), (ENEMY), Mem(PosY), Val(150000)
+            setPushboxHeight: 450000
+        endIf: 
     endUpon: 
     upon: (HIT_OR_GUARD)
         clearUpon: (HIT_OR_GUARD)
@@ -8016,7 +8032,7 @@ beginState: s32'AntiAir_B'
     endUpon: 
     sprite: s32'vir404_16', 2
     sprite: s32'vir404_16', 2
-    Unknown1302: 
+    counterhitAttackEndDelay: 
     sprite: s32'vir404_17', 4
     setSpriteTime: 3, Mem(ActReg2)
     haikuEnd: 
@@ -8046,9 +8062,9 @@ endState:
 beginSubroutine: s32'Func_AntiAir_PushCllision'
     upon: (HIT_OR_GUARD)
         setPushboxHeight: 300000
-        Unknown310: 12, 22, 2, 18, 0, 150000
-        setPushboxHeight: 450000
-    endIf: 
+        objectIfOperation: (IS_GREATER_OR_EQUAL), (ENEMY), Mem(PosY), Val(150000)
+            setPushboxHeight: 450000
+        endIf: 
     endUpon: 
 endSubroutine: 
 
@@ -8076,7 +8092,7 @@ beginState: s32'AntiAir_C'
                 endIf: 
                 if: Mem(ActReg2)
                     if: Mem(ActReg1)
-                        sendSignalToAction: s32'AntiAir_C_Bit', (SIGNAL_A)
+                        sendSignalToAction: s32'AntiAir_C_Bit', (SIGNAL0)
                         hit: 
                         clearUpon: (HIT)
                         upon: (HIT)
@@ -8084,18 +8100,18 @@ beginState: s32'AntiAir_C'
                             hitAirPushbackX: 14500
                             hitAirPushbackY: 32000
                             superFreeze: 0, 100, 20, 21
-                            Unknown310: 12, 22, 2, 18, 0, 298000
-                            hitAirPushbackY: 40000
-                        endIf: 
-                    endUpon: 
+                            objectIfOperation: (IS_GREATER_OR_EQUAL), (ENEMY), Mem(PosY), Val(298000)
+                                hitAirPushbackY: 40000
+                            endIf: 
+                        endUpon: 
+                    endIf: 
                 endIf: 
             endIf: 
-        endIf: 
-        else: 
-            storeValue: Mem(ActReg3), Val(1)
-        endElse: 
-    endUpon: 
-    callSubroutine: s32'MeshSet_Limited_sabun_Setting'
+            else: 
+                storeValue: Mem(ActReg3), Val(1)
+            endElse: 
+        endUpon: 
+        callSubroutine: s32'MeshSet_Limited_sabun_Setting'
     endUpon: 
     sprite: s32'vir403_00', 2
     callSubroutine: s32'cmnMuteki'
@@ -8122,7 +8138,7 @@ beginState: s32'AntiAir_C'
     velocityXPercentEachFrame: 96
     physicsYImpulse: 40000
     resetGravity: 
-    sendSignalToAction: s32'vir_403_Slash', (SIGNAL_A)
+    sendSignalToAction: s32'vir_403_Slash', (SIGNAL0)
     createParticle: s32'bg_GroundBurst', (PLAYER_LAND)
     cmnSfx: s32'SE_BTL_HighJump'
     sprite: s32'vir403_06', 2
@@ -8132,7 +8148,7 @@ beginState: s32'AntiAir_C'
     hitAirPushbackY: 24000
     hitstop: 10
     storeValue: Mem(ActReg0), Val(0)
-    sendSignalToAction: s32'vir_403_Slash', 24
+    sendSignalToAction: s32'vir_403_Slash', (SIGNAL1)
     sprite: s32'vir403_07', 2
     sprite: s32'vir403_08', 2
     sprite: s32'vir403_06', 2
@@ -8143,9 +8159,9 @@ beginState: s32'AntiAir_C'
     sprite: s32'vir403_08', 2
     sprite: s32'vir403_09', 3
     callSubroutine: s32'cmnMuteki_False'
-    Unknown1302: 
+    counterhitAttackEndDelay: 
     callSubroutine: s32'cmnExSkill_ColorEnd_L'
-    sendSignalToAction: s32'vir_403_Slash', 25
+    sendSignalToAction: s32'vir_403_Slash', (SIGNAL2)
     sprite: s32'vir403_10', 3
     sprite: s32'vir403_11', 3
     sprite: s32'vir403_12', 3
@@ -8208,12 +8224,12 @@ beginState: s32'AntiAir_D'
         gotoLabelUpon: (TOUCH_GROUND), s32'Landing'
         callSubroutine: s32'MeshSet_Limited_sabun_Setting'
     endUpon: 
-    sprite: s32'vir403_00', 3
+    sprite: s32'vir403_00', 2
     callSubroutine: s32'cmnMuteki'
     uiBattleText: 6
-    sprite: s32'vir403_01', 3
-    sprite: s32'vir403_02', 3
-    sprite: s32'vir403_03', 3
+    sprite: s32'vir403_01', 2
+    sprite: s32'vir403_02', 1
+    sprite: s32'vir403_03', 1
     if: Mem(405)
         createObject: s32'vir_403_SPkiraEff', (PLAYER)
     endIf: 
@@ -8233,7 +8249,7 @@ beginState: s32'AntiAir_D'
     velocityXPercentEachFrame: 96
     physicsYImpulse: 40000
     resetGravity: 
-    sendSignalToAction: s32'vir_403_Slash', (SIGNAL_A)
+    sendSignalToAction: s32'vir_403_Slash', (SIGNAL0)
     createParticle: s32'bg_GroundBurst', (PLAYER_LAND)
     cmnSfx: s32'SE_BTL_HighJump'
     clearUpon: (HIT)
@@ -8243,7 +8259,7 @@ beginState: s32'AntiAir_D'
     hitAirPushbackY: 34000
     hitstop: 10
     attackHitPositionType: 0, 0, 0
-    sendSignalToAction: s32'vir_403_Slash', 24
+    sendSignalToAction: s32'vir_403_Slash', (SIGNAL1)
     sprite: s32'vir403_07', 2
     sprite: s32'vir403_08', 2
     sprite: s32'vir403_06', 2
@@ -8271,7 +8287,7 @@ beginState: s32'AntiAir_D'
     callSubroutine: s32'cmnExSkill_ColorEnd_L'
     clearUpon: (TOUCH_GROUND)
     gotoLabelUpon: (TOUCH_GROUND), s32'Landing'
-    sendSignalToAction: s32'vir_403_Slash', 25
+    sendSignalToAction: s32'vir_403_Slash', (SIGNAL2)
     sprite: s32'vir403_10', 3
     sprite: s32'vir403_11', 3
     sprite: s32'vir403_12', 3
@@ -8293,7 +8309,7 @@ beginState: s32'AntiAir_D'
     beginLabel: s32'Finish'
     sprite: s32'vir403_09', 3
     callSubroutine: s32'MeshSet_Limited_sabun_Setting'
-    sendSignalToAction: s32'vir_403_Slash', 25
+    sendSignalToAction: s32'vir_403_Slash', (SIGNAL2)
     gotoLabelUpon: (TOUCH_GROUND), s32'Finish_landing'
     sprite: s32'vir403_10', 3
     haltMomentum: 1
@@ -8364,7 +8380,7 @@ beginState: s32'AntiAir_D'
     beginLabel: s32'Finish_Limited'
     sprite: s32'vir403_10', 3
     callSubroutine: s32'MeshSet_Limited_sabun_Setting'
-    sendSignalToAction: s32'vir_403_Slash', 25
+    sendSignalToAction: s32'vir_403_Slash', (SIGNAL2)
     gotoLabelUpon: (TOUCH_GROUND), s32'Finish_Limited_landing'
     sprite: s32'vir403_10', 3
     haltMomentum: 1
@@ -8414,7 +8430,7 @@ beginState: s32'AntiAir_D'
     characterSfx: s32'vir_15'
     swapMeshSet: s32'limited'
     setDefaultMeshSet: s32'limited'
-    sendSignalToAction: s32'AntiAir_C_Bit', (SIGNAL_A)
+    sendSignalToAction: s32'AntiAir_C_Bit', (SIGNAL0)
     sprite: s32'vir408_08', 1
     grabOrRelease: 
     armorBreak: 1
@@ -8456,18 +8472,22 @@ beginState: s32'Assault_A'
         counterUntechAmount: 60
         hitAirPushbackX: 12000
         hitAirPushbackY: 16000
-        wallPushback: 0, 950
+        wallPushback: Val(950)
         hitEffectSlash: 1
         atkAngle: 345
         damageEffect: 2, s32'VIR_Angle20Minus_HitEff'
         callSubroutine: s32'MeshSet_Limited_sabun_Setting'
-        upon: 8
+        upon: (HIT_OR_GUARD_ANY_OBJECT)
             storeValue: Mem(ActReg0), Val(1)
+        endUpon: 
+        upon: 86
+            setPushboxWidth: 200000
         endUpon: 
     endUpon: 
     sprite: s32'vir406_00', 2
     sprite: s32'vir406_01', 3
     physicsXImpulse: 30000
+    velocityXPercent: 110
     characterSfx: s32'vir_01'
     Unknown1681: 
     sprite: s32'vir406_02', 3
@@ -8476,7 +8496,7 @@ beginState: s32'Assault_A'
     sprite: s32'vir406_05', 2
     velocityXPercentEachFrame: 80
     createParticle: s32'bg_GroundBurst', (PLAYER_LAND)
-    sprite: s32'vir406_06ex01', 1
+    sprite: s32'vir406_06', 1
     createObject: s32'vir_406_Slash', (PLAYER)
     hit: 
     cmnSfx: s32'SE_BTL_SwingWeaponNormalL'
@@ -8494,11 +8514,12 @@ beginState: s32'Assault_A'
     sprite: s32'vir406_07', 4
     attackEndDelay: 
     setSpriteTime: 2, Mem(ActReg0)
+    setPushboxWidth: -1
     sprite: s32'vir406_08', 3
     sprite: s32'vir406_09', 3
     sprite: s32'vir406_10', 3
     sprite: s32'vir406_11', 3
-    sprite: s32'vir406_12', 3
+    sprite: s32'vir406_12', 2
     haltMomentum: 1
     sprite: s32'vir406_13', 2
 endState: 
@@ -8512,7 +8533,7 @@ beginState: s32'Assault_B'
         groundHitEffect: (AIR_FACE_UP)
         damage: 1100
         enemyHitstopAddition: 0, 0, 4
-        wallPushback: 0, 900
+        wallPushback: Val(900)
         clashLevel: 2
         untechAmount: 60
         counterUntechAmount: 60
@@ -8534,8 +8555,30 @@ beginState: s32'Assault_B'
     sprite: s32'vir406_00', 3
     sprite: s32'vir406_01', 3
     physicsXImpulse: 27000
+    velocityXPercent: 110
     characterSfx: s32'vir_01'
     Unknown1681: 
+    upon: (IDLING)
+        checkLastAttackHitStateName: 32, s32'NmlAtk2C'
+        if: Mem(Tmp)
+            if: Mem(PlayerVal6)
+                ifNot: Mem(IsNamaDashiSkill)
+                    objectIfOperation: (IS_GREATER_OR_EQUAL), (ENEMY), Mem(PosY), Val(200000)
+                        ifOperation: (IS_GREATER_OR_EQUAL), Mem(EnemyFrontDistance), Val(0)
+                            ifOperation: (IS_LESSER_OR_EQUAL), Mem(EnemyFrontDistance), Val(250000)
+                                clearUpon: (IDLING)
+                                velocityXPercent: 70
+                                storeValue: Mem(ActReg1), Val(1)
+                                objectIfOperation: (IS_GREATER_OR_EQUAL), (ENEMY), Mem(PosY), Val(150000)
+                                    setPushboxHeight: 400000
+                                endIf: 
+                            endIf: 
+                        endIf: 
+                    endIf: 
+                endIf: 
+            endIf: 
+        endIf: 
+    endUpon: 
     sprite: s32'vir406_02', 2
     sprite: s32'vir406_03', 2
     sprite: s32'vir406_04', 3
@@ -8551,11 +8594,12 @@ beginState: s32'Assault_B'
     setGravity: 2400
     pushboxHeightLow: 50000
     if: Mem(PlayerVal6)
-        Unknown310: 12, 22, 2, 18, 0, 150000
-        setPushboxHeight: 350000
-    endIf: 
+        objectIfOperation: (IS_GREATER_OR_EQUAL), (ENEMY), Mem(PosY), Val(150000)
+            setPushboxHeight: 350000
+        endIf: 
     endIf: 
     gotoLabelUpon: (TOUCH_GROUND), s32'Landing'
+    clearUpon: (IDLING)
     sprite: s32'vir407_02', 2
     sprite: s32'vir407_03', 2
     sprite: s32'vir407_04', 2
@@ -8583,8 +8627,30 @@ beginState: s32'Assault_B'
     sprite: s32'vir406_00', 3
     sprite: s32'vir406_01', 3
     physicsXImpulse: 27000
+    velocityXPercent: 110
     characterSfx: s32'vir_01'
     Unknown1681: 
+    upon: (IDLING)
+        checkLastAttackHitStateName: 32, s32'NmlAtk2C'
+        if: Mem(Tmp)
+            if: Mem(PlayerVal6)
+                ifNot: Mem(IsNamaDashiSkill)
+                    objectIfOperation: (IS_GREATER_OR_EQUAL), (ENEMY), Mem(PosY), Val(200000)
+                        ifOperation: (IS_GREATER_OR_EQUAL), Mem(EnemyFrontDistance), Val(0)
+                            ifOperation: (IS_LESSER_OR_EQUAL), Mem(EnemyFrontDistance), Val(250000)
+                                clearUpon: (IDLING)
+                                velocityXPercent: 70
+                                storeValue: Mem(ActReg1), Val(1)
+                                objectIfOperation: (IS_GREATER_OR_EQUAL), (ENEMY), Mem(PosY), Val(150000)
+                                    setPushboxHeight: 400000
+                                endIf: 
+                            endIf: 
+                        endIf: 
+                    endIf: 
+                endIf: 
+            endIf: 
+        endIf: 
+    endUpon: 
     sprite: s32'vir406_02', 2
     sprite: s32'vir406_03', 2
     sprite: s32'vir406_04', 3
@@ -8600,11 +8666,12 @@ beginState: s32'Assault_B'
     setGravity: 2400
     pushboxHeightLow: 50000
     if: Mem(PlayerVal6)
-        Unknown310: 12, 22, 2, 18, 0, 150000
-        setPushboxHeight: 350000
-    endIf: 
+        objectIfOperation: (IS_GREATER_OR_EQUAL), (ENEMY), Mem(PosY), Val(150000)
+            setPushboxHeight: 350000
+        endIf: 
     endIf: 
     gotoLabelUpon: (TOUCH_GROUND), s32'Limited_Landing'
+    clearUpon: (IDLING)
     sprite: s32'vir408_02', 2
     sprite: s32'vir408_03', 2
     sprite: s32'vir408_04', 2
@@ -8661,6 +8728,7 @@ beginState: s32'Assault_C'
     sprite: s32'vir406_00', 2
     sprite: s32'vir406_01', 2
     physicsXImpulse: 32000
+    velocityXPercent: 110
     if: Mem(PlayerVal0)
         smartRandomVoiceLine: s16'vVIR_ATKS_22', 100, s16'', 0, s16'', 0, s16'', 0
     endIf: 
@@ -8668,23 +8736,30 @@ beginState: s32'Assault_C'
         smartRandomVoiceLine: s16'vVIR_ATKS_19', 100, s16'', 0, s16'', 0, s16'', 0
     endElse: 
     characterSfx: s32'vir_01'
-    upon: (FRAME_STEP)
-        checkLastAttackHitStateName: 32, s32'NmlAtk2C'
-        if: Mem(Tmp)
-            if: Mem(PlayerVal6)
-                ifNot: Mem(IsNamaDashiSkill)
-                    Unknown310: 12, 22, 2, 18, 0, 200000
-                    ifOperation: (IS_GREATER_OR_EQUAL), Mem(EnemyFrontDistance), Val(0)
-                        ifOperation: (IS_LESSER_OR_EQUAL), Mem(EnemyFrontDistance), Val(250000)
-                            clearUpon: (FRAME_STEP)
-                            velocityXPercent: 70
-                            storeValue: Mem(ActReg1), Val(1)
+    upon: (IDLING)
+        if: Mem(PlayerVal6)
+            ifNot: Mem(IsNamaDashiSkill)
+                checkLastAttackHitStateName: 32, s32'NmlAtk2C'
+                if: Mem(Tmp)
+                    objectIfOperation: (IS_GREATER_OR_EQUAL), (ENEMY), Mem(PosY), Val(200000)
+                        ifOperation: (IS_GREATER_OR_EQUAL), Mem(EnemyFrontDistance), Val(0)
+                            ifOperation: (IS_LESSER_OR_EQUAL), Mem(EnemyFrontDistance), Val(250000)
+                                clearUpon: (IDLING)
+                                velocityXPercent: 70
+                                storeValue: Mem(ActReg1), Val(1)
+                            endIf: 
                         endIf: 
                     endIf: 
                 endIf: 
+                else: 
+                    ifOperation: (IS_LESSER_OR_EQUAL), Mem(EnemyDistanceX), Val(150000)
+                        clearUpon: (IDLING)
+                        physicsXImpulse: 32000
+                        velocityXPercent: 100
+                    endIf: 
+                endElse: 
             endIf: 
         endIf: 
-    endIf: 
     endUpon: 
     sprite: s32'vir406_02', 3
     sprite: s32'vir406_03', 3
@@ -8704,7 +8779,7 @@ beginState: s32'Assault_C'
     endElse: 
     sprite: s32'vir406_07', 1
     sprite: s32'vir406_08', 2
-    clearUpon: (FRAME_STEP)
+    clearUpon: (IDLING)
     endSprite: 
     gotoLabelIf: s32'Limited', Mem(PlayerVal0)
     sprite: s32'vir407_00', 1
@@ -8723,9 +8798,9 @@ beginState: s32'Assault_C'
     setGravity: 2400
     pushboxHeightLow: 50000
     if: Mem(PlayerVal6)
-        Unknown310: 12, 22, 2, 18, 0, 150000
-        setPushboxHeight: 350000
-    endIf: 
+        objectIfOperation: (IS_GREATER_OR_EQUAL), (ENEMY), Mem(PosY), Val(150000)
+            setPushboxHeight: 350000
+        endIf: 
     endIf: 
     sprite: s32'vir407_03', 2
     sprite: s32'vir407_04', 3
@@ -8781,9 +8856,9 @@ beginState: s32'Assault_C'
     setGravity: 2400
     pushboxHeightLow: 50000
     if: Mem(PlayerVal6)
-        Unknown310: 12, 22, 2, 18, 0, 150000
-        setPushboxHeight: 350000
-    endIf: 
+        objectIfOperation: (IS_GREATER_OR_EQUAL), (ENEMY), Mem(PosY), Val(150000)
+            setPushboxHeight: 350000
+        endIf: 
     endIf: 
     gotoLabelUpon: (TOUCH_GROUND), s32'Limited_Landing'
     sprite: s32'vir408_03', 2
@@ -8850,7 +8925,7 @@ beginState: s32'Assault_D'
         hitAirPushbackY: 16500
         hitEffectSlash: 1
         atkAngle: 345
-        wallPushback: 0, 1500
+        wallPushback: Val(1500)
         damageEffect: 2, s32'VIR_Angle20Minus_HitEff'
         guardType: (LOW)
         Unknown1085: 1
@@ -8940,9 +9015,9 @@ beginState: s32'Assault_D'
     resetGravity: 
     pushboxHeightLow: 50000
     if: Mem(PlayerVal6)
-        Unknown310: 12, 22, 2, 18, 0, 150000
-        setPushboxHeight: 350000
-    endIf: 
+        objectIfOperation: (IS_GREATER_OR_EQUAL), (ENEMY), Mem(PosY), Val(150000)
+            setPushboxHeight: 350000
+        endIf: 
     endIf: 
     sprite: s32'vir407_03', 3
     sprite: s32'vir407_04', 3
@@ -8961,7 +9036,7 @@ beginState: s32'Assault_D'
     hitAirPushbackX: 10000
     hitAirPushbackY: -40000
     guardType: (HIGH)
-    wallPushback: 0, 1300
+    wallPushback: Val(1300)
     counterhitGravity: 0
     counterHitGroundBounceCount: 1
     groundBounceYVelocityPercent: 60
@@ -8998,9 +9073,9 @@ beginState: s32'Assault_D'
     resetGravity: 
     pushboxHeightLow: 50000
     if: Mem(PlayerVal6)
-        Unknown310: 12, 22, 2, 18, 0, 150000
-        setPushboxHeight: 350000
-    endIf: 
+        objectIfOperation: (IS_GREATER_OR_EQUAL), (ENEMY), Mem(PosY), Val(150000)
+            setPushboxHeight: 350000
+        endIf: 
     endIf: 
     sprite: s32'vir408_03', 3
     sprite: s32'vir408_04', 3
@@ -9020,7 +9095,7 @@ beginState: s32'Assault_D'
     hitAirPushbackX: 5000
     hitAirPushbackY: -40000
     guardType: (HIGH)
-    wallPushback: 0, 1300
+    wallPushback: Val(1300)
     hitGravity: 0
     groundBounceCount: 1
     groundBounceYVelocityPercent: 50
@@ -9139,8 +9214,8 @@ beginState: s32'SpecialChevalier_D'
         callSubroutine: s32'cmnSpecialAttackD_Init'
         callSubroutine: s32'cmnShotCounterUkeru'
         storeValue: Mem(PlayerVal2), Val(0)
-        gotoLabelUpon: 31, s32'PreEnd'
-        gotoLabelUpon: (SIGNAL_B), s32'End'
+        gotoLabelUpon: (SIGNAL8), s32'PreEnd'
+        gotoLabelUpon: (SIGNAL9), s32'End'
     endUpon: 
     sprite: s32'vir409_00', 3
     sprite: s32'vir409_01', 4
@@ -9161,8 +9236,8 @@ beginState: s32'SpecialChevalier_D'
     gotoLabel: s32'Loop'
     beginLabel: s32'PreEnd'
     sprite: s32'vir409_04', 3
-    clearUpon: 31
-    clearUpon: (SIGNAL_B)
+    clearUpon: (SIGNAL8)
+    clearUpon: (SIGNAL9)
     sprite: s32'vir409_05', 3
     sprite: s32'vir409_06', 3
     sprite: s32'vir409_04', 3
@@ -9170,8 +9245,8 @@ beginState: s32'SpecialChevalier_D'
     sprite: s32'vir409_06', 3
     beginLabel: s32'End'
     sprite: s32'vir409_07', 3
-    clearUpon: 31
-    clearUpon: (SIGNAL_B)
+    clearUpon: (SIGNAL8)
+    clearUpon: (SIGNAL9)
     callSubroutine: s32'cmnExSkill_ColorEnd_M'
     sprite: s32'vir409_08', 3
     sprite: s32'vir409_09', 3
@@ -9195,7 +9270,7 @@ beginState: s32'vir_Ougi'
         enemyHitstopAddition: 0, 6, 6
         blockstunAmount: 10
         hitstop: 20
-        wallPushback: 0, 600
+        wallPushback: Val(600)
         comboLimitScaling: 3
         Unknown1048: 0
         upon: (HIT)
@@ -9224,7 +9299,7 @@ beginState: s32'vir_Ougi'
         upon: 78
             clearUpon: 78
             if: Mem(ActReg0)
-                Unknown963: 0, -10000
+                modifyBravePointValue: Val(-10000)
                 callSubroutine: s32'cmn_Ougi_AttackRate2Init'
             endIf: 
         endUpon: 
@@ -9245,8 +9320,8 @@ beginState: s32'vir_Ougi'
     sprite: s32'vir430_03', 3
     superFreeze: 3, 119, 70, 70
     ignoreSuperFreezeFromAlly: 1
-    upon: 50
-        clearUpon: 50
+    upon: (SUPERFREEZE)
+        clearUpon: (SUPERFREEZE)
         callSubroutine: s32'cmnOugi_ON_WORLD_STOP'
         upon: (BEFORE_EXIT)
             callSubroutine: s32'cmnOugi_ON_FINALIZE'
@@ -9305,7 +9380,7 @@ beginState: s32'vir_Ougi'
     ifNot: Mem(ActReg0)
         callSubroutine: s32'cmnMuteki_False'
     endIf: 
-    Unknown1302: 
+    counterhitAttackEndDelay: 
     sprite: s32'vir430_10', 3
     haikuEnd: 
     sprite: s32'vir430_11', 3
@@ -9336,7 +9411,7 @@ beginState: s32'vir_Kaihou'
         upon: 78
             clearUpon: 78
             if: Mem(ActReg0)
-                Unknown963: 0, -20000
+                modifyBravePointValue: Val(-20000)
                 callSubroutine: s32'cmn_Kaihou_AttackRate2Init'
             endIf: 
         endUpon: 
@@ -9350,8 +9425,8 @@ beginState: s32'vir_Kaihou'
     superFreeze: 3, 119, 123, 123
     ignoreSuperFreezeFromAlly: 1
     spriteTimeAdd: 123
-    upon: 50
-        clearUpon: 50
+    upon: (SUPERFREEZE)
+        clearUpon: (SUPERFREEZE)
         upon: (BEFORE_EXIT)
             callSubroutine: s32'cmnKaihou_ON_FINALIZE'
         endUpon: 
@@ -9361,7 +9436,7 @@ beginState: s32'vir_Kaihou'
         playAnimation: s32'vir440cs', 0
         playCameraAnimation: s32'vir440cs', 23, 0, 0
         Unknown374: 0
-        upon: (FRAME_STEP)
+        upon: (IDLING)
             ifOnFrame: Val(0)
                 fadeOutStart: 25, 1
                 createObject: s32'vir_440cs_Binet', (PLAYER)
@@ -9488,7 +9563,7 @@ beginState: s32'vir_Kaihou'
     endUpon: 
     sprite: s32'vir440_14', 3
     sprite: s32'vir440_15', 3
-    Unknown1302: 
+    counterhitAttackEndDelay: 
     sprite: s32'vir440_16', 3
     voiceLine: s16'vVIR_ATKK_00_c'
     sprite: s32'vir440_17', 3
@@ -9526,7 +9601,7 @@ beginState: s32'vir_Kaihou'
     runOnObject: (ENEMY)
         playAnimation: s32'xxx_vir441cs', 0
     endRunOnObject: 
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOnFrame: Val(0)
             fadeOutStart: 200, 0
             deactivateObjectByName: s32'vir_440_SlashEff2'
@@ -9577,14 +9652,14 @@ beginState: s32'vir_Kaihou'
         ifOnFrame: Val(75)
             fadeOutStart: 0, 0
             createObject: s32'vir_441_BG', (PLAYER)
-            sendSignalToAction: s32'vir_441cs_Binet', (SIGNAL_A)
+            sendSignalToAction: s32'vir_441cs_Binet', (SIGNAL0)
             Unknown2583: 31000, 0, 3, 256400, 32000, 900
         endIf: 
         ifOnFrame: Val(79)
             Unknown2583: 11000, 0, 3, 556400, 32000, 700
         endIf: 
         ifOnFrame: Val(120)
-            sendSignalToAction: s32'vir_441cs_Binet', 24
+            sendSignalToAction: s32'vir_441cs_Binet', (SIGNAL1)
             createObject: s32'vir_441_FlyShock', (PLAYER)
             Unknown2582: 
         endIf: 
@@ -9630,8 +9705,8 @@ beginState: s32'vir_Kaihou'
         ifOnFrame: Val(231)
             hideUI: 0
             setLightAlpha: 1
-            sendSignalToAction: s32'vir_441_BG', (SIGNAL_A)
-            sendSignalToAction: s32'vir_441cs_Binet', 25
+            sendSignalToAction: s32'vir_441_BG', (SIGNAL0)
+            sendSignalToAction: s32'vir_441cs_Binet', (SIGNAL2)
             deactivateObjectByName: s32'vir_441_CS_prickle01_Eff'
             createObject: s32'vir_441_CS_prickle02_Eff', (PLAYER)
             Unknown2582: 
@@ -9691,16 +9766,16 @@ beginState: s32'vir_Kaihou'
     attackHitPositionType: 1, 120000, 900000
     enemyHitstopAddition: 0, 10, 10
     Unknown1048: 1
-    clearUpon: (FRAME_STEP)
-    upon: (FRAME_STEP)
-        Unknown310: 13, 22, 2, 18, 0, 1
-        clearUpon: (FRAME_STEP)
-        cameraShake: s32'ShakeTate', 4000, 0, 15, 15
-        airTechEffect: 123, 1, 0
-        runOnObject: (ENEMY)
-            velocityYPercent: 1
-        endRunOnObject: 
-    endIf: 
+    clearUpon: (IDLING)
+    upon: (IDLING)
+        objectIfOperation: (IS_LESSER_OR_EQUAL), (ENEMY), Mem(PosY), Val(1)
+            clearUpon: (IDLING)
+            cameraShake: s32'ShakeTate', 4000, 0, 15, 15
+            airTechEffect: 123, 1, 0
+            runOnObject: (ENEMY)
+                velocityYPercent: 1
+            endRunOnObject: 
+        endIf: 
     endUpon: 
     sprite: s32'vir024_04', 3
     attackEndDelay: 
@@ -9730,8 +9805,8 @@ endState:
 
 beginState: s32'vir_Ougi_Limited'
     upon: (IMMEDIATE)
-        upon: (SIGNAL_A)
-            clearUpon: (SIGNAL_A)
+        upon: (SIGNAL0)
+            clearUpon: (SIGNAL0)
             invulnForce: 1
         endUpon: 
     endUpon: 
@@ -9746,8 +9821,8 @@ beginState: s32'vir_Ougi_Limited'
     superFreeze: 3, 119, 152, 152
     ignoreSuperFreezeFromAlly: 1
     spriteTimeAdd: 147
-    upon: 50
-        clearUpon: 50
+    upon: (SUPERFREEZE)
+        clearUpon: (SUPERFREEZE)
         upon: (BEFORE_EXIT)
             callSubroutine: s32'cmnOugi_ON_FINALIZE'
         endUpon: 
@@ -9759,7 +9834,7 @@ beginState: s32'vir_Ougi_Limited'
         playAnimation: s32'vir431cs', 0
         playCameraAnimation: s32'vir431cs', 23, 0, 0
         Unknown374: 0
-        upon: (FRAME_STEP)
+        upon: (IDLING)
             ifOnFrame: Val(0)
                 fadeOutStart: 0, 0
                 displayGlare: 1, 1000, 1200
@@ -9834,12 +9909,12 @@ beginState: s32'vir_Ougi_Limited'
     sprite: s32'vir431_07', 5
     sprite: s32'vir431_08', 4
     createObject: s32'vir_431Smoke', (PLAYER)
-    sendSignalToAction: s32'vir_431Beam', (SIGNAL_A)
+    sendSignalToAction: s32'vir_431Beam', (SIGNAL0)
     sprite: s32'vir431_09', 4
     physicsXImpulse: -4000
     velocityXPercentEachFrame: 98
     sprite: s32'vir431_10', 3
-    sendSignalToAction: s32'vir431_BeamAtk', (SIGNAL_A)
+    sendSignalToAction: s32'vir431_BeamAtk', (SIGNAL0)
     characterSfx: s32'vir_ougi_01'
     sprite: s32'vir431_11', 3
     sprite: s32'vir431_12', 3
@@ -9851,9 +9926,9 @@ beginState: s32'vir_Ougi_Limited'
     sprite: s32'vir431_12', 3
     sprite: s32'vir431_10', 3
     sprite: s32'vir431_11', 3
-    sendSignalToAction: s32'vir_431Beam_Bit', (SIGNAL_A)
+    sendSignalToAction: s32'vir_431Beam_Bit', (SIGNAL0)
     deactivateObjectByName: s32'vir_431Smoke'
-    sendSignalToAction: s32'vir_431Beam', (SIGNAL_B)
+    sendSignalToAction: s32'vir_431Beam', (SIGNAL9)
     velocityXPercent: 50
     sprite: s32'vir431_12', 3
     sprite: s32'vir431_10', 3
@@ -9865,10 +9940,10 @@ beginState: s32'vir_Ougi_Limited'
     sprite: s32'vir431_13', 4
     sprite: s32'vir431_14', 4
     landingEffect: 100, 1, 1
-    sendSignalToAction: s32'vir_431Bit', (SIGNAL_A)
+    sendSignalToAction: s32'vir_431Bit', (SIGNAL0)
     sprite: s32'vir431_15', 4
     haltMomentum: 1
-    Unknown1302: 
+    counterhitAttackEndDelay: 
     sprite: s32'vir431_16', 4
     sprite: s32'vir431_17', 4
     sprite: s32'vir431_18', 4
@@ -9896,7 +9971,7 @@ beginState: s32'vir_Kaihou_Limited'
         upon: 78
             clearUpon: 78
             if: Mem(ActReg0)
-                Unknown963: 0, -20000
+                modifyBravePointValue: Val(-20000)
                 callSubroutine: s32'cmn_Kaihou_AttackRate2Init'
             endIf: 
         endUpon: 
@@ -9911,8 +9986,8 @@ beginState: s32'vir_Kaihou_Limited'
     superFreeze: 3, 119, 131, 131
     ignoreSuperFreezeFromAlly: 1
     spriteTimeAdd: 131
-    upon: 50
-        clearUpon: 50
+    upon: (SUPERFREEZE)
+        clearUpon: (SUPERFREEZE)
         upon: (BEFORE_EXIT)
             callSubroutine: s32'cmnKaihou_ON_FINALIZE'
             Unknown412: 0, 1, 8, 0
@@ -9924,7 +9999,7 @@ beginState: s32'vir_Kaihou_Limited'
         playAnimation: s32'vir443cs', 0
         playCameraAnimation: s32'vir443cs', 23, 0, 0
         Unknown374: 0
-        upon: (FRAME_STEP)
+        upon: (IDLING)
             ifOnFrame: Val(0)
                 fadeOutStart: 0, 0
                 createObject: s32'vir_443_aura', (PLAYER)
@@ -9971,7 +10046,7 @@ beginState: s32'vir_Kaihou_Limited'
                 smartRandomVoiceLine: s16'vVIR_ATKK_01_a', 100, s16'', 0, s16'', 0, s16'', 0
             endIf: 
             ifOnFrame: Val(71)
-                sendSignalToAction: s32'vir_443MC', (SIGNAL_A)
+                sendSignalToAction: s32'vir_443MC', (SIGNAL0)
                 Unknown2583: 2600, 0, 3, 246500, 35700, 3100
             endIf: 
             ifOnFrame: Val(75)
@@ -10070,13 +10145,13 @@ beginState: s32'vir_Kaihou_Limited'
             endIf: 
         endIf: 
     endUpon: 
-    upon: 8
+    upon: (HIT_OR_GUARD_ANY_OBJECT)
         storeValue: Mem(ActReg1), Val(1)
         Unknown412: 0, 1, 8, 0
         Unknown412: 0, 1, 0, 0
     endUpon: 
     sprite: s32'vir443_14', 1
-    sendSignalToAction: s32'vir_443MC_Battle', (SIGNAL_A)
+    sendSignalToAction: s32'vir_443MC_Battle', (SIGNAL0)
     Unknown412: 100, 1, 8, 0
     Unknown412: 100, 1, 0, 0
     sprite: s32'vir443_14', 1
@@ -10103,7 +10178,7 @@ beginState: s32'vir_Kaihou_Limited'
     Unknown2050: 1
     haltMomentum: 1
     physicsXImpulse: 60000
-    sendSignalToAction: s32'vir_443MC_Battle', 24
+    sendSignalToAction: s32'vir_443MC_Battle', (SIGNAL1)
     createObject: s32'vir_443_warpEnd', (PLAYER)
     sprite: s32'vir443_19', 1
     hit: 
@@ -10185,8 +10260,8 @@ beginState: s32'vir_Kaihou_Limited'
     haikuEnd: 
     sprite: s32'vir443_32', 3
     sprite: s32'vir443_33', 4
-    Unknown1302: 
-    sendSignalToAction: s32'vir_443MC_Battle', 25
+    counterhitAttackEndDelay: 
+    sendSignalToAction: s32'vir_443MC_Battle', (SIGNAL2)
     sprite: s32'vir443_34', 4
     sprite: s32'vir443_35', 4
     sprite: s32'vir443_36', 4
@@ -10225,7 +10300,7 @@ beginState: s32'vir_Kaihou_Limited'
     runOnObject: (ENEMY)
         playAnimation: s32'xxx_vir444cs', 0
     endRunOnObject: 
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOnFrame: Val(0)
             createObject: s32'vir_444_SpeedLine01', (PLAYER)
             createObject: s32'bit_444cs', (PLAYER)
@@ -10438,7 +10513,7 @@ beginState: s32'RoundStart_Run'
         addPositionX: -1000000
         physicsXImpulse: 15000
     endUpon: 
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOperation: (IS_EQUAL), Mem(OnIdlingTime), Val(49)
             gotoLabelRequests: s32'end'
         endIf: 
@@ -10483,7 +10558,7 @@ beginState: s32'RoundStart_Jump'
         physicsYImpulse: 35000
         gotoLabelUpon: (TOUCH_GROUND), s32'Landing'
     endUpon: 
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOperation: (IS_EQUAL), Mem(OnIdlingTime), Val(80)
             gotoLabelRequests: s32'end'
         endIf: 
@@ -10522,7 +10597,7 @@ beginState: s32'RoundStart_Fall'
         setGravity: 1400
         gotoLabelUpon: (TOUCH_GROUND), s32'Landing'
     endUpon: 
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOperation: (IS_EQUAL), Mem(OnIdlingTime), Val(80)
             gotoLabelRequests: s32'end'
         endIf: 
@@ -10672,6 +10747,11 @@ beginState: s32'CmnActStandTurn'
         endIf: 
         if: Mem(PlayerVal1)
             storeValue: Mem(ActReg7), Val(11)
+        endIf: 
+    endIf: 
+    ifPlayerCharacter: s16'ksh'
+        if: Mem(PlayerVal0)
+            storeValue: Mem(ActReg7), Val(508)
         endIf: 
     endIf: 
     gotoIfOperation: s32'438_A', (IS_EQUAL), Mem(ActReg7), Val(10)
@@ -11222,6 +11302,26 @@ beginState: s32'CmnActMidGuardLoop'
             storeValue: Mem(ActReg7), Val(41)
         endIf: 
     endIf: 
+    ifPlayerCharacter: s16'ksh'
+        if: Mem(PlayerVal0)
+            addWhiffCancelOption: s32'Dodge_Dragon'
+            storeValue: Mem(ActReg7), Val(505)
+            checkLastStateName: s32'CmnActHighGuardLoop'
+            if: Mem(Tmp)
+                storeValue: Mem(ActReg6), Val(1)
+            endIf: 
+            storeValue: Mem(ActReg7), Val(505)
+            checkLastStateName: s32'CmnActMidGuardEnd'
+            if: Mem(Tmp)
+                storeValue: Mem(ActReg6), Val(1)
+            endIf: 
+            storeValue: Mem(ActReg7), Val(505)
+            checkLastStateName: s32'CmnActCrouchGuardLoop'
+            if: Mem(Tmp)
+                storeValue: Mem(ActReg6), Val(1)
+            endIf: 
+        endIf: 
+    endIf: 
     enableWhiffCancel: 1
     addWhiffCancelOption: s32'CmnActDodge'
     addWhiffCancelOption: s32'CmnActEvasivemove'
@@ -11317,6 +11417,12 @@ beginState: s32'CmnActMidGuardEnd'
             storeValue: Mem(ActReg7), Val(41)
         endIf: 
     endIf: 
+    ifPlayerCharacter: s16'ksh'
+        if: Mem(PlayerVal0)
+            addWhiffCancelOption: s32'Dodge_Dragon'
+            storeValue: Mem(ActReg7), Val(505)
+        endIf: 
+    endIf: 
     enableWhiffCancel: 1
     addWhiffCancelOption: s32'CmnActDodge'
     addWhiffCancelOption: s32'CmnActEvasivemove'
@@ -11345,6 +11451,26 @@ beginState: s32'CmnActHighGuardLoop'
     ifPlayerCharacter: s16'nrm'
         if: Mem(PlayerVal0)
             storeValue: Mem(ActReg7), Val(41)
+        endIf: 
+    endIf: 
+    ifPlayerCharacter: s16'ksh'
+        if: Mem(PlayerVal0)
+            addWhiffCancelOption: s32'Dodge_Dragon'
+            storeValue: Mem(ActReg7), Val(505)
+            checkLastStateName: s32'CmnActHighGuardLoop'
+            if: Mem(Tmp)
+                onSpriteChange: s32'xxx040_04'
+            endIf: 
+            storeValue: Mem(ActReg7), Val(505)
+            checkLastStateName: s32'CmnActMidGuardEnd'
+            if: Mem(Tmp)
+                onSpriteChange: s32'xxx040_04'
+            endIf: 
+            storeValue: Mem(ActReg7), Val(505)
+            checkLastStateName: s32'CmnActCrouchGuardLoop'
+            if: Mem(Tmp)
+                onSpriteChange: s32'xxx040_04'
+            endIf: 
         endIf: 
     endIf: 
     enableWhiffCancel: 1
@@ -11442,6 +11568,12 @@ beginState: s32'CmnActHighGuardEnd'
             storeValue: Mem(ActReg7), Val(41)
         endIf: 
     endIf: 
+    ifPlayerCharacter: s16'ksh'
+        if: Mem(PlayerVal0)
+            addWhiffCancelOption: s32'Dodge_Dragon'
+            storeValue: Mem(ActReg7), Val(505)
+        endIf: 
+    endIf: 
     enableWhiffCancel: 1
     addWhiffCancelOption: s32'CmnActDodge'
     addWhiffCancelOption: s32'CmnActEvasivemove'
@@ -11467,6 +11599,26 @@ beginState: s32'CmnActHighGuardEnd'
 endState: 
 
 beginState: s32'CmnActCrouchGuardLoop'
+    ifPlayerCharacter: s16'ksh'
+        if: Mem(PlayerVal0)
+            addWhiffCancelOption: s32'Dodge_Dragon'
+            storeValue: Mem(ActReg7), Val(505)
+            checkLastStateName: s32'CmnActHighGuardLoop'
+            if: Mem(Tmp)
+                onSpriteChange: s32'xxx040_04'
+            endIf: 
+            storeValue: Mem(ActReg7), Val(505)
+            checkLastStateName: s32'CmnActMidGuardEnd'
+            if: Mem(Tmp)
+                onSpriteChange: s32'xxx040_04'
+            endIf: 
+            storeValue: Mem(ActReg7), Val(505)
+            checkLastStateName: s32'CmnActCrouchGuardLoop'
+            if: Mem(Tmp)
+                onSpriteChange: s32'xxx040_04'
+            endIf: 
+        endIf: 
+    endIf: 
     enableWhiffCancel: 1
     addWhiffCancelOption: s32'CmnActDodge'
     addWhiffCancelOption: s32'CmnActEvasivemove'
@@ -11529,6 +11681,12 @@ beginState: s32'CmnActCrouchGuardLoop'
 endState: 
 
 beginState: s32'CmnActCrouchGuardEnd'
+    ifPlayerCharacter: s16'ksh'
+        if: Mem(PlayerVal0)
+            addWhiffCancelOption: s32'Dodge_Dragon'
+            storeValue: Mem(ActReg7), Val(505)
+        endIf: 
+    endIf: 
     enableWhiffCancel: 1
     addWhiffCancelOption: s32'CmnActDodge'
     addWhiffCancelOption: s32'CmnActEvasivemove'
@@ -11803,7 +11961,7 @@ beginState: s32'CmnActLockReject'
     exitState: 
     beginLabel: s32'Osoi'
     sprite: s32'xxx080_07', 2
-    physicsXImpulse: -5000
+    physicsXImpulse: -45000
     velocityXPercentEachFrame: 90
     attackEndDelay: 
     sprite: s32'xxx080_08', 3

@@ -4,12 +4,12 @@ endState:
 
 beginState: s32'san_001_Ray'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        upon: (SIGNAL_A)
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        upon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -47,18 +47,18 @@ beginState: s32'san_001_Ray'
     setPositionY: 253619
     setDepth: 12077
     sprite: s32'null', 30
-    setLinkObjectDestroyOnStateChange: 0
-    linkObjectPosition: 0
-    stopLinkObject: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'san_200_Ring'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 15
     linkParticle: s32'san_200_ring'
@@ -79,11 +79,11 @@ beginState: s32'ssw206'
             addToMeshSet: s32'SlashEffectSP_sub'
         endMeshSet: 
         swapMeshSet: s32'sword_light_Slash'
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
     endUpon: 
     sprite: s32'ssw206_00', 2
     Unknown2050: 0
@@ -111,11 +111,11 @@ endState:
 
 beginState: s32'san_206_SordDell'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 3
     linkParticle: s32'san_SordKill'
@@ -126,9 +126,9 @@ beginState: s32'san_206_SordDell'
     setAngleY: 25200
     setAngle: 78000
     sprite: s32'null', 27
-    setLinkObjectDestroyOnStateChange: 0
-    linkObjectPosition: 0
-    stopLinkObject: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'ssw207'
@@ -140,11 +140,11 @@ beginState: s32'ssw207'
             addToMeshSet: s32'SlashEffectSP_sub'
         endMeshSet: 
         swapMeshSet: s32'sword_light_Slash'
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
     endUpon: 
     sprite: s32'ssw207_00', 3
     sprite: s32'ssw207_01', 3
@@ -169,11 +169,11 @@ endState:
 
 beginState: s32'san_207_SordDell'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 3
     linkParticle: s32'san_SordKill'
@@ -184,21 +184,21 @@ beginState: s32'san_207_SordDell'
     setAngleY: 38400
     setAngle: 72000
     sprite: s32'null', 27
-    setLinkObjectDestroyOnStateChange: 0
-    linkObjectPosition: 0
-    stopLinkObject: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'san_209_Feather'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 3
-        setLinkObjectDestroyOnDamage: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
         flipDirection: 
-        upon: (SIGNAL_A)
-            clearUpon: (SIGNAL_A)
+        upon: (SIGNAL0)
+            clearUpon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -213,9 +213,9 @@ beginState: s32'san_209_Feather'
     beginLabel: s32'End'
     sprite: s32'null', 10
     sprite: s32'null', 40
-    linkObjectPosition: 0
-    setLinkObjectDestroyOnStateChange: 0
-    stopLinkObject: 0
+    linkObjectPosition: (NULL)
+    setLinkObjectDestroyOnStateChange: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'ssw232'
@@ -225,11 +225,11 @@ beginState: s32'ssw232'
             addToMeshSet: s32'sword_light'
         endMeshSet: 
         swapMeshSet: s32'sword_light'
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
         setDepth: -80000
         setAngleY: 21200
         setAngle: 90000
@@ -253,11 +253,11 @@ endState:
 
 beginState: s32'san_232_SordThrust'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 15
     linkParticle: s32'cmn_thrust'
@@ -273,27 +273,27 @@ endState:
 
 beginState: s32'san_232_SordDell'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 15
     linkParticle: s32'san_SordKill'
     addPositionY: -100000
     addPositionX: 12500
     sprite: s32'null', 15
-    setLinkObjectDestroyOnStateChange: 0
-    linkObjectPosition: 0
-    stopLinkObject: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'san_232_GroundHoleEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 25
     linkParticle: s32'san_232_hole'
@@ -302,11 +302,11 @@ endState:
 
 beginState: s32'san_233_Thrust'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 15
     linkParticle: s32'cmn_thrust'
@@ -332,11 +332,11 @@ beginState: s32'ssw222'
             addToMeshSet: s32'SlashEffectSP_sub'
         endMeshSet: 
         swapMeshSet: s32'sword_light_Slash'
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
     endUpon: 
     sprite: s32'ssw222_00', 3
     Unknown412: 100, 2, 6, 0
@@ -363,11 +363,11 @@ endState:
 
 beginState: s32'san_222_SordDell'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 3
     linkParticle: s32'san_SordKill'
@@ -378,21 +378,21 @@ beginState: s32'san_222_SordDell'
     setAngleY: 15200
     setAngle: 87200
     sprite: s32'null', 30
-    setLinkObjectDestroyOnStateChange: 0
-    linkObjectPosition: 0
-    stopLinkObject: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'san_208_Fether'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
         flipDirection: 
-        upon: (SIGNAL_A)
-            clearUpon: (SIGNAL_A)
+        upon: (SIGNAL0)
+            clearUpon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -413,9 +413,9 @@ beginState: s32'san_208_Fether'
     setAlphaColorSpeed: 100
     beginLabel: s32'End'
     sprite: s32'null', 3
-    setLinkObjectDestroyOnStateChange: 0
-    stopLinkObject: 0
-    linkObjectZ: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
+    stopLinkObject: (NULL)
+    linkObjectZ: (NULL)
     ifOperation: (IS_EQUAL), Mem(Hikitsugi0), Val(1)
         linkParticle: s32'san_208_Firefether02'
         privateSE: s32'san_05'
@@ -448,20 +448,20 @@ beginState: s32'san_208_Fether'
         linkParticle: s32'san_208_Waterfether03'
     endIf: 
     sprite: s32'null', 10
-    linkObjectPosition: 0
+    linkObjectPosition: (NULL)
     sprite: s32'null', 100
 endState: 
 
 beginState: s32'san_208_StandbyAura'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
-        upon: (SIGNAL_A)
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
+        upon: (SIGNAL0)
             gotoLabelRequests: s32'End'
-            clearUpon: (SIGNAL_A)
+            clearUpon: (SIGNAL0)
         endUpon: 
     endUpon: 
     sprite: s32'null', 6000
@@ -480,11 +480,11 @@ beginState: s32'ssw252'
             addToMeshSet: s32'SlashEffectSP_sub'
         endMeshSet: 
         swapMeshSet: s32'sword_light_Slash'
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
     endUpon: 
     sprite: s32'ssw252_00', 2
     Unknown412: 100, 2, 6, 0
@@ -510,11 +510,11 @@ endState:
 
 beginState: s32'san_252_SordDell'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
     endUpon: 
     sprite: s32'null', 10
     linkParticle: s32'san_SordKill'
@@ -525,9 +525,9 @@ beginState: s32'san_252_SordDell'
     setAngleY: 15600
     setAngle: 43200
     sprite: s32'null', 20
-    setLinkObjectDestroyOnStateChange: 0
-    linkObjectPosition: 0
-    stopLinkObject: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'ssw253'
@@ -537,11 +537,11 @@ beginState: s32'ssw253'
             addToMeshSet: s32'sword_light'
         endMeshSet: 
         swapMeshSet: s32'sword_light'
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
         addPositionX: 82004
         addPositionY: 132867
         Unknown1727: 99484
@@ -561,11 +561,11 @@ endState:
 
 beginState: s32'san_253_SordThrust'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 15
     linkParticle: s32'cmn_thrust'
@@ -583,8 +583,8 @@ endState:
 
 beginState: s32'san_253_SordDell'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 30
     linkParticle: s32'san_sordKill2'
@@ -595,11 +595,11 @@ endState:
 
 beginState: s32'san_301_Slash'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         flipDirection: 
     endUpon: 
     sprite: s32'null', 30
@@ -639,24 +639,24 @@ endState:
 
 beginState: s32'san_301_SlashSub'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 5
     linkParticle: s32'san_Slash_Nsk'
     sprite: s32'null', 55
-    setLinkObjectDestroyOnStateChange: 0
-    linkObjectPosition: 0
-    stopLinkObject: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'san_301_EnshutuCamera'
     upon: (IMMEDIATE)
-        linkObjectPosition: 3
-        setLinkObjectDestroyOnDamage: 3
+        linkObjectPosition: (PLAYER)
+        setLinkObjectDestroyOnDamage: (PLAYER)
         ignoreSuperFreezeFromAlly: 1
         forceCameraMove: 1
         upon: (BEFORE_EXIT)
@@ -680,11 +680,11 @@ endState:
 
 beginState: s32'san_303_Strike'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 25
     linkParticle: s32'san_303_Strike'
@@ -701,11 +701,11 @@ endState:
 
 beginState: s32'san_309_Slash'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 30
     Unknown2272: 1
@@ -721,8 +721,8 @@ endState:
 
 beginState: s32'san_309_EnshutuCamera'
     upon: (IMMEDIATE)
-        linkObjectPosition: 3
-        setLinkObjectDestroyOnDamage: 3
+        linkObjectPosition: (PLAYER)
+        setLinkObjectDestroyOnDamage: (PLAYER)
         ignoreSuperFreezeFromAlly: 1
         forceCameraMove: 1
         upon: (BEFORE_EXIT)
@@ -744,11 +744,11 @@ endState:
 
 beginState: s32'san_350_SordDell'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setObjectSize: 800
     endUpon: 
     sprite: s32'null', 60
@@ -757,10 +757,10 @@ endState:
 
 beginState: s32'san_350_SphereEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        linkObjectZ: (PARENT)
         setObjectSize: 800
     endUpon: 
     sprite: s32'null', 60
@@ -771,11 +771,11 @@ endState:
 
 beginState: s32'san_306_Slash'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setObjectSize: 800
     endUpon: 
     sprite: s32'null', 60
@@ -817,41 +817,41 @@ endState:
 
 beginState: s32'san_306_SlashSub'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 5
     linkParticle: s32'san_Slash_Nsk'
     sprite: s32'null', 55
-    setLinkObjectDestroyOnStateChange: 0
-    linkObjectPosition: 0
-    stopLinkObject: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginSubroutine: s32'400Shot_Init'
-    setLinkObjectDestroyOnDamage: 3
-    setLinkObjectDestroyOnStateChange: 3
-    linkObjectPosition: 3
-    linkObjectZ: 3
+    setLinkObjectDestroyOnDamage: (PLAYER)
+    setLinkObjectDestroyOnStateChange: (PLAYER)
+    linkObjectPosition: (PLAYER)
+    linkObjectZ: (PLAYER)
     setMaxActionTime: 300
     callSubroutine: s32'cmnSpecialShot_AtkInit'
     Unknown1085: 1
     initializeDestroy: 
     numberOfHits: 1
     destroyOnDamageCollision: 1
-    Unknown2207: 1
-    Unknown2208: 1
-    Unknown2209: 1
-    Unknown2210: 1
+    destroyOnEnemyDamage: 1
+    destroyOnEnemyGuard: 1
+    destroyOnHit: 1
+    destroyOnClash: 1
     Unknown2257: 1
-    Unknown2212: 0
-    Unknown2213: 0
+    destroyOnPlayerEnemy: 0
+    destroyOnPlayerGuard: 0
     ifOperation: (IS_EQUAL), Mem(ActReg6), Val(1)
         numberOfHits: 2
-        Unknown2210: 2
+        destroyOnClash: 2
     endIf: 
     ifOperation: (IS_EQUAL), Mem(ActReg6), Val(2)
         numberOfHits: 3
@@ -859,15 +859,15 @@ beginSubroutine: s32'400Shot_Init'
     addMoveForceDisableFlag: 1
     upon: (ON_DESTROY)
         clearUpon: (ON_DESTROY)
-        clearUpon: (FRAME_STEP)
+        clearUpon: (IDLING)
         storeValue: Mem(ActReg0), Val(0)
         gotoLabelRequests: s32'End'
     endUpon: 
-    upon: (SIGNAL_A)
-        clearUpon: (SIGNAL_A)
+    upon: (SIGNAL0)
+        clearUpon: (SIGNAL0)
         gotoLabelRequests: s32'Shot'
     endUpon: 
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         if: Mem(ActReg0)
             modifyVar: (ADD), Mem(ActReg0), Val(1)
             hit: 
@@ -895,18 +895,18 @@ beginState: s32'san_400_ShotLight_Atk'
             addPositionX: -162027
             physicsXImpulse: 40000
             velocityXPercentEachFrame: 85
-            upon: 8
+            upon: (HIT_OR_GUARD_ANY_OBJECT)
                 modifyVar: (ADD), Mem(ActReg1), Val(1)
                 ifOperation: (IS_GREATER_OR_EQUAL), Mem(ActReg1), Val(2)
-                    clearUpon: 8
+                    clearUpon: (HIT_OR_GUARD_ANY_OBJECT)
                     hitstop: 9
                 endIf: 
             endUpon: 
         endIf: 
         ifOperation: (IS_EQUAL), Mem(ActReg6), Val(2)
-            wallPushback: 0, 1250
+            wallPushback: Val(1250)
             physicsXImpulse: 10000
-            upon: 37
+            upon: (PROJECTILE_CLASH)
                 gotoLabelRequests: s32'Sousai'
             endUpon: 
         endIf: 
@@ -940,9 +940,9 @@ beginState: s32'san_400_ShotLight_Atk'
     storeValue: Mem(ActReg0), Val(1)
     createObject: s32'san_400_GroundNormalEff', (PLAYER_LAND)
     createObject: s32'san_400_NokoshiNormalEff', (PLAYER)
-    setLinkObjectDestroyOnDamage: 0
-    setLinkObjectDestroyOnStateChange: 0
-    linkObjectPosition: 0
+    setLinkObjectDestroyOnDamage: (NULL)
+    setLinkObjectDestroyOnStateChange: (NULL)
+    linkObjectPosition: (NULL)
     beginLabel: s32'Sousai'
     sprite: s32'ssw400_00ex01', 1
     beginLabel: s32'Loop'
@@ -953,7 +953,7 @@ beginState: s32'san_400_ShotLight_Atk'
     sprite: s32'ssw400_00', 50
     attackEndDelay: 
     clearUpon: (ON_DESTROY)
-    clearUpon: (FRAME_STEP)
+    clearUpon: (IDLING)
     storeValue: Mem(ActReg0), Val(0)
     velocityXPercentEachFrame: 60
     Unknown412: 100, 2, 6, 0
@@ -961,8 +961,8 @@ beginState: s32'san_400_ShotLight_Atk'
     createArgAngle: 0, 90000
     createParticleWithArg2: s32'san_400_SordKillNormal', (PLAYER)
     linkParticle: s32'san_400_ShotEndNormal'
-    sendSignalToAction: s32'san_400_GroundNormalEff', (SIGNAL_A)
-    sendSignalToAction: s32'san_400_NokoshiNormalEff', (SIGNAL_A)
+    sendSignalToAction: s32'san_400_GroundNormalEff', (SIGNAL0)
+    sendSignalToAction: s32'san_400_NokoshiNormalEff', (SIGNAL0)
     deleteMoveForceDisableFlag: 1
     ifOperation: (IS_EQUAL), Mem(ActReg6), Val(0)
         skillCooldown: 0, 20
@@ -978,13 +978,13 @@ endState:
 
 beginState: s32'san_400_GroundNormalEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         addPositionX: 200000
-        upon: (SIGNAL_A)
+        upon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -994,19 +994,19 @@ beginState: s32'san_400_GroundNormalEff'
     gotoLabel: s32'loop'
     beginLabel: s32'End'
     sprite: s32'null', 1
-    clearUpon: (SIGNAL_A)
+    clearUpon: (SIGNAL0)
 endState: 
 
 beginState: s32'san_400_NokoshiNormalEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
         addPositionX: 100000
-        upon: (SIGNAL_A)
+        upon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -1017,7 +1017,7 @@ beginState: s32'san_400_NokoshiNormalEff'
     gotoLabel: s32'loop'
     beginLabel: s32'End'
     sprite: s32'null', 1
-    clearUpon: (SIGNAL_A)
+    clearUpon: (SIGNAL0)
 endState: 
 
 beginState: s32'san_400_ShotLight_AtkEX'
@@ -1066,15 +1066,15 @@ beginState: s32'san_400_ShotLight_AtkEX'
     velocityXPercentEachFrame: 100
     createObject: s32'san_400_GroundHollyEff', (PLAYER_LAND)
     createObject: s32'san_400_NokoshiHollyEff', (PLAYER)
-    setLinkObjectDestroyOnDamage: 0
-    setLinkObjectDestroyOnStateChange: 0
-    linkObjectPosition: 0
+    setLinkObjectDestroyOnDamage: (NULL)
+    setLinkObjectDestroyOnStateChange: (NULL)
+    linkObjectPosition: (NULL)
     sprite: s32'ssw400_00', 50
     beginLabel: s32'End'
     sprite: s32'ssw400_00', 50
     attackEndDelay: 
     clearUpon: (ON_DESTROY)
-    clearUpon: (FRAME_STEP)
+    clearUpon: (IDLING)
     storeValue: Mem(ActReg0), Val(0)
     velocityXPercentEachFrame: 60
     Unknown412: 100, 2, 6, 0
@@ -1082,9 +1082,9 @@ beginState: s32'san_400_ShotLight_AtkEX'
     createArgAngle: 0, 90000
     createParticleWithArg2: s32'san_400_SordKillHolly', (PLAYER)
     linkParticle: s32'san_400_ShotEndHolly'
-    sendSignalToAction: s32'san_400_GroundHollyEff', (SIGNAL_A)
-    sendSignalToAction: s32'san_400_NokoshiHollyEff', (SIGNAL_A)
-    sendSignalToAction: s32'san_400_LightLoopEff', (SIGNAL_A)
+    sendSignalToAction: s32'san_400_GroundHollyEff', (SIGNAL0)
+    sendSignalToAction: s32'san_400_NokoshiHollyEff', (SIGNAL0)
+    sendSignalToAction: s32'san_400_LightLoopEff', (SIGNAL0)
     deleteMoveForceDisableFlag: 1
     if: Mem(417)
         modifyVar2: (ADD), Val(180), Mem(287)
@@ -1098,14 +1098,14 @@ endState:
 
 beginState: s32'san_400_NokoshiHollyEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
         addPositionX: 100000
-        upon: (SIGNAL_A)
+        upon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -1116,18 +1116,18 @@ beginState: s32'san_400_NokoshiHollyEff'
     gotoLabel: s32'loop'
     beginLabel: s32'End'
     sprite: s32'null', 1
-    clearUpon: (SIGNAL_A)
+    clearUpon: (SIGNAL0)
 endState: 
 
 beginState: s32'san_400_GroundHollyEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         addPositionX: 200000
-        upon: (SIGNAL_A)
+        upon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -1137,14 +1137,14 @@ beginState: s32'san_400_GroundHollyEff'
     gotoLabel: s32'loop'
     beginLabel: s32'End'
     sprite: s32'null', 1
-    clearUpon: (SIGNAL_A)
+    clearUpon: (SIGNAL0)
 endState: 
 
 beginState: s32'san_400_LightShotEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
         addPositionX: 266961
         addPositionY: 4108
         Unknown1727: 89267
@@ -1156,10 +1156,10 @@ endState:
 
 beginState: s32'san_400_LightLoopEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        linkObjectPosition: 2
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        linkObjectPosition: (PARENT)
         setMaxActionTime: 300
-        upon: (SIGNAL_A)
+        upon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -1168,7 +1168,7 @@ beginState: s32'san_400_LightLoopEff'
     beginLabel: s32'End'
     sprite: s32'null', 30
     linkParticle: s32'san_400_HollyEnd'
-    clearUpon: (SIGNAL_A)
+    clearUpon: (SIGNAL0)
 endState: 
 
 beginState: s32'san_400_ShotFire_Atk'
@@ -1204,7 +1204,7 @@ beginState: s32'san_400_ShotFire_Atk'
             physicsXImpulse: 10000
             storeValue: Mem(ActReg7), Val(3)
             clearUpon: 126
-            upon: 37
+            upon: (PROJECTILE_CLASH)
                 gotoLabelRequests: s32'Sousai'
             endUpon: 
         endIf: 
@@ -1253,9 +1253,9 @@ beginState: s32'san_400_ShotFire_Atk'
     createObject: s32'san_400_NokoshiFireLoopEff', (PLAYER)
     createObject: s32'san_400_NokoshiFireEff', (PLAYER)
     createObject: s32'san_400_NokoshiFireAfterEff', (PLAYER)
-    setLinkObjectDestroyOnDamage: 0
-    setLinkObjectDestroyOnStateChange: 0
-    linkObjectPosition: 0
+    setLinkObjectDestroyOnDamage: (NULL)
+    setLinkObjectDestroyOnStateChange: (NULL)
+    linkObjectPosition: (NULL)
     beginLabel: s32'Sousai'
     sprite: s32'ssw400_00ex01', 1
     beginLabel: s32'Loop'
@@ -1266,7 +1266,7 @@ beginState: s32'san_400_ShotFire_Atk'
     sprite: s32'ssw400_00', 50
     attackEndDelay: 
     clearUpon: (ON_DESTROY)
-    clearUpon: (FRAME_STEP)
+    clearUpon: (IDLING)
     storeValue: Mem(ActReg0), Val(0)
     velocityXPercentEachFrame: 60
     Unknown412: 100, 2, 6, 0
@@ -1274,10 +1274,10 @@ beginState: s32'san_400_ShotFire_Atk'
     createArgAngle: 0, 90000
     createParticleWithArg2: s32'san_400_SordKillFire', (PLAYER)
     linkParticle: s32'san_400_ShotEndFire'
-    sendSignalToAction: s32'san_400_GroundFireEff', (SIGNAL_A)
-    sendSignalToAction: s32'san_400_NokoshiFireEff', (SIGNAL_A)
-    sendSignalToAction: s32'san_400_NokoshiFireLoopEff', (SIGNAL_A)
-    sendSignalToAction: s32'san_400_NokoshiFireAfterEff', (SIGNAL_A)
+    sendSignalToAction: s32'san_400_GroundFireEff', (SIGNAL0)
+    sendSignalToAction: s32'san_400_NokoshiFireEff', (SIGNAL0)
+    sendSignalToAction: s32'san_400_NokoshiFireLoopEff', (SIGNAL0)
+    sendSignalToAction: s32'san_400_NokoshiFireAfterEff', (SIGNAL0)
     deleteMoveForceDisableFlag: 1
     ifOperation: (IS_EQUAL), Mem(ActReg6), Val(0)
         skillCooldown: 0, 20
@@ -1293,12 +1293,12 @@ endState:
 
 beginState: s32'san_400_GroundFireEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        linkObjectZ: (PARENT)
         addPositionX: 200000
-        upon: (SIGNAL_A)
+        upon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -1312,19 +1312,19 @@ beginState: s32'san_400_GroundFireEff'
     gotoLabel: s32'loop'
     beginLabel: s32'End'
     sprite: s32'null', 1
-    clearUpon: (SIGNAL_A)
+    clearUpon: (SIGNAL0)
 endState: 
 
 beginState: s32'san_400_NokoshiFireEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
         addPositionX: 100000
-        upon: (SIGNAL_A)
+        upon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -1340,18 +1340,18 @@ beginState: s32'san_400_NokoshiFireEff'
     gotoLabel: s32'loop'
     beginLabel: s32'End'
     sprite: s32'null', 1
-    clearUpon: (SIGNAL_A)
+    clearUpon: (SIGNAL0)
 endState: 
 
 beginState: s32'san_400_NokoshiFireLoopEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
         addPositionX: 100000
-        upon: (SIGNAL_A)
+        upon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -1359,7 +1359,7 @@ beginState: s32'san_400_NokoshiFireLoopEff'
     linkParticle: s32'san_400_NokoshiFireLoop'
     beginLabel: s32'End'
     sprite: s32'null', 20
-    clearUpon: (SIGNAL_A)
+    clearUpon: (SIGNAL0)
     setAlphaColor: 1000
     setAlphaColorSpeed: -50
     sprite: s32'null', 1
@@ -1368,14 +1368,14 @@ endState:
 
 beginState: s32'san_400_NokoshiFireAfterEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
         addPositionX: 100000
-        upon: (SIGNAL_A)
+        upon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -1386,7 +1386,7 @@ beginState: s32'san_400_NokoshiFireAfterEff'
     gotoLabel: s32'loop'
     beginLabel: s32'End'
     sprite: s32'null', 1
-    clearUpon: (SIGNAL_A)
+    clearUpon: (SIGNAL0)
 endState: 
 
 beginState: s32'san_400_ShotWind_Atk'
@@ -1399,7 +1399,7 @@ beginState: s32'san_400_ShotWind_Atk'
         callSubroutine: s32'400Shot_Init'
         damage: 400
         damageEffect: 2, s32'san_SPHitEff_Wind'
-        wallPushback: 0, 1600
+        wallPushback: Val(1600)
         hitstop: 3
         enemyHitstopAddition: 0, 2, 2
         guardEffectEconomy: 1
@@ -1408,7 +1408,7 @@ beginState: s32'san_400_ShotWind_Atk'
             groundHitEffect: (AIR_FACE_UP)
             airHitEffect: (AIR_FACE_UP)
             hitstop: 10
-            wallPushback: 0, 1400
+            wallPushback: Val(1400)
             physicsXImpulse: 10000
         endIf: 
         ifOperation: (IS_EQUAL), Mem(ActReg6), Val(1)
@@ -1423,7 +1423,7 @@ beginState: s32'san_400_ShotWind_Atk'
             physicsXImpulse: 40000
             velocityXPercentEachFrame: 85
             numberOfHits: 5
-            Unknown2210: 5
+            destroyOnClash: 5
         endIf: 
         ifOperation: (IS_EQUAL), Mem(ActReg6), Val(2)
             damage: 500
@@ -1435,7 +1435,7 @@ beginState: s32'san_400_ShotWind_Atk'
             wallBounceXVelocityPercent: 0
             physicsXImpulse: 10000
             numberOfHits: 5
-            Unknown2210: 2
+            destroyOnClash: 2
             clearUpon: 126
             upon: 126
                 callSubroutine: s32'cmnSpecialAttackGauge'
@@ -1448,7 +1448,7 @@ beginState: s32'san_400_ShotWind_Atk'
         upon: (HIT_OR_GUARD)
             storeValue: Mem(ActReg1), Val(1)
             worldCollision: 1
-            Unknown2329: 3, 23, 100, 22, 100
+            calcDistanceEx: (X_TOWARDS_FACING), (SELF), (PLAYER), (ENEMY), (PLAYER)
             ifOperation: (IS_LESSER_OR_EQUAL), Mem(Tmp), Val(125000)
                 physicsXImpulse: 20000
             endIf: 
@@ -1476,7 +1476,7 @@ beginState: s32'san_400_ShotWind_Atk'
         upon: 86
             storeValue: Mem(ActReg2), Val(1)
         endUpon: 
-        upon: 8
+        upon: (HIT_OR_GUARD_ANY_OBJECT)
             gotoLabelRequests: s32'Sousai'
         endUpon: 
     endUpon: 
@@ -1511,9 +1511,9 @@ beginState: s32'san_400_ShotWind_Atk'
     createObject: s32'san_400_NokoshiWindLoopEff', (PLAYER)
     createObject: s32'san_400_NokoshiWindAfterEff', (PLAYER)
     createObject: s32'san_400_NokoshiWindEff', (PLAYER)
-    setLinkObjectDestroyOnDamage: 0
-    setLinkObjectDestroyOnStateChange: 0
-    linkObjectPosition: 0
+    setLinkObjectDestroyOnDamage: (NULL)
+    setLinkObjectDestroyOnStateChange: (NULL)
+    linkObjectPosition: (NULL)
     beginLabel: s32'Sousai'
     sprite: s32'ssw400_00ex01', 1
     beginLabel: s32'Loop'
@@ -1524,9 +1524,9 @@ beginState: s32'san_400_ShotWind_Atk'
     beginLabel: s32'End'
     sprite: s32'ssw400_00', 50
     attackEndDelay: 
-    clearUpon: 37
+    clearUpon: (PROJECTILE_CLASH)
     clearUpon: (ON_DESTROY)
-    clearUpon: (FRAME_STEP)
+    clearUpon: (IDLING)
     storeValue: Mem(ActReg0), Val(0)
     velocityXPercentEachFrame: 60
     Unknown412: 100, 2, 6, 0
@@ -1534,10 +1534,10 @@ beginState: s32'san_400_ShotWind_Atk'
     createArgAngle: 0, 90000
     createParticleWithArg2: s32'san_400_SordKillWind', (PLAYER)
     linkParticle: s32'san_400_ShotEndWind'
-    sendSignalToAction: s32'san_400_GroundWindEff', (SIGNAL_A)
-    sendSignalToAction: s32'san_400_NokoshiWindEff', (SIGNAL_A)
-    sendSignalToAction: s32'san_400_NokoshiWindLoopEff', (SIGNAL_A)
-    sendSignalToAction: s32'san_400_NokoshiWindAfterEff', (SIGNAL_A)
+    sendSignalToAction: s32'san_400_GroundWindEff', (SIGNAL0)
+    sendSignalToAction: s32'san_400_NokoshiWindEff', (SIGNAL0)
+    sendSignalToAction: s32'san_400_NokoshiWindLoopEff', (SIGNAL0)
+    sendSignalToAction: s32'san_400_NokoshiWindAfterEff', (SIGNAL0)
     deleteMoveForceDisableFlag: 1
     ifOperation: (IS_EQUAL), Mem(ActReg6), Val(0)
         skillCooldown: 0, 20
@@ -1553,13 +1553,13 @@ endState:
 
 beginState: s32'san_400_GroundWindEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         addPositionX: 200000
-        upon: (SIGNAL_A)
+        upon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -1569,19 +1569,19 @@ beginState: s32'san_400_GroundWindEff'
     gotoLabel: s32'loop'
     beginLabel: s32'End'
     sprite: s32'null', 1
-    clearUpon: (SIGNAL_A)
+    clearUpon: (SIGNAL0)
 endState: 
 
 beginState: s32'san_400_NokoshiWindEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
         addPositionX: 100000
-        upon: (SIGNAL_A)
+        upon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -1597,18 +1597,18 @@ beginState: s32'san_400_NokoshiWindEff'
     gotoLabel: s32'loop'
     beginLabel: s32'End'
     sprite: s32'null', 1
-    clearUpon: (SIGNAL_A)
+    clearUpon: (SIGNAL0)
 endState: 
 
 beginState: s32'san_400_NokoshiWindLoopEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
         addPositionX: 100000
-        upon: (SIGNAL_A)
+        upon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -1616,20 +1616,20 @@ beginState: s32'san_400_NokoshiWindLoopEff'
     linkParticle: s32'san_400_NokoshiWindLoop'
     beginLabel: s32'End'
     sprite: s32'null', 1
-    clearUpon: (SIGNAL_A)
+    clearUpon: (SIGNAL0)
     linkParticle: s32''
 endState: 
 
 beginState: s32'san_400_NokoshiWindAfterEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
         addPositionX: 100000
-        upon: (SIGNAL_A)
+        upon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -1640,13 +1640,13 @@ beginState: s32'san_400_NokoshiWindAfterEff'
     gotoLabel: s32'loop'
     beginLabel: s32'End'
     sprite: s32'null', 1
-    clearUpon: (SIGNAL_A)
+    clearUpon: (SIGNAL0)
 endState: 
 
 beginState: s32'san_400_ShotEarth_Matome'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        linkObjectZ: (PLAYER)
         worldCollision: 1
         callSubroutine: s32'cmnSpecialShot_AtkInit'
         damage: 300
@@ -1655,7 +1655,7 @@ beginState: s32'san_400_ShotEarth_Matome'
         enemyHitstopAddition: 0, 0, 0
         hitAirPushbackX: 16000
         hitAirPushbackY: 2000
-        wallPushback: 0, 1200
+        wallPushback: Val(1200)
         guardEffectEconomy: 1
         upon: (HIT)
             storeValue: Mem(ActReg3), Val(1)
@@ -1693,12 +1693,12 @@ beginState: s32'san_400_ShotEarth_Matome'
                     blockstunAmount: 14
                     hitAirPushbackY: 25000
                 endIf: 
-                Unknown2329: 3, 3, 100, 22, 100
+                calcDistanceEx: (X_TOWARDS_FACING), (PLAYER), (PLAYER), (ENEMY), (PLAYER)
                 ifOperation: (IS_GREATER_OR_EQUAL), Mem(Tmp), Val(400000)
-                    wallPushback: 0, 500
+                    wallPushback: Val(500)
                 endIf: 
                 else: 
-                    wallPushback: 0, 1500
+                    wallPushback: Val(1500)
                 endElse: 
             endUpon: 
         endIf: 
@@ -1738,12 +1738,12 @@ beginState: s32'san_400_ShotEarth_Matome'
                     blockstunAmount: 12
                     hitAirPushbackY: 25000
                 endIf: 
-                Unknown2329: 3, 3, 100, 22, 100
+                calcDistanceEx: (X_TOWARDS_FACING), (PLAYER), (PLAYER), (ENEMY), (PLAYER)
                 ifOperation: (IS_GREATER_OR_EQUAL), Mem(Tmp), Val(500000)
-                    wallPushback: 0, 500
+                    wallPushback: Val(500)
                 endIf: 
                 else: 
-                    wallPushback: 0, 1500
+                    wallPushback: Val(1500)
                 endElse: 
             endUpon: 
         endIf: 
@@ -1753,7 +1753,7 @@ beginState: s32'san_400_ShotEarth_Matome'
             hitstunAmount: 16
             blockstunAmount: 12
             hitstop: 2
-            wallPushback: 0, 1500
+            wallPushback: Val(1500)
             upon: (HIT_OR_GUARD)
                 Unknown1793: 3, 23
                 modifyVar: (ADD), Mem(ActReg0), Val(1)
@@ -1795,18 +1795,18 @@ beginState: s32'san_400_ShotEarth_Matome'
         endIf: 
         initializeDestroy: 
         numberOfHits: 1
-        Unknown2210: 1
+        destroyOnClash: 1
         Unknown2257: 1
         ifOperation: (IS_EQUAL), Mem(ActReg6), Val(2)
             numberOfHits: 3
         endIf: 
         upon: (ON_DESTROY)
-            clearUpon: (FRAME_STEP)
+            clearUpon: (IDLING)
             gotoLabelRequests: s32'End'
         endUpon: 
         addMoveForceDisableFlag: 1
-        upon: (SIGNAL_A)
-            clearUpon: (SIGNAL_A)
+        upon: (SIGNAL0)
+            clearUpon: (SIGNAL0)
             gotoLabelRequests: s32'Shot'
         endUpon: 
         upon: 123
@@ -1814,8 +1814,8 @@ beginState: s32'san_400_ShotEarth_Matome'
             modifyVar: (ADD), Mem(ActReg1), Val(1)
             ifOperation: (IS_EQUAL), Mem(ActReg6), Val(2)
                 ifOperation: (IS_LESSER_OR_EQUAL), Mem(ActReg1), Val(2)
-                    upon: (FRAME_STEP)
-                        clearUpon: (FRAME_STEP)
+                    upon: (IDLING)
+                        clearUpon: (IDLING)
                         hit: 
                         hitstop: 1
                     endUpon: 
@@ -1842,7 +1842,7 @@ beginState: s32'san_400_ShotEarth_Matome'
     createParticleWithArg2: s32'bg_GroundBurst', (PLAYER_LAND)
     privateSE: s32'san_07'
     sprite: s32'earthshot_atk1st', 3
-    setLinkObjectDestroyOnDamage: 0
+    setLinkObjectDestroyOnDamage: (NULL)
     hit: 
     createArgHikitsukiVal: Mem(Hikitsugi0), Val(1)
     createObjectWithArg: s32'san_400_ShotEarth_Atk', (PLAYER)
@@ -1885,7 +1885,7 @@ beginState: s32'san_400_ShotEarth_Matome'
     createArgHikitsukiVal: Mem(Hikitsugi0), Val(1)
     createObjectWithArg: s32'san_400_ShotEarth_Atk', (PLAYER)
     cameraShake: s32'ShakeTate', 400, 0, 4, 0
-    sendSignalToAction: s32'san_400_GroundCrackEff', (SIGNAL_A)
+    sendSignalToAction: s32'san_400_GroundCrackEff', (SIGNAL0)
     privateSE: s32'san_07'
     ifOperation: (IS_EQUAL), Mem(ActReg6), Val(1)
         gotoLabelRequests: s32'Shot_End'
@@ -1907,7 +1907,7 @@ beginState: s32'san_400_ShotEarth_Matome'
     createArgHikitsukiVal: Mem(Hikitsugi0), Val(1)
     createObjectWithArg: s32'san_400_ShotEarth_Atk', (PLAYER)
     cameraShake: s32'ShakeTate', 400, 0, 4, 0
-    sendSignalToAction: s32'san_400_GroundCrackEff', (SIGNAL_A)
+    sendSignalToAction: s32'san_400_GroundCrackEff', (SIGNAL0)
     privateSE: s32'san_07'
     beginLabel: s32'Shot_End'
     sprite: s32'earthshot_atkjizoku', 3
@@ -1921,7 +1921,7 @@ beginState: s32'san_400_ShotEarth_Matome'
     sprite: s32'null', 13
     haltMomentum: 1
     attackEndDelay: 
-    clearUpon: (FRAME_STEP)
+    clearUpon: (IDLING)
     sprite: s32'null', 3
     deleteMoveForceDisableFlag: 1
     ifOperation: (IS_EQUAL), Mem(ActReg6), Val(0)
@@ -1938,8 +1938,8 @@ endState:
 
 beginState: s32'san_400_ShotEarth_Matome_LM'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        linkObjectZ: (PLAYER)
         callSubroutine: s32'cmnSpecialShot_AtkInit'
         damage: 400
         chipDamagePercent: 50
@@ -1947,23 +1947,23 @@ beginState: s32'san_400_ShotEarth_Matome_LM'
         groundHitEffect: (AIR_FACE_UP)
         hitAirPushbackX: 12000
         hitAirPushbackY: -25000
-        wallPushback: 0, 1200
+        wallPushback: Val(1200)
         groundBounceCount: 1
         Unknown884: 1
         guardEffectEconomy: 1
         initializeDestroy: 
         numberOfHits: 5
         destroyOnDamageCollision: 5
-        Unknown2207: 1
-        Unknown2208: 1
-        Unknown2209: 1
-        Unknown2210: 5
+        destroyOnEnemyDamage: 1
+        destroyOnEnemyGuard: 1
+        destroyOnHit: 1
+        destroyOnClash: 5
         Unknown2257: 1
-        Unknown2212: 0
-        Unknown2213: 0
+        destroyOnPlayerEnemy: 0
+        destroyOnPlayerGuard: 0
         upon: (ON_DESTROY)
             clearUpon: (ON_DESTROY)
-            clearUpon: (FRAME_STEP)
+            clearUpon: (IDLING)
             storeValue: Mem(ActReg0), Val(0)
             gotoLabelRequests: s32'End'
         endUpon: 
@@ -1975,14 +1975,14 @@ beginState: s32'san_400_ShotEarth_Matome_LM'
                 damage: 100
             endIf: 
             worldCollision: 1
-            Unknown2329: 3, 23, 100, 22, 100
+            calcDistanceEx: (X_TOWARDS_FACING), (SELF), (PLAYER), (ENEMY), (PLAYER)
             ifOperation: (IS_LESSER_OR_EQUAL), Mem(Tmp), Val(0)
                 physicsXImpulse: 20000
                 velocityXPercentEachFrame: 95
             endIf: 
         endUpon: 
-        upon: (SIGNAL_A)
-            clearUpon: (SIGNAL_A)
+        upon: (SIGNAL0)
+            clearUpon: (SIGNAL0)
             ifOperation: (IS_EQUAL), Mem(ActReg6), Val(0)
                 physicsXImpulse: 35000
                 velocityXPercentEachFrame: 99
@@ -1999,7 +1999,7 @@ beginState: s32'san_400_ShotEarth_Matome_LM'
         ifOperation: (IS_EQUAL), Mem(ActReg6), Val(1)
             storeValue: Mem(ObjReg0), Val(33)
         endIf: 
-        upon: (FRAME_STEP)
+        upon: (IDLING)
             ifOperation: (IS_GREATER_OR_EQUAL), Mem(SpeedX), Val(67000)
                 physicsXImpulse: 70000
                 velocityXPercentEachFrame: 100
@@ -2007,7 +2007,7 @@ beginState: s32'san_400_ShotEarth_Matome_LM'
             if: Mem(ActReg0)
                 modifyVar: (ADD), Mem(ActReg0), Val(-1)
                 ifOperation: (IS_LESSER_OR_EQUAL), Mem(ActReg0), Val(0)
-                    clearUpon: (FRAME_STEP)
+                    clearUpon: (IDLING)
                     gotoLabelRequests: s32'End'
                 endIf: 
             endIf: 
@@ -2034,7 +2034,7 @@ beginState: s32'san_400_ShotEarth_Matome_LM'
     privateSE: s32'san_07'
     beginLabel: s32'AtkLoop'
     sprite: s32'earthshot_atk1st', 3
-    setLinkObjectDestroyOnDamage: 0
+    setLinkObjectDestroyOnDamage: (NULL)
     hit: 
     if: Mem(ObjReg2)
         onSpriteChange: s32'earthshot_atkjizoku'
@@ -2093,7 +2093,7 @@ beginState: s32'san_400_ShotEarth_Matome_LM'
         createArgHikitsukiVal: Mem(Hikitsugi0), Val(1)
         createObjectWithArg: s32'san_400_ShotEarth_Atk', (PLAYER)
         cameraShake: s32'ShakeTate', 400, 0, 4, 0
-        sendSignalToAction: s32'san_400_GroundCrackEff', (SIGNAL_A)
+        sendSignalToAction: s32'san_400_GroundCrackEff', (SIGNAL0)
         privateSE: s32'san_07'
     endIf: 
     sprite: s32'earthshot_atkjizoku', 3
@@ -2116,7 +2116,7 @@ beginState: s32'san_400_ShotEarth_Matome_LM'
         createArgHikitsukiVal: Mem(Hikitsugi0), Val(1)
         createObjectWithArg: s32'san_400_ShotEarth_Atk', (PLAYER)
         cameraShake: s32'ShakeTate', 400, 0, 4, 0
-        sendSignalToAction: s32'san_400_GroundCrackEff', (SIGNAL_A)
+        sendSignalToAction: s32'san_400_GroundCrackEff', (SIGNAL0)
         privateSE: s32'san_07'
     endIf: 
     endSprite: 
@@ -2126,7 +2126,7 @@ beginState: s32'san_400_ShotEarth_Matome_LM'
     sprite: s32'null', 13
     haltMomentum: 1
     attackEndDelay: 
-    clearUpon: (FRAME_STEP)
+    clearUpon: (IDLING)
     sprite: s32'null', 3
     deleteMoveForceDisableFlag: 1
     ifOperation: (IS_EQUAL), Mem(ActReg6), Val(0)
@@ -2145,7 +2145,7 @@ beginState: s32'san_400_ShotEarth_Atk'
             addToMeshSet: s32'sword_earth'
         endMeshSet: 
         swapMeshSet: s32'sword_earth'
-        stopLinkObject: 2
+        stopLinkObject: (PARENT)
         setAngle: 55000
         setObjectSize: 1300
     endUpon: 
@@ -2163,8 +2163,9 @@ beginState: s32'san_400_ShotEarth_Atk'
     Unknown412: 100, 2, 6, 0
     Unknown413: 0, 2, 6, 0
     sprite: s32'ssw400_07', 50
-    stopLinkObject: 0
+    stopLinkObject: (NULL)
     attackEndDelay: 
+    linkPawnWithAnimation: s32'', s32''
     Unknown412: 100, 2, 6, 0
     Unknown413: -5, 2, 6, 0
     linkParticle: s32'san_400_ShotEndGround'
@@ -2174,11 +2175,11 @@ endState:
 
 beginState: s32'san_400_GroundRockAEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectSize: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectSize: (PARENT)
     endUpon: 
     sprite: s32'null', 60
     linkParticle: s32'san_400_RockStartA'
@@ -2186,11 +2187,11 @@ endState:
 
 beginState: s32'san_400_GroundRockBEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectSize: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectSize: (PARENT)
     endUpon: 
     sprite: s32'null', 60
     linkParticle: s32'san_400_RockStartB'
@@ -2198,11 +2199,11 @@ endState:
 
 beginState: s32'san_400_GroundCrackEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
         addPositionX: 389918
-        upon: (SIGNAL_A)
+        upon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -2210,10 +2211,10 @@ beginState: s32'san_400_GroundCrackEff'
     linkParticle: s32'san_400_GroundStart'
     beginLabel: s32'End'
     sprite: s32'null', 60
-    clearUpon: (SIGNAL_A)
+    clearUpon: (SIGNAL0)
     linkParticle: s32'san_400_GroundEnd'
-    setLinkObjectDestroyOnStateChange: 0
-    stopLinkObject: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'san_400_ShotWater_Matome'
@@ -2223,25 +2224,25 @@ beginState: s32'san_400_ShotWater_Matome'
             addToMeshSet: s32'sword_water'
         endMeshSet: 
         swapMeshSet: s32'sword_water'
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
-        linkObjectPosition: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
+        linkObjectPosition: (PLAYER)
         callSubroutine: s32'cmnSpecialShot_AtkInit'
-        upon: (SIGNAL_A)
-            clearUpon: (SIGNAL_A)
+        upon: (SIGNAL0)
+            clearUpon: (SIGNAL0)
             gotoLabelRequests: s32'Shot'
         endUpon: 
-        upon: 24
-            clearUpon: 24
-            clearUpon: 25
+        upon: (SIGNAL1)
+            clearUpon: (SIGNAL1)
+            clearUpon: (SIGNAL2)
             createArgHikitsukiVal: Mem(Hikitsugi0), Val(0)
             createObjectWithArg: s32'san_400_ShotWater_Atk', (PLAYER)
         endUpon: 
-        upon: 25
-            clearUpon: 24
-            clearUpon: 25
+        upon: (SIGNAL2)
+            clearUpon: (SIGNAL1)
+            clearUpon: (SIGNAL2)
             createArgHikitsukiVal: Mem(Hikitsugi0), Val(1)
             createObjectWithArg: s32'san_400_ShotWater_Atk', (PLAYER)
         endUpon: 
@@ -2287,31 +2288,31 @@ beginState: s32'san_400_ShotWater_Matome'
     sprite: s32'ssw400_05', 40
     Unknown412: 100, 2, 6, 0
     Unknown413: -1, 2, 6, 0
-    setLinkObjectDestroyOnStateChange: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
 endState: 
 
 beginState: s32'san_400_ShotWater_Atk'
     upon: (IMMEDIATE)
         callSubroutine: s32'400Shot_Init'
-        setLinkObjectDestroyOnDamage: 0
-        setLinkObjectDestroyOnStateChange: 0
-        linkObjectPosition: 0
+        setLinkObjectDestroyOnDamage: (NULL)
+        setLinkObjectDestroyOnStateChange: (NULL)
+        linkObjectPosition: (NULL)
         damage: 600
         damageEffect: 2, s32'san_SPHitEff_Blue'
         hitstop: 10
         airHitEffect: (AIR_LAUNCH)
         groundCounterHitEffect: (AIR_LAUNCH)
         hitAirPushbackX: 8000
-        wallPushback: 0, 300
+        wallPushback: Val(300)
         disableHitstopForSelf: 1
         numberOfHits: 1
         destroyOnDamageCollision: 1
-        Unknown2207: 1
-        Unknown2208: 1
-        Unknown2209: 1
-        Unknown2210: 1
-        Unknown2212: 1
-        Unknown2213: 1
+        destroyOnEnemyDamage: 1
+        destroyOnEnemyGuard: 1
+        destroyOnHit: 1
+        destroyOnClash: 1
+        destroyOnPlayerEnemy: 1
+        destroyOnPlayerGuard: 1
         Unknown1727: 11118
         setObjectSize: 1000
         ifOperation: (IS_EQUAL), Mem(ActReg6), Val(0)
@@ -2320,12 +2321,12 @@ beginState: s32'san_400_ShotWater_Atk'
             endIf: 
             else: 
                 damage: 300
-                wallPushback: 0, 1000
+                wallPushback: Val(1000)
                 hitstop: 9
                 Unknown1131: 1
                 comboLimitScaling: 0
             endElse: 
-            Unknown2329: 3, 23, 123, 22, 123
+            calcDistanceEx: (X_TOWARDS_FACING), (SELF), (PLAYER_LAND), (ENEMY), (PLAYER_LAND)
             storeValue: Mem(ActReg1), Mem(Tmp)
             ifOperation: (IS_GREATER), Mem(ActReg1), Val(250000)
                 addPositionX: 250000
@@ -2345,7 +2346,7 @@ beginState: s32'san_400_ShotWater_Atk'
             endIf: 
             else: 
                 damage: 300
-                wallPushback: 0, 1000
+                wallPushback: Val(1000)
                 Unknown1131: 1
                 comboLimitScaling: 0
             endElse: 
@@ -2362,20 +2363,20 @@ beginState: s32'san_400_ShotWater_Atk'
             setAcceleration: 50
             numberOfHits: 3
             destroyOnDamageCollision: 3
-            Unknown2207: 3
-            Unknown2208: 3
-            Unknown2209: 3
-            Unknown2212: 0
-            Unknown2213: 0
+            destroyOnEnemyDamage: 3
+            destroyOnEnemyGuard: 3
+            destroyOnHit: 3
+            destroyOnPlayerEnemy: 0
+            destroyOnPlayerGuard: 0
             worldCollision: 1
         endIf: 
-        upon: 35
+        upon: (PLAYER_RECEIVE_ATTACK)
             ifOperation: (IS_NOT_EQUAL), Mem(ActReg6), Val(2)
                 attackEndDelay: 
             endIf: 
         endUpon: 
-        clearUpon: (FRAME_STEP)
-        upon: (FRAME_STEP)
+        clearUpon: (IDLING)
+        upon: (IDLING)
             if: Mem(ActReg0)
                 modifyVar: (ADD), Mem(ActReg0), Val(1)
                 hit: 
@@ -2396,7 +2397,7 @@ beginState: s32'san_400_ShotWater_Atk'
                 endIf: 
             endIf: 
         endUpon: 
-        upon: 8
+        upon: (HIT_OR_GUARD_ANY_OBJECT)
             gotoLabelRequests: s32'Jizoku'
             modifyVar: (ADD), Mem(ActReg0), Val(-1)
         endUpon: 
@@ -2415,8 +2416,8 @@ beginState: s32'san_400_ShotWater_Atk'
     createObject: s32'san_400_GroundWaterEff', (PLAYER_LAND)
     stackObject: (STACK1), (PREVIOUS)
     if: Mem(ActReg6)
-        sendSignalToAction: s32'san_400_NokoshiWaterEff', 24
-        sendSignalToAction: s32'san_400_GroundWaterEff', 24
+        sendSignalToAction: s32'san_400_NokoshiWaterEff', (SIGNAL1)
+        sendSignalToAction: s32'san_400_GroundWaterEff', (SIGNAL1)
         Unknown1793: 5, 24
     endIf: 
     beginLabel: s32'Jizoku'
@@ -2426,10 +2427,10 @@ beginState: s32'san_400_ShotWater_Atk'
     attackEndDelay: 
     invulnForce: 1
     clearUpon: (ON_DESTROY)
-    clearUpon: (FRAME_STEP)
+    clearUpon: (IDLING)
     haltMomentum: 1
     Unknown1793: 4, 23
-    sendSignalToAction: s32'san_400_NokoshiWaterEff', (SIGNAL_A)
+    sendSignalToAction: s32'san_400_NokoshiWaterEff', (SIGNAL0)
     Unknown1793: 5, 23
     sprite: s32'waterball_atk', 20
     Unknown1793: 4, 24
@@ -2450,15 +2451,15 @@ endState:
 
 beginState: s32'san_400_ShotWaterEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        linkObjectZ: (PARENT)
         setMaxActionTime: 600
-        stopLinkObject: 2
-        upon: (SIGNAL_A)
+        stopLinkObject: (PARENT)
+        upon: (SIGNAL0)
             gotoLabelRequests: s32'Size'
         endUpon: 
-        upon: 24
+        upon: (SIGNAL1)
             gotoLabelRequests: s32'End'
         endUpon: 
         ifOperation: (IS_EQUAL), Mem(Hikitsugi0), Val(0)
@@ -2470,7 +2471,7 @@ beginState: s32'san_400_ShotWaterEff'
         ifOperation: (IS_EQUAL), Mem(Hikitsugi0), Val(2)
             setObjectSize: 1800
         endIf: 
-        upon: 25
+        upon: (SIGNAL2)
             setObjectSize: 1000
             storeValue: Mem(ActReg0), Val(1)
         endUpon: 
@@ -2478,7 +2479,7 @@ beginState: s32'san_400_ShotWaterEff'
     sprite: s32'null', 3
     linkParticle: s32'san_400_WaterStart'
     createObject: s32'san_400_NokoshiWaterEff', (PLAYER)
-    stopLinkObject: 0
+    stopLinkObject: (NULL)
     privateSE: s32'san_18'
     sprite: s32'null', 3
     if: Mem(ActReg0)
@@ -2498,7 +2499,7 @@ beginState: s32'san_400_ShotWaterEff'
     endIf: 
     beginLabel: s32'Size'
     sprite: s32'null', 3
-    clearUpon: (SIGNAL_A)
+    clearUpon: (SIGNAL0)
     if: Mem(ActReg0)
         setObjectWidth: 1000
         if: Mem(Hikitsugi0)
@@ -2506,23 +2507,23 @@ beginState: s32'san_400_ShotWaterEff'
         endIf: 
     endIf: 
     sprite: s32'null', 1800
-    stopLinkObject: 2
+    stopLinkObject: (PARENT)
     beginLabel: s32'End'
     sprite: s32'null', 30
-    clearUpon: 24
+    clearUpon: (SIGNAL1)
     privateSE: s32'san_08_3'
     linkParticle: s32'san_400_WaterEnd'
-    sendSignalToAction: s32'san_400_NokoshiWaterEff', (SIGNAL_A)
-    stopLinkObject: 2
+    sendSignalToAction: s32'san_400_NokoshiWaterEff', (SIGNAL0)
+    stopLinkObject: (PARENT)
     setObjectWidth: 1800
 endState: 
 
 beginState: s32'san_400_WaterSlash'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
     endUpon: 
     sprite: s32'null', 3
     setObjectSize: 800
@@ -2557,11 +2558,11 @@ endState:
 
 beginState: s32'san_400_SordDellWater'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 3
     linkParticle: s32'san_400_SordKillWater'
@@ -2572,23 +2573,23 @@ beginState: s32'san_400_SordDellWater'
     setPositionY: 33709
     setDepth: 54486
     sprite: s32'null', 37
-    setLinkObjectDestroyOnStateChange: 0
-    linkObjectPosition: 0
-    stopLinkObject: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'san_400_NokoshiWaterEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        linkObjectSize: 2
-        upon: (SIGNAL_A)
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        linkObjectSize: (PARENT)
+        upon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
-        upon: 24
+        upon: (SIGNAL1)
             gotoLabelRequests: s32'loop2'
         endUpon: 
     endUpon: 
@@ -2602,20 +2603,20 @@ beginState: s32'san_400_NokoshiWaterEff'
     gotoLabel: s32'loop2'
     beginLabel: s32'End'
     sprite: s32'null', 1
-    clearUpon: (SIGNAL_A)
+    clearUpon: (SIGNAL0)
 endState: 
 
 beginState: s32'san_400_GroundWaterEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
-        upon: (SIGNAL_A)
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
+        upon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
-        upon: 24
+        upon: (SIGNAL1)
             gotoLabelRequests: s32'loop2'
         endUpon: 
     endUpon: 
@@ -2625,27 +2626,27 @@ beginState: s32'san_400_GroundWaterEff'
     gotoLabel: s32'loop'
     beginLabel: s32'loop2'
     sprite: s32'null', 7
-    clearUpon: 24
+    clearUpon: (SIGNAL1)
     createParticle: s32'san_400_GBWater', (PLAYER_LAND)
     gotoLabel: s32'loop2'
     beginLabel: s32'End'
     sprite: s32'null', 1
-    clearUpon: (SIGNAL_A)
+    clearUpon: (SIGNAL0)
 endState: 
 
 beginState: s32'san_401_SlashEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
-        upon: (SIGNAL_A)
-            clearUpon: (SIGNAL_A)
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
+        upon: (SIGNAL0)
+            clearUpon: (SIGNAL0)
             gotoLabelRequests: s32'Next'
         endUpon: 
-        upon: 24
-            clearUpon: 24
+        upon: (SIGNAL1)
+            clearUpon: (SIGNAL1)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -2701,11 +2702,11 @@ endState:
 
 beginState: s32'san_402_Slash'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
         setObjectSize: 1700
         if: Mem(405)
             linkParticle: s32'san_402_SlashSP'
@@ -2714,8 +2715,8 @@ beginState: s32'san_402_Slash'
             linkParticle: s32'san_402_Slash'
         endElse: 
         callSubroutine: s32'cmnWeaponLvMaxColorInit'
-        upon: (SIGNAL_A)
-            clearUpon: (SIGNAL_A)
+        upon: (SIGNAL0)
+            clearUpon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -2751,18 +2752,18 @@ beginState: s32'san_402_Slash'
         linkParticle: s32'san_402_SlashEnd'
     endElse: 
     callSubroutine: s32'cmnWeaponLvMaxColorInit'
-    setLinkObjectDestroyOnStateChange: 0
-    linkObjectPosition: 0
-    stopLinkObject: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'san_401_SlashSub'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 5
     if: Mem(405)
@@ -2772,24 +2773,24 @@ beginState: s32'san_401_SlashSub'
         linkParticle: s32'san_Slash_Nsk'
     endElse: 
     sprite: s32'null', 55
-    setLinkObjectDestroyOnStateChange: 0
-    linkObjectPosition: 0
-    stopLinkObject: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'san_403_AssaltEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
         linkParticle: s32'san_403_loop'
         setPositionX: 47952
         setPositionY: 94261
         setDepth: -26889
-        upon: (SIGNAL_A)
-            clearUpon: (SIGNAL_A)
+        upon: (SIGNAL0)
+            clearUpon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -2802,18 +2803,18 @@ beginState: s32'san_403_AssaltEff'
     sprite: s32'null', 60
     createObject: s32'san_403_AferImage', (PLAYER_LAND)
     linkParticle: s32'san_403_End'
-    setLinkObjectDestroyOnStateChange: 0
-    linkObjectPosition: 0
-    stopLinkObject: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'san_403_AssaltEffEnd'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
         linkParticle: s32'san_403_loop'
         setPositionX: 47952
         setPositionY: 94261
@@ -2824,31 +2825,31 @@ beginState: s32'san_403_AssaltEffEnd'
     createObject: s32'san_403_AferImage', (PLAYER_LAND)
     sprite: s32'null', 60
     linkParticle: s32'san_403_End'
-    setLinkObjectDestroyOnStateChange: 0
-    linkObjectPosition: 0
-    stopLinkObject: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'san_403_AferImage'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
         linkParticle: s32'san_403_AfterImage'
     endUpon: 
     sprite: s32'null', 15
     sprite: s32'null', 15
-    stopLinkObject: 0
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'ssw404'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
         ifOperation: (IS_EQUAL), Mem(Hikitsugi0), Val(3)
             storeValue: Mem(ActReg0), Val(1)
             createObject: s32'san_404_AssultEff_D', (PLAYER)
@@ -2914,7 +2915,7 @@ beginState: s32'ssw404'
         setPositionX: -259978
         setPositionY: 253270
         setDepth: -74925
-        gotoLabelUpon: (SIGNAL_B), s32'End'
+        gotoLabelUpon: (SIGNAL9), s32'End'
         upon: (BEFORE_EXIT)
             Unknown1793: 4, 23
         endUpon: 
@@ -2947,186 +2948,186 @@ endState:
 
 beginState: s32'san_404_AssultEff_D'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectPosition: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectPosition: (PARENT)
+        linkObjectZ: (PARENT)
         addPositionX: -100000
     endUpon: 
     sprite: s32'null', 14
     sprite: s32'null', 60
     linkParticle: s32'san_404_ScrewLoopD'
     sprite: s32'null', 20
-    setLinkObjectDestroyOnDamage: 3
-    setLinkObjectDestroyOnStateChange: 3
-    stopLinkObject: 3
-    linkObjectPosition: 3
-    linkObjectZ: 3
+    setLinkObjectDestroyOnDamage: (PLAYER)
+    setLinkObjectDestroyOnStateChange: (PLAYER)
+    stopLinkObject: (PLAYER)
+    linkObjectPosition: (PLAYER)
+    linkObjectZ: (PLAYER)
 endState: 
 
 beginState: s32'san_404_AssultEff_Normal'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectPosition: 2
-        linkObjectZ: 2
-        upon: (SIGNAL_A)
-            clearUpon: (SIGNAL_A)
-            linkObjectPosition: 0
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectPosition: (PARENT)
+        linkObjectZ: (PARENT)
+        upon: (SIGNAL0)
+            clearUpon: (SIGNAL0)
+            linkObjectPosition: (NULL)
         endUpon: 
     endUpon: 
     sprite: s32'null', 14
     gotoLabelIfNot: s32'SingleHit', Mem(Hikitsugi0)
     sprite: s32'null', 60
     linkParticle: s32'san_404_ScrewLoop'
-    setLinkObjectDestroyOnStateChange: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
     sprite: s32'null', 20
-    stopLinkObject: 3
-    linkObjectZ: 3
+    stopLinkObject: (PLAYER)
+    linkObjectZ: (PLAYER)
     endSprite: 
     exitState: 
     beginLabel: s32'SingleHit'
     sprite: s32'null', 20
     linkParticle: s32'san_404_ScrewLoop'
-    setLinkObjectDestroyOnStateChange: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
     setAlphaColorSpeed: -50
-    stopLinkObject: 3
-    linkObjectZ: 3
+    stopLinkObject: (PLAYER)
+    linkObjectZ: (PLAYER)
 endState: 
 
 beginState: s32'san_404_AssultEff_Fire'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectPosition: 2
-        linkObjectZ: 2
-        upon: (SIGNAL_A)
-            clearUpon: (SIGNAL_A)
-            linkObjectPosition: 0
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectPosition: (PARENT)
+        linkObjectZ: (PARENT)
+        upon: (SIGNAL0)
+            clearUpon: (SIGNAL0)
+            linkObjectPosition: (NULL)
         endUpon: 
     endUpon: 
     sprite: s32'null', 14
     gotoLabelIfNot: s32'SingleHit', Mem(Hikitsugi0)
     sprite: s32'null', 60
     linkParticle: s32'san_404_ScrewLoopFire'
-    setLinkObjectDestroyOnStateChange: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
     sprite: s32'null', 20
-    stopLinkObject: 3
-    linkObjectZ: 3
+    stopLinkObject: (PLAYER)
+    linkObjectZ: (PLAYER)
     endSprite: 
     exitState: 
     beginLabel: s32'SingleHit'
     sprite: s32'null', 20
     linkParticle: s32'san_404_ScrewLoopFire'
-    setLinkObjectDestroyOnStateChange: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
     setAlphaColorSpeed: -50
-    stopLinkObject: 3
-    linkObjectZ: 3
+    stopLinkObject: (PLAYER)
+    linkObjectZ: (PLAYER)
 endState: 
 
 beginState: s32'san_404_AssultEff_Water'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectPosition: 2
-        linkObjectZ: 2
-        upon: (SIGNAL_A)
-            clearUpon: (SIGNAL_A)
-            linkObjectPosition: 0
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectPosition: (PARENT)
+        linkObjectZ: (PARENT)
+        upon: (SIGNAL0)
+            clearUpon: (SIGNAL0)
+            linkObjectPosition: (NULL)
         endUpon: 
     endUpon: 
     sprite: s32'null', 14
     gotoLabelIfNot: s32'SingleHit', Mem(Hikitsugi0)
     sprite: s32'null', 60
     linkParticle: s32'san_404_ScrewLoopWater'
-    setLinkObjectDestroyOnStateChange: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
     sprite: s32'null', 20
-    stopLinkObject: 3
-    linkObjectZ: 3
+    stopLinkObject: (PLAYER)
+    linkObjectZ: (PLAYER)
     endSprite: 
     exitState: 
     beginLabel: s32'SingleHit'
     sprite: s32'null', 20
     linkParticle: s32'san_404_ScrewLoopWater'
-    setLinkObjectDestroyOnStateChange: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
     setAlphaColorSpeed: -50
-    stopLinkObject: 3
-    linkObjectZ: 3
+    stopLinkObject: (PLAYER)
+    linkObjectZ: (PLAYER)
 endState: 
 
 beginState: s32'san_404_AssultEff_Earth'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectPosition: 2
-        linkObjectZ: 2
-        upon: (SIGNAL_A)
-            clearUpon: (SIGNAL_A)
-            linkObjectPosition: 0
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectPosition: (PARENT)
+        linkObjectZ: (PARENT)
+        upon: (SIGNAL0)
+            clearUpon: (SIGNAL0)
+            linkObjectPosition: (NULL)
         endUpon: 
     endUpon: 
     sprite: s32'null', 14
     gotoLabelIfNot: s32'SingleHit', Mem(Hikitsugi0)
     sprite: s32'null', 60
     linkParticle: s32'san_404_ScrewLoopEarth'
-    setLinkObjectDestroyOnStateChange: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
     sprite: s32'null', 20
-    stopLinkObject: 3
-    linkObjectZ: 3
+    stopLinkObject: (PLAYER)
+    linkObjectZ: (PLAYER)
     endSprite: 
     exitState: 
     beginLabel: s32'SingleHit'
     sprite: s32'null', 20
     linkParticle: s32'san_404_ScrewLoopEarth'
-    setLinkObjectDestroyOnStateChange: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
     setAlphaColorSpeed: -50
-    stopLinkObject: 3
-    linkObjectZ: 3
+    stopLinkObject: (PLAYER)
+    linkObjectZ: (PLAYER)
 endState: 
 
 beginState: s32'san_404_AssultEff_Wind'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectPosition: 2
-        linkObjectZ: 2
-        upon: (SIGNAL_A)
-            clearUpon: (SIGNAL_A)
-            linkObjectPosition: 0
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectPosition: (PARENT)
+        linkObjectZ: (PARENT)
+        upon: (SIGNAL0)
+            clearUpon: (SIGNAL0)
+            linkObjectPosition: (NULL)
         endUpon: 
     endUpon: 
     sprite: s32'null', 14
     gotoLabelIfNot: s32'SingleHit', Mem(Hikitsugi0)
     sprite: s32'null', 60
     linkParticle: s32'san_404_ScrewLoopWind'
-    setLinkObjectDestroyOnStateChange: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
     sprite: s32'null', 20
-    stopLinkObject: 3
-    linkObjectZ: 3
+    stopLinkObject: (PLAYER)
+    linkObjectZ: (PLAYER)
     endSprite: 
     exitState: 
     beginLabel: s32'SingleHit'
     sprite: s32'null', 20
     linkParticle: s32'san_404_ScrewLoopWind'
-    setLinkObjectDestroyOnStateChange: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
     setAlphaColorSpeed: -50
-    stopLinkObject: 3
-    linkObjectZ: 3
+    stopLinkObject: (PLAYER)
+    linkObjectZ: (PLAYER)
 endState: 
 
 beginState: s32'san_406_Slash'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
         linkParticle: s32'san_406_Slash01'
         setPositionX: -5051
         setPositionY: 255303
@@ -3148,8 +3149,8 @@ endState:
 
 beginState: s32'san_406_SlashShotMatome'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        linkObjectZ: (PLAYER)
         callSubroutine: s32'cmnSpecialShot_AtkInit'
         damage: 700
         groundHitEffect: (AIR_FACE_UP)
@@ -3177,16 +3178,16 @@ beginState: s32'san_406_SlashShotMatome'
             airHitEffect: (FORCE_STAND)
             attackHitPositionType: 1, 0, 0
             hitstunAmount: 60
-            wallPushback: 0, 0
+            wallPushback: Val(0)
             attackComboForceHitEx: 300
             upon: (HIT)
                 clearUpon: (HIT)
-                clearUpon: (FRAME_STEP)
-                sendSignalToAction: s32'SpecialKamae_D', (SIGNAL_A)
+                clearUpon: (IDLING)
+                sendSignalToAction: s32'SpecialKamae_D', (SIGNAL0)
                 gotoLabelRequests: s32'Hit'
-                upon: (FRAME_STEP)
+                upon: (IDLING)
                     if: Mem(PlayerDamage)
-                        clearUpon: (FRAME_STEP)
+                        clearUpon: (IDLING)
                         storeValue: Mem(ActReg3), Val(1)
                     endIf: 
                 endUpon: 
@@ -3212,88 +3213,55 @@ beginState: s32'san_406_SlashShotMatome'
             endUpon: 
         endIf: 
         callSubroutine: s32'cmnSkillInputCheck_Hasei'
-        Unknown310: 9, 3, 2, 57, 0, 1
-        callSubroutine: s32'cmnSkillInput_109DamageRate'
-    endIf: 
-    initializeDestroy: 
-    numberOfHits: 1
-    Unknown2207: 1
-    Unknown2208: 1
-    Unknown2209: 1
-    Unknown2210: 1
-    Unknown2257: 1
-    Unknown2212: 1
-    Unknown2213: 1
-    ifOperation: (IS_EQUAL), Mem(ActReg6), Val(3)
-        numberOfHits: 3
-        Unknown2207: 0
-        Unknown2210: 3
-        Unknown2212: 0
-        Unknown2213: 0
-    endIf: 
-    upon: (ON_DESTROY)
-        clearUpon: (FRAME_STEP)
+        objectIfOperation: (IS_EQUAL), (PLAYER), Mem(ObjReg4), Val(1)
+            callSubroutine: s32'cmnSkillInput_109DamageRate'
+        endIf: 
+        initializeDestroy: 
+        numberOfHits: 1
+        destroyOnEnemyDamage: 1
+        destroyOnEnemyGuard: 1
+        destroyOnHit: 1
+        destroyOnClash: 1
+        Unknown2257: 1
+        destroyOnPlayerEnemy: 1
+        destroyOnPlayerGuard: 1
         ifOperation: (IS_EQUAL), Mem(ActReg6), Val(3)
-            gotoLabelRequests: s32'End'
+            numberOfHits: 3
+            destroyOnEnemyDamage: 0
+            destroyOnClash: 3
+            destroyOnPlayerEnemy: 0
+            destroyOnPlayerGuard: 0
         endIf: 
-        else: 
-            if: Mem(ActReg4)
-                storeValue: Mem(ActReg0), Val(0)
-                upon: (FRAME_STEP)
-                    modifyVar: (ADD), Mem(ActReg0), Val(1)
-                    ifOperation: (IS_GREATER_OR_EQUAL), Mem(ActReg0), Val(10)
-                        clearUpon: (FRAME_STEP)
-                        gotoLabelRequests: s32'End'
-                    endIf: 
-                endUpon: 
-            endIf: 
-            else: 
+        upon: (ON_DESTROY)
+            clearUpon: (IDLING)
+            ifOperation: (IS_EQUAL), Mem(ActReg6), Val(3)
                 gotoLabelRequests: s32'End'
-            endElse: 
-        endElse: 
-    endUpon: 
-    ifOperation: (IS_EQUAL), Mem(ActReg6), Val(3)
-        Unknown2329: 3, 23, 123, 22, 123
-        storeValue: Mem(ActReg0), Mem(Tmp)
-        ifOperation: (IS_GREATER), Mem(ActReg0), Val(800000)
-            addPositionX: 800000
-        endIf: 
-        else: 
-            ifOperation: (IS_LESSER), Mem(ActReg0), Val(250000)
-                addPositionX: 250000
             endIf: 
             else: 
-                moveToObject: (ENEMY)
-            endElse: 
-        endElse: 
-        setPositionY: 250000
-    endIf: 
-    else: 
-        ifOperation: (IS_EQUAL), Mem(Hikitsugi1), Val(0)
-            Unknown2329: 3, 23, 123, 22, 123
-            storeValue: Mem(ActReg0), Mem(Tmp)
-            ifOperation: (IS_GREATER), Mem(ActReg0), Val(550000)
-                addPositionX: 550000
-            endIf: 
-            else: 
-                ifOperation: (IS_LESSER), Mem(ActReg0), Val(300000)
-                    addPositionX: 320000
+                if: Mem(ActReg4)
+                    storeValue: Mem(ActReg0), Val(0)
+                    upon: (IDLING)
+                        modifyVar: (ADD), Mem(ActReg0), Val(1)
+                        ifOperation: (IS_GREATER_OR_EQUAL), Mem(ActReg0), Val(10)
+                            clearUpon: (IDLING)
+                            gotoLabelRequests: s32'End'
+                        endIf: 
+                    endUpon: 
                 endIf: 
                 else: 
-                    moveToObject: (ENEMY)
+                    gotoLabelRequests: s32'End'
                 endElse: 
             endElse: 
-            setPositionY: 250000
-        endIf: 
-        ifOperation: (IS_EQUAL), Mem(Hikitsugi1), Val(1)
-            Unknown2329: 3, 23, 123, 22, 123
+        endUpon: 
+        ifOperation: (IS_EQUAL), Mem(ActReg6), Val(3)
+            calcDistanceEx: (X_TOWARDS_FACING), (SELF), (PLAYER_LAND), (ENEMY), (PLAYER_LAND)
             storeValue: Mem(ActReg0), Mem(Tmp)
             ifOperation: (IS_GREATER), Mem(ActReg0), Val(800000)
                 addPositionX: 800000
             endIf: 
             else: 
-                ifOperation: (IS_LESSER), Mem(ActReg0), Val(550000)
-                    addPositionX: 550000
+                ifOperation: (IS_LESSER), Mem(ActReg0), Val(250000)
+                    addPositionX: 250000
                 endIf: 
                 else: 
                     moveToObject: (ENEMY)
@@ -3301,46 +3269,79 @@ beginState: s32'san_406_SlashShotMatome'
             endElse: 
             setPositionY: 250000
         endIf: 
-    endElse: 
-    upon: (HIT_OR_GUARD)
-        storeValue: Mem(ActReg2), Val(0)
-        modifyVar: (ADD), Mem(ActReg4), Val(1)
-        ifOperation: (IS_GREATER_OR_EQUAL), Mem(ActReg4), Val(3)
-            wallPushback: 0, 1800
-        endIf: 
-    endUpon: 
-    upon: (FRAME_STEP)
-        if: Mem(ActReg2)
-            hit: 
-        endIf: 
-        ifOperation: (IS_EQUAL), Mem(ActReg6), Val(3)
-            ifOperation: (IS_EQUAL), Mem(ActionTime), Val(21)
-                attackEndDelay: 
+        else: 
+            ifOperation: (IS_EQUAL), Mem(Hikitsugi1), Val(0)
+                calcDistanceEx: (X_TOWARDS_FACING), (SELF), (PLAYER_LAND), (ENEMY), (PLAYER_LAND)
+                storeValue: Mem(ActReg0), Mem(Tmp)
+                ifOperation: (IS_GREATER), Mem(ActReg0), Val(550000)
+                    addPositionX: 550000
+                endIf: 
+                else: 
+                    ifOperation: (IS_LESSER), Mem(ActReg0), Val(300000)
+                        addPositionX: 320000
+                    endIf: 
+                    else: 
+                        moveToObject: (ENEMY)
+                    endElse: 
+                endElse: 
+                setPositionY: 250000
             endIf: 
-            ifOperation: (IS_EQUAL), Mem(ActionTime), Val(22)
-                clearUpon: (FRAME_STEP)
+            ifOperation: (IS_EQUAL), Mem(Hikitsugi1), Val(1)
+                calcDistanceEx: (X_TOWARDS_FACING), (SELF), (PLAYER_LAND), (ENEMY), (PLAYER_LAND)
+                storeValue: Mem(ActReg0), Mem(Tmp)
+                ifOperation: (IS_GREATER), Mem(ActReg0), Val(800000)
+                    addPositionX: 800000
+                endIf: 
+                else: 
+                    ifOperation: (IS_LESSER), Mem(ActReg0), Val(550000)
+                        addPositionX: 550000
+                    endIf: 
+                    else: 
+                        moveToObject: (ENEMY)
+                    endElse: 
+                endElse: 
+                setPositionY: 250000
+            endIf: 
+        endElse: 
+        upon: (HIT_OR_GUARD)
+            storeValue: Mem(ActReg2), Val(0)
+            modifyVar: (ADD), Mem(ActReg4), Val(1)
+            ifOperation: (IS_GREATER_OR_EQUAL), Mem(ActReg4), Val(3)
+                wallPushback: Val(1800)
+            endIf: 
+        endUpon: 
+        upon: (IDLING)
+            if: Mem(ActReg2)
+                hit: 
+            endIf: 
+            ifOperation: (IS_EQUAL), Mem(ActReg6), Val(3)
+                ifOperation: (IS_EQUAL), Mem(ActionTime), Val(21)
+                    attackEndDelay: 
+                endIf: 
+                ifOperation: (IS_EQUAL), Mem(ActionTime), Val(22)
+                    clearUpon: (IDLING)
+                    gotoLabelRequests: s32'End'
+                endIf: 
+            endIf: 
+            ifOperation: (IS_EQUAL), Mem(ActionTime), Val(46)
+                clearUpon: (IDLING)
                 gotoLabelRequests: s32'End'
             endIf: 
-        endIf: 
-        ifOperation: (IS_EQUAL), Mem(ActionTime), Val(46)
-            clearUpon: (FRAME_STEP)
-            gotoLabelRequests: s32'End'
-        endIf: 
-    endUpon: 
-    createObject: s32'san_406_ShotPivot', (PLAYER)
-    stackObject: (STACK0), (PREVIOUS)
-    addMoveForceDisableFlag: 2
-    ifOperation: (IS_LESSER_OR_EQUAL), Mem(ActReg6), Val(2)
-        storeValue: Mem(EnvR21), Val(1)
-        upon: (BEFORE_EXIT)
-            storeValue: Mem(EnvR21), Val(0)
         endUpon: 
-    endIf: 
-    ifOperation: (IS_EQUAL), Mem(ActReg6), Val(3)
-        upon: (BEFORE_EXIT)
-            sendSignalToAction: s32'SpecialKamae_D', 24
-        endUpon: 
-    endIf: 
+        createObject: s32'san_406_ShotPivot', (PLAYER)
+        stackObject: (STACK0), (PREVIOUS)
+        addMoveForceDisableFlag: 2
+        ifOperation: (IS_LESSER_OR_EQUAL), Mem(ActReg6), Val(2)
+            storeValue: Mem(EnvR21), Val(1)
+            upon: (BEFORE_EXIT)
+                storeValue: Mem(EnvR21), Val(0)
+            endUpon: 
+        endIf: 
+        ifOperation: (IS_EQUAL), Mem(ActReg6), Val(3)
+            upon: (BEFORE_EXIT)
+                sendSignalToAction: s32'SpecialKamae_D', (SIGNAL1)
+            endUpon: 
+        endIf: 
     endUpon: 
     sprite: s32'iaishot_atk', 3
     damageEffect: 2, s32'san_406_HitEff_Slash1'
@@ -3363,7 +3364,7 @@ beginState: s32'san_406_SlashShotMatome'
     beginLabel: s32'Loop'
     sprite: s32'iaishot_atk', 3
     hit: 
-    setLinkObjectDestroyOnDamage: 0
+    setLinkObjectDestroyOnDamage: (NULL)
     damageEffect: 2, s32'san_406_HitEff_Slash2'
     storeValue: Mem(ActReg2), Val(1)
     ifOperation: (IS_EQUAL), Mem(ActReg6), Val(3)
@@ -3441,17 +3442,17 @@ beginState: s32'san_406_SlashShotMatome'
     gotoLabel: s32'Loop'
     beginLabel: s32'End'
     sprite: s32'null', 5
-    clearUpon: (FRAME_STEP)
+    clearUpon: (IDLING)
     Unknown1793: 4, 23
     ifOperation: (IS_EQUAL), Mem(ActReg6), Val(3)
-        sendSignalToAction: s32'SpecialKamae_D', 24
+        sendSignalToAction: s32'SpecialKamae_D', (SIGNAL1)
     endIf: 
 endState: 
 
 beginState: s32'san_406_SlashShot'
     upon: (IMMEDIATE)
-        stopLinkObject: 2
-        linkObjectZ: 3
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PLAYER)
         setObjectSize: 800
         addPositionX: -50000
         if: Mem(Hikitsugi0)
@@ -3577,12 +3578,12 @@ endState:
 
 beginState: s32'san_406_ShotPivot'
     upon: (IMMEDIATE)
-        stopLinkObject: 2
-        linkObjectZ: 3
-        setLinkObjectDestroyOnStateChange: 2
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
         addPositionX: -50000
-        upon: (SIGNAL_A)
-            clearUpon: (SIGNAL_A)
+        upon: (SIGNAL0)
+            clearUpon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -3595,11 +3596,11 @@ endState:
 
 beginState: s32'san_406_SlashShotMatome_D'
     upon: (IMMEDIATE)
-        linkObjectZ: 3
+        linkObjectZ: (PLAYER)
         callSubroutine: s32'cmnSpecialShot_AtkInit'
         callSubroutine: s32'cmnSpecialAttackD_AtkInit'
         damage: 200
-        wallPushback: 0, 500
+        wallPushback: Val(500)
         hitstop: 1
         enemyHitstopAddition: 3, 3, 3
         hitEffectSlash: 1
@@ -3680,8 +3681,8 @@ endState:
 
 beginState: s32'san_406_SlashShot_D'
     upon: (IMMEDIATE)
-        stopLinkObject: 2
-        linkObjectZ: 3
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PLAYER)
         setObjectSize: 1000
     endUpon: 
     sprite: s32'null', 15
@@ -3732,11 +3733,11 @@ endState:
 
 beginState: s32'san_406_AtkEff'
     upon: (IMMEDIATE)
-        linkObjectZ: 3
-        linkObjectPosition: 3
-        setLinkObjectDestroyOnStateChange: 3
-        setLinkObjectDestroyOnDamage: 3
-        stopLinkObject: 3
+        linkObjectZ: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        stopLinkObject: (PLAYER)
     endUpon: 
     sprite: s32'null', 20
     linkParticle: s32'san_406_Slash'
@@ -3753,11 +3754,11 @@ endState:
 
 beginState: s32'san_407_Slash'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
         linkParticle: s32'san_407_Slash'
     endUpon: 
     sprite: s32'null', 30
@@ -3790,11 +3791,11 @@ endState:
 
 beginState: s32'san_407_Slash_D'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
         linkParticle: s32'san_407_Uslash'
         setPositionX: -83005
         setPositionY: 347753
@@ -3808,12 +3809,12 @@ endState:
 
 beginState: s32'san_407_NokosiEff'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        stopLinkObject: 3
-        setEventTrigger: 13, 40
-        upon: 13
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        stopLinkObject: (PLAYER)
+        setEventTrigger: (TIMER), 40
+        upon: (TIMER)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -3828,12 +3829,12 @@ endState:
 
 beginState: s32'san_407_NokosiEff_D'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        stopLinkObject: 3
-        setEventTrigger: 13, 40
-        upon: 13
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        stopLinkObject: (PLAYER)
+        setEventTrigger: (TIMER), 40
+        upon: (TIMER)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -3849,21 +3850,21 @@ endState:
 
 beginState: s32'san_407_AferImage'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
         linkParticle: s32'san_407_AfterImage'
     endUpon: 
     sprite: s32'null', 15
     sprite: s32'null', 30
-    stopLinkObject: 0
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'san_407_EnshutuCamera'
     upon: (IMMEDIATE)
-        linkObjectPosition: 3
-        setLinkObjectDestroyOnDamage: 3
+        linkObjectPosition: (PLAYER)
+        setLinkObjectDestroyOnDamage: (PLAYER)
         ignoreSuperFreezeFromAlly: 1
         forceCameraMove: 1
         upon: (BEFORE_EXIT)
@@ -3886,20 +3887,20 @@ endState:
 
 beginState: s32'san_409_MCeff'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnDamage: 3
-        linkObjectZ: 3
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        linkObjectZ: (PLAYER)
         setPositionX: 152971
         setPositionY: 270515
         setDepth: 63855
         setAngleY: 61600
         setObjectSize: 1200
         linkParticle: s32'san_409_mc'
-        upon: (SIGNAL_A)
-            clearUpon: (SIGNAL_A)
+        upon: (SIGNAL0)
+            clearUpon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
-        upon: (FRAME_STEP)
+        upon: (IDLING)
             checkCurrentStateName: (PLAYER), s32'SpecialKamae_AddD'
             ifNot: Mem(Tmp)
                 checkCurrentStateName: (PLAYER), s32'SpecialKamae_AddD_Exe'
@@ -3912,20 +3913,20 @@ beginState: s32'san_409_MCeff'
     sprite: s32'null', 120
     beginLabel: s32'End'
     sprite: s32'null', 60
-    clearUpon: (FRAME_STEP)
+    clearUpon: (IDLING)
     linkParticle: s32'san_409_mcEnd'
-    setLinkObjectDestroyOnStateChange: 0
-    stopLinkObject: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'san_409_NokosiEff'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        stopLinkObject: 3
-        setEventTrigger: 13, 40
-        upon: 13
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        stopLinkObject: (PLAYER)
+        setEventTrigger: (TIMER), 40
+        upon: (TIMER)
             gotoLabelRequests: s32'End'
         endUpon: 
     endUpon: 
@@ -3940,11 +3941,11 @@ endState:
 
 beginState: s32'san_409_BomAtk'
     upon: (IMMEDIATE)
-        linkObjectPosition: 2
-        setLinkObjectDestroyOnStateChange: 3
-        setLinkObjectDestroyOnDamage: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        linkObjectPosition: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
         setPositionX: 152971
         setPositionY: 270515
         setDepth: 63855
@@ -3954,13 +3955,13 @@ beginState: s32'san_409_BomAtk'
     linkParticle: s32'san_409_bom'
     privateSE: s32'san_04'
     sprite: s32'null', 90
-    linkObjectPosition: 0
+    linkObjectPosition: (NULL)
 endState: 
 
 beginState: s32'san_409_EnshutuCamera'
     upon: (IMMEDIATE)
-        linkObjectPosition: 3
-        setLinkObjectDestroyOnDamage: 3
+        linkObjectPosition: (PLAYER)
+        setLinkObjectDestroyOnDamage: (PLAYER)
         ignoreSuperFreezeFromAlly: 1
         forceCameraMove: 1
         upon: (BEFORE_EXIT)
@@ -3988,11 +3989,11 @@ endState:
 
 beginState: s32'san_430_SlashEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 30
     linkParticle: s32'san_430_Slash01'
@@ -4032,11 +4033,11 @@ endState:
 
 beginState: s32'san_430_SlashEff2'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 30
     linkParticle: s32'san_430_Slash02'
@@ -4059,24 +4060,24 @@ endState:
 
 beginState: s32'san_430_SlashSub'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 5
     linkParticle: s32'san_Slash_Nsk'
     sprite: s32'null', 55
-    setLinkObjectDestroyOnStateChange: 0
-    linkObjectPosition: 0
-    stopLinkObject: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'san_430_EnshutuCamera'
     upon: (IMMEDIATE)
-        linkObjectPosition: 3
-        setLinkObjectDestroyOnDamage: 3
+        linkObjectPosition: (PLAYER)
+        setLinkObjectDestroyOnDamage: (PLAYER)
         ignoreSuperFreezeFromAlly: 1
         forceCameraMove: 1
         ignoreFinishStop: 1
@@ -4100,11 +4101,11 @@ endState:
 
 beginState: s32'san_430_WinkDell01'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnStateChange: 3
-        setLinkObjectDestroyOnDamage: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        setLinkObjectDestroyOnDamage: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         flipDirection: 
     endUpon: 
     sprite: s32'null', 10
@@ -4116,18 +4117,18 @@ beginState: s32'san_430_WinkDell01'
     setAngleY: 17600
     setAngle: 30000
     sprite: s32'null', 120
-    setLinkObjectDestroyOnStateChange: 0
-    linkObjectPosition: 0
-    stopLinkObject: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'san_430_WinkDell02'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         flipDirection: 
     endUpon: 
     sprite: s32'null', 10
@@ -4142,18 +4143,18 @@ beginState: s32'san_430_WinkDell02'
     setAngleY: 9600
     setAngle: 0
     sprite: s32'null', 120
-    setLinkObjectDestroyOnStateChange: 0
-    linkObjectPosition: 0
-    stopLinkObject: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'san_430_BG'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 27
     linkParticle: s32'san_430_BG1'
@@ -4168,11 +4169,11 @@ endState:
 
 beginState: s32'san_430_BG2'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 300
     linkParticle: s32'san_430_BG3'
@@ -4180,11 +4181,11 @@ endState:
 
 beginState: s32'san_430_MC'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setPositionX: -407700
         setPositionY: 601974
         setDepth: 999
@@ -4199,11 +4200,11 @@ endState:
 
 beginState: s32'san_430_SlashA'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setPositionX: 8951
         setPositionY: 263342
         setDepth: 1420717
@@ -4218,11 +4219,11 @@ endState:
 
 beginState: s32'san_430_SlashFire'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 60
     linkParticle: s32'san_430_csSlash02'
@@ -4230,11 +4231,11 @@ endState:
 
 beginState: s32'san_430_SlashEarth'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 60
     linkParticle: s32'san_430_csSlash03'
@@ -4242,11 +4243,11 @@ endState:
 
 beginState: s32'san_430_SlashWater'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 60
     linkParticle: s32'san_430_csSlash04'
@@ -4254,11 +4255,11 @@ endState:
 
 beginState: s32'san_430_SlashWind'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 60
     linkParticle: s32'san_430_csSlash05'
@@ -4266,11 +4267,11 @@ endState:
 
 beginState: s32'san_430_Beam'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setPositionX: 289251
         setDepth: -107080
         setAngleY: 14400
@@ -4282,11 +4283,11 @@ endState:
 
 beginState: s32'san_430_WhiteOut'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectPosition: 2
-        gotoLabelUpon: (SIGNAL_A), s32'End'
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectPosition: (PARENT)
+        gotoLabelUpon: (SIGNAL0), s32'End'
         upon: (BEFORE_EXIT)
             Unknown409: 0, 1
             Unknown410: 0, 1
@@ -4310,10 +4311,10 @@ endState:
 
 beginState: s32'san_430_WhiteOut2'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectPosition: 2
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectPosition: (PARENT)
     endUpon: 
     sprite: s32'null', 8
     linkParticle: s32'cmn_FadeOut_HUDBack'
@@ -4333,11 +4334,11 @@ endState:
 
 beginState: s32'san_440_Beam'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         linkParticle: s32'san_440_beamLoop'
         addPositionX: 228963
         addPositionY: 244755
@@ -4346,14 +4347,14 @@ beginState: s32'san_440_Beam'
         groundHitEffect: (AIR_STRONG)
         airHitEffect: (AIR_STRONG)
         attackRange: 10000000, -250000, -1, -1
-        wallPushback: 0, 500
+        wallPushback: Val(500)
         hitstop: 10
         disableHitstopForSelf: 1
         isAirUnblockable: 1
         damageEffect: 2, s32'san_SPHitEff_Yellow'
         upon: (HIT)
             clearUpon: (HIT)
-            stackObjectEx: (SELF), 11, 3, 11
+            stackObjectEx: (SELF), (STACK7), (PLAYER), (STACK7)
             callSubroutine: s32'cmnKaihou_Maai_ON_ATTACK'
             if: Mem(ActReg0)
                 Unknown1793: 3, 23
@@ -4364,7 +4365,7 @@ beginState: s32'san_440_Beam'
         upon: 78
             clearUpon: 78
             if: Mem(ActReg0)
-                Unknown963: 0, -20000
+                modifyBravePointValue: Val(-20000)
                 callSubroutine: s32'cmn_Kaihou_AttackRate2Init'
             endIf: 
         endUpon: 
@@ -4373,18 +4374,18 @@ beginState: s32'san_440_Beam'
             Unknown1793: 3, 24
             gotoLabelRequests: s32'Hit'
         endUpon: 
-        upon: (SIGNAL_A)
-            clearUpon: (SIGNAL_A)
+        upon: (SIGNAL0)
+            clearUpon: (SIGNAL0)
             gotoLabelRequests: s32'End'
         endUpon: 
-        upon: 24
-            clearUpon: 24
+        upon: (SIGNAL1)
+            clearUpon: (SIGNAL1)
             attackEndDelay: 
         endUpon: 
     endUpon: 
     sprite: s32'ultimateshot_atk1', 3
     hit: 
-    upon: 36
+    upon: (FRAME_STEP)
         ifOperation: (MOD_EQUALS_0), Mem(ActionTime), Val(10)
             ifNot: Mem(295)
                 createParticle: s32'bg_GroundBurstZlink', (PLAYER_LAND)
@@ -4404,7 +4405,7 @@ beginState: s32'san_440_Beam'
     hitAirPushbackX: 30000
     hitAirPushbackY: 20000
     hitGravity: 1200
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOperation: (IS_EQUAL), Mem(OnIdlingTime), Val(9)
             hit: 
         endIf: 
@@ -4434,22 +4435,22 @@ beginState: s32'san_440_Beam'
     beginLabel: s32'End'
     sprite: s32'null', 30
     attackEndDelay: 
+    clearUpon: (IDLING)
     clearUpon: (FRAME_STEP)
-    clearUpon: 36
     linkParticle: s32'san_440_beamEnd'
     ignoreFinishStop: 1
-    setLinkObjectDestroyOnStateChange: 0
-    linkObjectPosition: 0
-    stopLinkObject: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'san_440_WinkDell'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         flipDirection: 
     endUpon: 
     sprite: s32'null', 10
@@ -4464,18 +4465,18 @@ beginState: s32'san_440_WinkDell'
     setObjectHeight: 1100
     setObjectDepth: 1100
     sprite: s32'null', 120
-    setLinkObjectDestroyOnStateChange: 0
-    linkObjectPosition: 0
-    stopLinkObject: 0
+    setLinkObjectDestroyOnStateChange: (NULL)
+    linkObjectPosition: (NULL)
+    stopLinkObject: (NULL)
 endState: 
 
 beginState: s32'san_440_Slash'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         linkParticle: s32'san_440_Slash'
         setObjectWidth: 2100
         setObjectHeight: 2100
@@ -4517,8 +4518,8 @@ endState:
 
 beginState: s32'san_440_EnshutuCamera'
     upon: (IMMEDIATE)
-        linkObjectPosition: 3
-        setLinkObjectDestroyOnDamage: 3
+        linkObjectPosition: (PLAYER)
+        setLinkObjectDestroyOnDamage: (PLAYER)
         ignoreSuperFreezeFromAlly: 1
         ignoreFinishStop: 1
         forceCameraMove: 1
@@ -4539,11 +4540,11 @@ endState:
 
 beginState: s32'san_440_cs_Fether'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setPositionX: -172
         setPositionY: 347525
         setDepth: 70865
@@ -4559,11 +4560,11 @@ endState:
 
 beginState: s32'san_440_cs_Fether2'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 120
     linkParticle: s32'san_440_csFeather2'
@@ -4574,11 +4575,11 @@ endState:
 
 beginState: s32'san_440_cs_Fether3'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 120
     linkParticle: s32'san_440_BG2Feather'
@@ -4588,11 +4589,11 @@ endState:
 
 beginState: s32'san_440_cs_BG'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 71
     linkParticle: s32'san_440_gradeBG'
@@ -4606,11 +4607,11 @@ endState:
 
 beginState: s32'san_440_cs_BG2'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 39
     linkParticle: s32'san_440_gradeBG2'
@@ -4621,11 +4622,11 @@ endState:
 
 beginState: s32'san_441_BG'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
     endUpon: 
     sprite: s32'null', 60
     linkParticle: s32'san_430_BG3'
@@ -4633,11 +4634,11 @@ endState:
 
 beginState: s32'san_441_BG2'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setPositionX: 0
         setPositionY: 50000000
         setDepth: 0
@@ -4651,11 +4652,11 @@ endState:
 
 beginState: s32'san_441_BG3'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setObjectSize: 1500
     endUpon: 
     sprite: s32'null', 600
@@ -4664,11 +4665,11 @@ endState:
 
 beginState: s32'san_441_HandSparkCore'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setObjectSize: 400
     endUpon: 
     sprite: s32'null', 4
@@ -4735,11 +4736,11 @@ endState:
 
 beginState: s32'san_441_HandSpark01'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setObjectSize: 400
     endUpon: 
     sprite: s32'null', 4
@@ -4857,11 +4858,11 @@ endState:
 
 beginState: s32'san_441_HandSpark02'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setObjectSize: 400
     endUpon: 
     sprite: s32'null', 4
@@ -4979,11 +4980,11 @@ endState:
 
 beginState: s32'san_441_HandSpark03'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setObjectSize: 400
     endUpon: 
     sprite: s32'null', 4
@@ -5098,11 +5099,11 @@ endState:
 
 beginState: s32'san_441_HandSpark04'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setObjectSize: 400
     endUpon: 
     sprite: s32'null', 4
@@ -5214,11 +5215,11 @@ endState:
 
 beginState: s32'san_441_BIGMC'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setPositionX: -28696
         setPositionY: 0
         setDepth: -234549
@@ -5233,11 +5234,11 @@ endState:
 
 beginState: s32'san_441_ScrFlash'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         flipDirection: 
     endUpon: 
     sprite: s32'null', 4
@@ -5254,11 +5255,11 @@ endState:
 
 beginState: s32'san_441_BeamEff'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setObjectWidth: 10000
         setObjectHeight: 10000
         setObjectDepth: 10000
@@ -5272,11 +5273,11 @@ endState:
 
 beginState: s32'san_441_BeamEff2'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setObjectWidth: 10000
         setObjectHeight: 10000
         setObjectDepth: 10000
@@ -5293,11 +5294,11 @@ endState:
 
 beginState: s32'san_441_BIGMC2'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setPositionX: -28696
         setPositionY: 0
         setDepth: -234549
@@ -5309,11 +5310,11 @@ endState:
 
 beginState: s32'san_441_WhiteOut'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectPosition: 2
-        gotoLabelUpon: (SIGNAL_A), s32'End'
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectPosition: (PARENT)
+        gotoLabelUpon: (SIGNAL0), s32'End'
         upon: (BEFORE_EXIT)
             Unknown409: 0, 1
             Unknown410: 0, 1
@@ -5338,11 +5339,11 @@ endState:
 
 beginState: s32'san_441_WhiteOut2'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 2
-        stopLinkObject: 2
-        linkObjectPosition: 2
-        gotoLabelUpon: (SIGNAL_A), s32'End'
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectPosition: (PARENT)
+        gotoLabelUpon: (SIGNAL0), s32'End'
         upon: (BEFORE_EXIT)
             Unknown409: 0, 1
             Unknown410: 0, 1
@@ -5366,11 +5367,11 @@ endState:
 
 beginState: s32'san_441_adfilter'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         setPositionX: -265199
         setPositionY: 518611
         setDepth: 0
@@ -5385,11 +5386,11 @@ endState:
 
 beginState: s32'san_442_BG'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
     endUpon: 
     sprite: s32'null', 95
     linkParticle: s32'san_442_bg1'
@@ -5413,11 +5414,11 @@ endState:
 
 beginState: s32'san_800_Fether'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
     endUpon: 
     sprite: s32'null', 95
     linkParticle: s32'san_700_Feather'
@@ -5431,11 +5432,11 @@ endState:
 
 beginState: s32'san_700_EndParticle'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
     endUpon: 
     sprite: s32'null', 120
     setPositionX: 461920
@@ -5446,11 +5447,11 @@ endState:
 
 beginState: s32'san_700_WingFlash'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
     endUpon: 
     sprite: s32'null', 300
     linkParticle: s32'san_700_Flash'
@@ -5458,11 +5459,11 @@ endState:
 
 beginState: s32'san_700_WingDell'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
     endUpon: 
     sprite: s32'null', 300
     linkParticle: s32'san_700_wingdel'
@@ -5476,11 +5477,11 @@ endState:
 
 beginState: s32'san_700_WingDell2'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
         flipDirection: 
     endUpon: 
     sprite: s32'null', 300
@@ -5495,12 +5496,12 @@ endState:
 
 beginState: s32'san_700_WingDell3'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
-        gotoLabelUpon: (SIGNAL_A), s32'End'
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
+        gotoLabelUpon: (SIGNAL0), s32'End'
     endUpon: 
     sprite: s32'null', 100
     sprite: s32'null', 300
@@ -5582,11 +5583,11 @@ endState:
 
 beginState: s32'san_800_Flash'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
     endUpon: 
     sprite: s32'null', 15
     linkParticle: s32'san_800_flash'
@@ -5594,11 +5595,11 @@ endState:
 
 beginState: s32'san_800_smk'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
     endUpon: 
     sprite: s32'null', 50
     sprite: s32'null', 50
@@ -5657,11 +5658,11 @@ endState:
 
 beginState: s32'san_800_smk2'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 3
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 3
-        stopLinkObject: 3
-        linkObjectZ: 3
+        setLinkObjectDestroyOnDamage: (PLAYER)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PLAYER)
+        stopLinkObject: (PLAYER)
+        linkObjectZ: (PLAYER)
         setObjectSize: 1500
     endUpon: 
     sprite: s32'null', 120
@@ -5724,11 +5725,11 @@ endState:
 
 beginState: s32'san_601_WingAural'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         flipDirection: 
     endUpon: 
     sprite: s32'null', 4
@@ -5755,11 +5756,11 @@ endState:
 
 beginState: s32'san_601_WinkDell'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         flipDirection: 
     endUpon: 
     sprite: s32'null', 180
@@ -5774,11 +5775,11 @@ endState:
 
 beginState: s32'san_601_WinkDell2'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnDamage: 2
-        setLinkObjectDestroyOnStateChange: 3
-        linkObjectPosition: 2
-        stopLinkObject: 2
-        linkObjectZ: 2
+        setLinkObjectDestroyOnDamage: (PARENT)
+        setLinkObjectDestroyOnStateChange: (PLAYER)
+        linkObjectPosition: (PARENT)
+        stopLinkObject: (PARENT)
+        linkObjectZ: (PARENT)
         flipDirection: 
     endUpon: 
     sprite: s32'null', 180
@@ -5793,7 +5794,7 @@ endState:
 
 beginState: s32'san_RoundWin_Camera2'
     upon: (IMMEDIATE)
-        setLinkObjectDestroyOnStateChange: 2
+        setLinkObjectDestroyOnStateChange: (PARENT)
         upon: 114
             Unknown2582: 
             haikuEnd: 

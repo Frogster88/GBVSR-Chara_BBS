@@ -2076,6 +2076,10 @@ beginSubroutine: s32'RoundInit'
     vsCharaMouthTable2: s16'121', s16'VS_BLZ', s16'vCAL_APR_00_b', s32'c1r52c6r31c35r10c15', s32'', s32'', s32''
     vsCharaMouthTable2: s16'121', s16'VS_BLZ', s16'vCAL_APR_00_c', s32'c1r31c3r28c5', s32'', s32'', s32''
     vsCharaMouthTable2: s16'121', s16'VS_BLZ', s16'vCAL_APR_00_d', s32'c3r67c1r18c5r9c2r17c5r5c2r31c1r2', s32'3c1r22c11r36c17', s32'', s32''
+    vsCharaMouthTable2: s16'136', s16'VS_BLZ', s16'vCAL_APR_00_a', s32'r64c5r13c18', s32'', s32'', s32''
+    vsCharaMouthTable2: s16'136', s16'VS_BLZ', s16'vCAL_APR_00_b', s32'c1r52c6r31c35r10c15', s32'', s32'', s32''
+    vsCharaMouthTable2: s16'136', s16'VS_BLZ', s16'vCAL_APR_00_c', s32'c1r31c3r28c5', s32'', s32'', s32''
+    vsCharaMouthTable2: s16'136', s16'VS_BLZ', s16'vCAL_APR_00_d', s32'c3r67c1r18c5r9c2r17c5r5c2r31c1r2', s32'3c1r22c11r36c17', s32'', s32''
     vsCharaMouthTable2: s16'131', s16'VS_BLI', s16'vCAL_APR_00_a', s32'r64c5r13c18', s32'', s32'', s32''
     vsCharaMouthTable2: s16'131', s16'VS_BLI', s16'vCAL_APR_00_b', s32'c1r34c15r15c6r48c3r5c2r35c5r13c2', s32'4', s32'', s32''
     vsCharaMouthTable2: s16'131', s16'VS_BLI', s16'vCAL_APR_00_c', s32'c1r35c2r27c27', s32'', s32'', s32''
@@ -2125,6 +2129,15 @@ beginSubroutine: s32'RoundInit'
     vsCharaMouthTable: s16'VS_SOK', s16'vCAL_APR_01_c', s32'c2r31c19', s32'', s32'', s32''
     vsCharaMouthTable: s16'VS_SOK', s16'vCAL_APR_01_d', s32'c4r71c18r5c15r28c1r21c5r28c3r22c', s32'10r50c9r9c13', s32'', s32''
     vsCharaMouthTable: s16'VS_SOK', s16'vCAL_WIN_01', s32'c4r19c6r32c6r14c60r8c7r35c4r25c2', s32'r19c7r15c17', s32'', s32''
+    vsCharaMouthTable: s16'VS_KSH', s16'vCAL_APR_00_a', s32'r64c5r13c18', s32'', s32'', s32''
+    vsCharaMouthTable: s16'VS_KSH', s16'vCAL_APR_00_b', s32'c4r20c3r5c4r27c3r8c1r10c13r33c3r', s32'34c4r39c13', s32'', s32''
+    vsCharaMouthTable: s16'VS_KSH', s16'vCAL_APR_00_c', s32'c4r12c5r9c18', s32'', s32'', s32''
+    vsCharaMouthTable: s16'VS_KSH', s16'vCAL_APR_00_d', s32'c4r47c3r5c1r14c2r47c46r33c3r13c2', s32'r19c3r11c16r5c12r69c1r17c1r35c8r', s32'14c3r15c1r5c2r20c11', s32''
+    vsCharaMouthTable: s16'VS_KSH', s16'vCAL_APR_01_a', s32'c1r37c14', s32'', s32'', s32''
+    vsCharaMouthTable: s16'VS_KSH', s16'vCAL_APR_01_b', s32'r11c2r26c6r16c15', s32'', s32'', s32''
+    vsCharaMouthTable: s16'VS_KSH', s16'vCAL_WIN_01', s32'c5r39c4r90c14', s32'', s32'', s32''
+    vsCharaMouthTable: s16'VS_KSH', s16'vCAL_APR_01_d', s32'c6r45c19r24c1r48c19r8c16r35c2r19', s32'c3r20c5r20c8r5c24r13c6r16c5r20c6', s32'r17c1r26c11', s32''
+    vsCharaMouthTable: s16'VS_KSH', s16'vCAL_APR_01_c', s32'c1r41c14', s32'', s32'', s32''
     linkPawn: s32''
     beginMeshSet: s32'high'
         addToMeshSet: s32'Body'
@@ -2149,7 +2162,7 @@ beginSubroutine: s32'RoundInit'
     resetMaterialSet: 
     changeDefaultMeshSet: 
     if: Mem(IsTrainingMode)
-        getTrainingItemVal: s32'ETMI_UniqueGauge_CAL_Collapse', 2, 61
+        getTrainingItemVal: s32'ETMI_UniqueGauge_CAL_Collapse', Mem(GTmpReg0)
         ifOperation: (IS_GREATER_OR_EQUAL), Mem(GTmpReg0), Val(1)
             isObjectActive: (STACK0)
             ifNot: Mem(Tmp)
@@ -2206,9 +2219,9 @@ beginSubroutine: s32'OnFrameStep'
                     ifNot: Mem(Tmp)
                         checkCurrentStateName: (SELF), s32'CmnActAirLockReject'
                         ifNot: Mem(Tmp)
-                            sendSignalToAction: s32'cal_Trap_Land_nee', (SIGNAL_A)
-                            sendSignalToAction: s32'cal_Trap_Air_spi', (SIGNAL_A)
-                            sendSignalToAction: s32'cal_Trap_Air_spi', 24
+                            sendSignalToAction: s32'cal_Trap_Land_nee', (SIGNAL0)
+                            sendSignalToAction: s32'cal_Trap_Air_spi', (SIGNAL0)
+                            sendSignalToAction: s32'cal_Trap_Air_spi', (SIGNAL1)
                         endIf: 
                     endIf: 
                 endIf: 
@@ -2216,14 +2229,14 @@ beginSubroutine: s32'OnFrameStep'
         endIf: 
     endIf: 
     ifNot: Mem(HitPoint)
-        sendSignalToAction: s32'cal_Trap_Land_nee', (SIGNAL_A)
-        sendSignalToAction: s32'cal_Trap_Air_spi', (SIGNAL_A)
-        sendSignalToAction: s32'cal_Trap_Air_spi', 24
+        sendSignalToAction: s32'cal_Trap_Land_nee', (SIGNAL0)
+        sendSignalToAction: s32'cal_Trap_Air_spi', (SIGNAL0)
+        sendSignalToAction: s32'cal_Trap_Air_spi', (SIGNAL1)
     endIf: 
     if: Mem(PlayerVal5)
         storeValue: Mem(ObjReg5), Val(0)
     endIf: 
-    checkSomething: 3, 3
+    checkStateAttackType: (PLAYER), 3
     ifNot: Mem(Tmp)
         if: Mem(PlayerVal3)
             Unknown1925: 0, 0
@@ -2245,7 +2258,7 @@ endSubroutine:
 
 beginSubroutine: s32'OnActionBegin'
     callSubroutine: s32'cmn_FN_OnActionBegin'
-    checkSomething: 3, 3
+    checkStateAttackType: (PLAYER), 3
     if: Mem(Tmp)
         Unknown1924: 0, 1
         Unknown1924: 1, 1
@@ -3145,7 +3158,7 @@ beginSubroutine: s32'StandBy_Photo'
     setAngleX: 350000
     setAngleY: 340000
     setAngle: 2000
-    stackObjectEx: (SELF), 11, 22, 11
+    stackObjectEx: (SELF), (STACK7), (ENEMY), (STACK7)
     runOnObject: (STACK7)
         addPositionX: 45206
         addPositionY: 282000
@@ -3163,7 +3176,7 @@ beginSubroutine: s32'StandBy_Photo2'
     setAngleX: 0
     setAngleY: 0
     setAngle: 0
-    stackObjectEx: (SELF), 11, 22, 11
+    stackObjectEx: (SELF), (STACK7), (ENEMY), (STACK7)
     runOnObject: (STACK7)
         setPositionX: 0
         setPositionY: 0
@@ -3374,7 +3387,7 @@ beginState: s32'CmnActFWalk'
     sprite: s32'cal030_04', 4
     sprite: s32'cal030_05', 4
     sprite: s32'cal030_06', 4
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     sprite: s32'cal030_07', 4
     sprite: s32'cal030_08', 4
     sprite: s32'cal030_09', 4
@@ -3382,7 +3395,7 @@ beginState: s32'CmnActFWalk'
     sprite: s32'cal030_11', 4
     sprite: s32'cal030_12', 4
     sprite: s32'cal030_13', 4
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     sprite: s32'cal030_14', 4
     endSprite: 
     gotoLabel: s32'loop'
@@ -3393,14 +3406,14 @@ beginState: s32'CmnActBWalk'
     beginLabel: s32'loop'
     sprite: s32'cal031_01', 6
     sprite: s32'cal031_02', 6
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     sprite: s32'cal031_03', 6
     sprite: s32'cal031_04', 6
     sprite: s32'cal031_05', 6
     sprite: s32'cal031_06', 6
     sprite: s32'cal031_07', 6
     sprite: s32'cal031_08', 6
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     sprite: s32'cal031_09', 6
     sprite: s32'cal031_10', 6
     sprite: s32'cal031_11', 6
@@ -3417,13 +3430,13 @@ beginState: s32'CmnActFDash'
     beginLabel: s32'loop'
     sprite: s32'cal033_01', 4
     sprite: s32'cal033_02', 4
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     sprite: s32'cal033_03', 4
     sprite: s32'cal033_04', 4
     sprite: s32'cal033_05', 4
     sprite: s32'cal033_06', 4
     sprite: s32'cal033_07', 4
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     sprite: s32'cal033_08', 4
     sprite: s32'cal033_09', 4
     sprite: s32'cal033_10', 4
@@ -3432,9 +3445,9 @@ beginState: s32'CmnActFDash'
 endState: 
 
 beginState: s32'CmnActFDashStop'
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOperation: (IS_EQUAL), Mem(OnIdlingTime), Val(5)
-            clearUpon: (FRAME_STEP)
+            clearUpon: (IDLING)
             callSubroutine: s32'cmnNandemoCancel'
         endIf: 
     endUpon: 
@@ -3592,8 +3605,8 @@ endState:
 
 beginState: s32'CmnActUkemiLeap'
     sprite: s32'cal110_00', 3
-    sendSignalToAction: s32'cal_Trap_Land_nee', (SIGNAL_A)
-    sendSignalToAction: s32'cal_Trap_Air_spi', (SIGNAL_A)
+    sendSignalToAction: s32'cal_Trap_Land_nee', (SIGNAL0)
+    sendSignalToAction: s32'cal_Trap_Air_spi', (SIGNAL0)
     sprite: s32'cal110_01', 3
     sprite: s32'cal110_02', 2
     voiceLine: s16'vCAL_RCV_00'
@@ -3614,8 +3627,8 @@ endState:
 
 beginState: s32'CmnActUkemiLeap2'
     sprite: s32'cal110_00', 3
-    sendSignalToAction: s32'cal_Trap_Land_nee', (SIGNAL_A)
-    sendSignalToAction: s32'cal_Trap_Air_spi', (SIGNAL_A)
+    sendSignalToAction: s32'cal_Trap_Land_nee', (SIGNAL0)
+    sendSignalToAction: s32'cal_Trap_Air_spi', (SIGNAL0)
     sprite: s32'cal110_01', 3
     sprite: s32'cal110_02', 2
     voiceLine: s16'vCAL_RCV_00'
@@ -3639,14 +3652,14 @@ beginState: s32'entry_1p01'
         Unknown1665: 
         setPositionX: 0
     endUpon: 
-    upon: (SIGNAL_B)
+    upon: (SIGNAL9)
         jumpToState: s32'entry_1p03'
     endUpon: 
     sprite: s32'null', 2147483647
     if: Mem(248)
         swapMeshSet: s32'high'
         playAnimation: s32'cal700cs_1p_01', 0
-        upon: (FRAME_STEP)
+        upon: (IDLING)
             ifOnFrame: Val(0)
                 callSubroutine: s32'cmnEntry1p01PP'
                 createObject: s32'cmn_OverrayBinet', (PLAYER)
@@ -3739,7 +3752,7 @@ beginState: s32'entry_2p01'
     createObject: s32'URR_cal700cs', (PLAYER)
     stackObject: (STACK7), (PREVIOUS)
     characterSfx: s32'cal_entry_2P_00'
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOnFrame: Val(144)
             Unknown2050: 1
             ifNot: Mem(ActReg7)
@@ -3912,7 +3925,7 @@ beginState: s32'entry_1p03'
     playAnimation: s32'cal700cs_1p_03', 0
     playCameraAnimation: s32'cal700cs_1p_cam03', 23, 0, -1
     characterSfx: s32'cal_entry_1P_00'
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOnFrame: Val(0)
             setMotionBlurAmount: 0
             createObject: s32'cmn_OverrayBinet', (PLAYER)
@@ -3950,8 +3963,8 @@ beginState: s32'entry_1p03'
         if: Mem(ActReg2)
             ifNot: Mem(IsMouthDoing)
                 storeValue: Mem(ActReg2), Val(0)
-                clearUpon: (FRAME_STEP)
-                upon: (FRAME_STEP)
+                clearUpon: (IDLING)
+                upon: (IDLING)
                     ifOnFrame: Val(1)
                         playAnimation: s32'cal700cs_1p_04', 0
                         playCameraAnimation: s32'cal700cs_1p_cam04', 23, 0, -1
@@ -4007,8 +4020,8 @@ beginState: s32'entry_1p03'
                     if: Mem(ActReg0)
                         ifNot: Mem(IsMouthDoing)
                             storeValue: Mem(ActReg0), Val(0)
-                            clearUpon: (FRAME_STEP)
-                            upon: (FRAME_STEP)
+                            clearUpon: (IDLING)
+                            upon: (IDLING)
                                 ifOnFrame: Val(1)
                                     playAnimation: s32'cal700cs_1p_05', 0
                                     Unknown2084: s32'cal700cs_1p_cam05', 0, 0, 0, 1, 0, -1
@@ -4049,12 +4062,12 @@ beginState: s32'entry_2p03'
     upon: (IMMEDIATE)
         Unknown1665: 
     endUpon: 
-    upon: (SIGNAL_B)
+    upon: (SIGNAL9)
         gotoLabelRequests: s32'end'
     endUpon: 
     sprite: s32'null', 2147483647
     swapMeshSet: s32'high'
-    upon: (FRAME_STEP)
+    upon: (IDLING)
     endUpon: 
     Unknown2050: 0
     endSprite: 
@@ -4069,9 +4082,9 @@ endState:
 
 beginState: s32'CmnActRoundWin'
     upon: (IMMEDIATE)
-        sendSignalToAction: s32'cal_440_Gold_Matome', (SIGNAL_A)
+        sendSignalToAction: s32'cal_440_Gold_Matome', (SIGNAL0)
     endUpon: 
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOperation: (IS_EQUAL), Mem(OnIdlingTime), Val(300)
             Unknown1703: 
         endIf: 
@@ -4199,7 +4212,7 @@ beginState: s32'CmnActMatchWin'
     swapMeshSet: s32'high'
     createObject: s32'URR_cal800cs', (PLAYER)
     createObject: s32'URB_cal800cs', (PLAYER)
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOnFrame: Val(0)
             setMotionBlurAmount: 0
             createObject: s32'cmn_OverrayBinet', (PLAYER)
@@ -4313,7 +4326,7 @@ beginState: s32'CmnActMatchWinKaihouOugi'
         Unknown412: 0, 4, 9, 0
         Unknown413: 0, 4, 9, 0
     endUpon: 
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOnFrame: Val(0)
             Unknown412: 0, 2, 9, 0
             Unknown413: 8, 2, 9, 0
@@ -4619,7 +4632,7 @@ beginState: s32'GC_Attack'
     sprite: s32'cal350_08', 2
     sprite: s32'cal350_09', 4
     attackEndDelay: 
-    sendSignalToAction: s32'cal_350_Eff', (SIGNAL_A)
+    sendSignalToAction: s32'cal_350_Eff', (SIGNAL0)
     sprite: s32'cal350_10', 4
     sprite: s32'cal350_11', 4
     sprite: s32'cal350_12', 4
@@ -4653,13 +4666,13 @@ beginState: s32'CancelDash'
     beginLabel: s32'loop'
     sprite: s32'cal033_01', 4
     sprite: s32'cal033_02', 4
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     sprite: s32'cal033_03', 4
     sprite: s32'cal033_04', 4
     sprite: s32'cal033_05', 4
     sprite: s32'cal033_06', 4
     sprite: s32'cal033_07', 4
-    Unknown2172: 0, 100
+    shoesSfx: 0, 100
     sprite: s32'cal033_08', 4
     sprite: s32'cal033_09', 4
     sprite: s32'cal033_10', 4
@@ -4681,11 +4694,11 @@ beginState: s32'CancelDash'
     sprite: s32'cal306_05', 4
     sprite: s32'cal306_06', 4
     sprite: s32'cal306_07', 3
-    sendSignalToAction: s32'cal_306_Rock', (SIGNAL_A)
+    sendSignalToAction: s32'cal_306_Rock', (SIGNAL0)
     sprite: s32'cal306_08', 3
     hit: 
     createObject: s32'cal_306_StrikeEff', (PLAYER)
-    sendSignalToAction: s32'cal_306_Rock', 24
+    sendSignalToAction: s32'cal_306_Rock', (SIGNAL1)
     cmnSfx: s32'SE_BTL_SwingBlowL'
     sprite: s32'cal306_09', 3
     sprite: s32'cal306_10', 3
@@ -4760,7 +4773,7 @@ endState:
 beginState: s32'NmlAtk5A3rd'
     upon: (IMMEDIATE)
         callSubroutine: s32'cmnAtk5A3rd_AtkInit'
-        wallPushbackOnHit: 0, 1050
+        wallPushbackOnHit: Val(1050)
         atkAngle: -10
         damageEffect: 4, s32'cmn_thrust_l'
         addGatlingOption: s32'NmlAtk5D'
@@ -4789,7 +4802,7 @@ endState:
 beginState: s32'NmlAtk5A3rd_B'
     upon: (IMMEDIATE)
         callSubroutine: s32'cmnAtk5A3rdLow_AtkInit'
-        wallPushback: 0, 1300
+        wallPushback: Val(1300)
         atkAngle: -10
         damageEffect: 4, s32'cmn_thrust_l'
     endUpon: 
@@ -4819,15 +4832,15 @@ endState:
 beginState: s32'NmlAtk5A3rd_C'
     upon: (IMMEDIATE)
         callSubroutine: s32'cmnAtk5A3rdMid_AtkInit'
-        wallPushback: 0, 900
-        wallPushbackOnHit: 0, 1100
+        wallPushback: Val(900)
+        wallPushbackOnHit: Val(1100)
         atkAngle: -10
         damageEffect: 4, s32'cmn_thrust_l'
     endUpon: 
     sprite: s32'cal224_00', 3
     sprite: s32'cal224_01', 3
     createObject: s32'cal_224_Eff', (PLAYER)
-    linkObjectCollision: 1
+    linkObjectCollision: (PREVIOUS)
     physicsXImpulse: 15000
     velocityXPercentEachFrame: 90
     characterSfx: s32'cal_01'
@@ -4922,7 +4935,7 @@ beginState: s32'NmlAtk5BNear'
     sprite: s32'cal204_02', 3
     hit: 
     ifNot: Mem(ActReg7)
-        operation1: 2, 0, 50
+        operation1: (RANDOM_PERCENTAGE_IS_LESS), Val(50)
         if: Mem(Tmp)
             voiceLine: s16'vCAL_ATK_02'
         endIf: 
@@ -4963,7 +4976,7 @@ beginState: s32'NmlAtk5BFar'
     characterSfx: s32'cal_01'
     sprite: s32'cal205_02', 3
     ifNot: Mem(ActReg7)
-        operation1: 2, 0, 50
+        operation1: (RANDOM_PERCENTAGE_IS_LESS), Val(50)
         if: Mem(Tmp)
             voiceLine: s16'vCAL_ATK_02'
         endIf: 
@@ -5009,7 +5022,7 @@ beginState: s32'NmlAtk2B'
     hit: 
     sprite: s32'cal231_04', 1
     ifNot: Mem(ActReg7)
-        operation1: 2, 0, 50
+        operation1: (RANDOM_PERCENTAGE_IS_LESS), Val(50)
         if: Mem(Tmp)
             voiceLine: s16'vCAL_ATK_02'
         endIf: 
@@ -5039,7 +5052,7 @@ beginState: s32'NmlAtk5CNear'
         hitAirPushbackX: 5000
         hitAirPushbackY: 16000
         tensionGainOnConnect: 50
-        wallPushback: 0, 500
+        wallPushback: Val(500)
         atkAngle: 80
         hitEffectSlash: 1
         damageEffect: 2, s32'cal_206_ChakramSlash_s'
@@ -5047,7 +5060,7 @@ beginState: s32'NmlAtk5CNear'
         hitstunAmount: 30
         crouchHitstunAddition: 0
         enemyHitstopAddition: 1, 1, 12
-        wallPushbackOnHit: 0, 1500
+        wallPushbackOnHit: Val(1500)
         addGatlingOption: s32'NmlAtk5A2nd'
         addGatlingOption: s32'NmlAtk5D'
         addGatlingOption: s32'NmlAtk6D'
@@ -5063,7 +5076,7 @@ beginState: s32'NmlAtk5CNear'
     characterSfx: s32'cal_02'
     sprite: s32'cal206_02', 2
     ifNot: Mem(ActReg7)
-        operation1: 2, 0, 50
+        operation1: (RANDOM_PERCENTAGE_IS_LESS), Val(50)
         if: Mem(Tmp)
             voiceLine: s16'vCAL_ATK_05'
         endIf: 
@@ -5083,10 +5096,10 @@ beginState: s32'NmlAtk5CNear'
     resetHitstunAmount: 
     crouchHitstunAddition: 1
     enemyHitstopAddition: 0, 0, 12
-    wallPushbackOnHit: 0, 500
-    upon: (FRAME_STEP)
+    wallPushbackOnHit: Val(500)
+    upon: (IDLING)
         if: Mem(ActReg0)
-            clearUpon: (FRAME_STEP)
+            clearUpon: (IDLING)
             damage: 100
             tensionGainOnConnect: 5
         endIf: 
@@ -5098,11 +5111,11 @@ beginState: s32'NmlAtk5CNear'
     hit: 
     hitAirPushbackX: 10000
     hitstop: 16
-    wallPushback: 0, 1000
+    wallPushback: Val(1000)
     sprite: s32'cal206_07', 2
     attackEndDelay: 
     clearUpon: (HIT_OR_GUARD)
-    clearUpon: (FRAME_STEP)
+    clearUpon: (IDLING)
     sprite: s32'cal206_08', 3
     sprite: s32'cal206_09', 3
     sprite: s32'cal206_10', 3
@@ -5119,7 +5132,7 @@ beginState: s32'NmlAtk5CFar'
         hitAirPushbackY: 15000
         hitstop: 5
         tensionGainOnConnect: 45
-        wallPushback: 0, 437
+        wallPushback: Val(437)
         hitEffectSlash: 1
         damageEffect: 4, s32'cmn_thrust_s'
         atkAngle: 5
@@ -5142,7 +5155,7 @@ beginState: s32'NmlAtk5CFar'
     sprite: s32'cal207_02', 1
     createObject: s32'cal_207_Eff', (PLAYER)
     ifNot: Mem(ActReg7)
-        operation1: 2, 0, 50
+        operation1: (RANDOM_PERCENTAGE_IS_LESS), Val(50)
         if: Mem(Tmp)
             voiceLine: s16'vCAL_ATK_05'
         endIf: 
@@ -5169,9 +5182,9 @@ beginState: s32'NmlAtk5CFar'
         hit: 
     endIf: 
     atkAngle: 40
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         if: Mem(ActReg0)
-            clearUpon: (FRAME_STEP)
+            clearUpon: (IDLING)
             damage: 150
             tensionGainOnConnect: 5
         endIf: 
@@ -5184,13 +5197,13 @@ beginState: s32'NmlAtk5CFar'
     hitAirPushbackY: 16400
     atkAngle: -10
     hitstop: 14
-    wallPushback: 0, 962
+    wallPushback: Val(962)
     sprite: s32'cal207_06', 3
     attackEndDelay: 
     clearUpon: (HIT_OR_GUARD)
-    clearUpon: (FRAME_STEP)
+    clearUpon: (IDLING)
     sprite: s32'cal207_07', 3
-    sendSignalToAction: s32'cal_207_WarmHoleEff', (SIGNAL_A)
+    sendSignalToAction: s32'cal_207_WarmHoleEff', (SIGNAL0)
     sprite: s32'cal207_08', 3
     sprite: s32'cal207_09', 3
     sprite: s32'cal207_10', 3
@@ -5212,7 +5225,7 @@ beginState: s32'NmlAtk2C'
     characterSfx: s32'cal_02'
     sprite: s32'cal232_02', 3
     ifNot: Mem(ActReg7)
-        operation1: 2, 0, 50
+        operation1: (RANDOM_PERCENTAGE_IS_LESS), Val(50)
         if: Mem(Tmp)
             voiceLine: s16'vCAL_ATK_05'
         endIf: 
@@ -5255,8 +5268,8 @@ beginState: s32'NmlAtk5D'
         enableSpecialCancel: 0
         addGatlingOption: s32'NmlAtk6D'
         callSubroutine: s32'Face_Change'
-        upon: 37
-            clearUpon: 37
+        upon: (PROJECTILE_CLASH)
+            clearUpon: (PROJECTILE_CLASH)
             setProjectileDurability: 0
         endUpon: 
     endUpon: 
@@ -5264,52 +5277,52 @@ beginState: s32'NmlAtk5D'
     sprite: s32'cal208_01', 3
     sprite: s32'cal208_02', 3
     hit: 
-    Unknown1147: 1
+    clashOnly: 1
     clashLevel: -1
     sprite: s32'cal208_03', 1
     ifNot: Mem(ActReg7)
         isObjectActive: (STACK0)
         if: Mem(Tmp)
-            Unknown310: 9, 4, 2, 47, 0, 1
-            smartRandomVoiceLine: s16'vCAL_ATKAby_00', 100, s16'', 0, s16'', 0, s16'', 0
+            objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg2), Val(1)
+                smartRandomVoiceLine: s16'vCAL_ATKAby_00', 100, s16'', 0, s16'', 0, s16'', 0
+            endIf: 
+            else: 
+                objectIfOperation: (IS_LESSER_OR_EQUAL), (STACK0), Mem(ActReg0), Val(2)
+                    smartRandomVoiceLine: s16'vCAL_ATKAby_00', 100, s16'', 0, s16'', 0, s16'', 0
+                endIf: 
+                else: 
+                    smartRandomVoiceLine: s16'vCAL_ATKAby_02', 100, s16'', 0, s16'', 0, s16'', 0
+                endElse: 
+            endElse: 
         endIf: 
         else: 
-            Unknown310: 13, 4, 2, 45, 0, 2
             smartRandomVoiceLine: s16'vCAL_ATKAby_00', 100, s16'', 0, s16'', 0, s16'', 0
-        endIf: 
-        else: 
-            smartRandomVoiceLine: s16'vCAL_ATKAby_02', 100, s16'', 0, s16'', 0, s16'', 0
         endElse: 
-    endElse: 
-    endIf: 
-    else: 
-        smartRandomVoiceLine: s16'vCAL_ATKAby_00', 100, s16'', 0, s16'', 0, s16'', 0
-    endElse: 
     endIf: 
     if: Mem(ActReg7)
         isObjectActive: (STACK0)
         if: Mem(Tmp)
-            Unknown310: 9, 4, 2, 47, 0, 1
-            smartRandomVoiceLine: s16'vCAL_ATKAby_01', 100, s16'', 0, s16'', 0, s16'', 0
+            objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg2), Val(1)
+                smartRandomVoiceLine: s16'vCAL_ATKAby_01', 100, s16'', 0, s16'', 0, s16'', 0
+            endIf: 
+            else: 
+                objectIfOperation: (IS_LESSER_OR_EQUAL), (STACK0), Mem(ActReg0), Val(2)
+                    smartRandomVoiceLine: s16'vCAL_ATKAby_01', 100, s16'', 0, s16'', 0, s16'', 0
+                endIf: 
+                else: 
+                    smartRandomVoiceLine: s16'vCAL_ATKAby_03', 100, s16'', 0, s16'', 0, s16'', 0
+                endElse: 
+            endElse: 
         endIf: 
         else: 
-            Unknown310: 13, 4, 2, 45, 0, 2
             smartRandomVoiceLine: s16'vCAL_ATKAby_01', 100, s16'', 0, s16'', 0, s16'', 0
-        endIf: 
-        else: 
-            smartRandomVoiceLine: s16'vCAL_ATKAby_03', 100, s16'', 0, s16'', 0, s16'', 0
         endElse: 
-    endElse: 
-    endIf: 
-    else: 
-        smartRandomVoiceLine: s16'vCAL_ATKAby_01', 100, s16'', 0, s16'', 0, s16'', 0
-    endElse: 
     endIf: 
     sprite: s32'cal208_03', 1
     createObject: s32'cal_RenkinBall_AtkEff', (PLAYER)
     sprite: s32'cal208_04', 2
     hit: 
-    Unknown1147: 0
+    clashOnly: 0
     clashLevel: 0
     isObjectActive: (STACK0)
     ifNot: Mem(Tmp)
@@ -5317,54 +5330,54 @@ beginState: s32'NmlAtk5D'
         stackObject: (STACK0), (PREVIOUS)
     endIf: 
     else: 
-        Unknown310: 9, 4, 2, 47, 0, 1
-        createObject: s32'cal_RenkinBall', (PLAYER)
-        stackObject: (STACK0), (PREVIOUS)
-    endIf: 
-    else: 
-        createObject: s32'cal_RenkinBall_Warp', (PLAYER)
-        moveObjectToOtherObject: (PREVIOUS), (STACK0)
-        Unknown1793: 4, 27
-        Unknown1793: 4, 23
-    endElse: 
+        objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg2), Val(1)
+            createObject: s32'cal_RenkinBall', (PLAYER)
+            stackObject: (STACK0), (PREVIOUS)
+        endIf: 
+        else: 
+            createObject: s32'cal_RenkinBall_Warp', (PLAYER)
+            moveObjectToOtherObject: (PREVIOUS), (STACK0)
+            Unknown1793: 4, 27
+            Unknown1793: 4, 23
+        endElse: 
     endElse: 
     upon: (BEFORE_EXIT)
         resetDefaultMeshSet: 
         isObjectActive: (STACK0)
         if: Mem(Tmp)
-            Unknown310: 9, 4, 2, 47, 0, 0
-            Unknown310: 9, 4, 2, 46, 0, 0
-            Unknown1793: 4, 24
+            objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg2), Val(0)
+                objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg1), Val(0)
+                    Unknown1793: 4, 24
+                endIf: 
+            endIf: 
         endIf: 
-    endIf: 
-    endIf: 
     endUpon: 
     sprite: s32'cal208_05', 2
     sprite: s32'cal208_05ex', 1
     hit: 
-    Unknown1147: 1
+    clashOnly: 1
     clashLevel: -1
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOperation: (IS_GREATER_OR_EQUAL), Mem(OnIdlingTime), Val(4)
             checkInput: (INPUT_HOLD_U)
             ifNot: Mem(Tmp)
-                clearUpon: (FRAME_STEP)
+                clearUpon: (IDLING)
                 gotoLabelRequests: s32'End'
             endIf: 
         endIf: 
         modifyVar: (ADD), Mem(ActReg0), Val(1)
         ifOperation: (IS_GREATER_OR_EQUAL), Mem(ActReg0), Val(20)
             storeValue: Mem(ActReg0), Val(0)
-            Unknown310: 9, 4, 2, 45, 0, 3
-            ifNot: Mem(ActReg7)
-                smartRandomVoiceLine: s16'vCAL_ATKAby_02', 100, s16'', 0, s16'', 0, s16'', 0
+            objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg0), Val(3)
+                ifNot: Mem(ActReg7)
+                    smartRandomVoiceLine: s16'vCAL_ATKAby_02', 100, s16'', 0, s16'', 0, s16'', 0
+                endIf: 
+                if: Mem(ActReg7)
+                    smartRandomVoiceLine: s16'vCAL_ATKAby_03', 100, s16'', 0, s16'', 0, s16'', 0
+                endIf: 
             endIf: 
-            if: Mem(ActReg7)
-                smartRandomVoiceLine: s16'vCAL_ATKAby_03', 100, s16'', 0, s16'', 0, s16'', 0
-            endIf: 
+            Unknown1793: 4, 23
         endIf: 
-        Unknown1793: 4, 23
-    endIf: 
     endUpon: 
     sprite: s32'cal208_06', 3
     sprite: s32'cal208_07', 3
@@ -5379,7 +5392,7 @@ beginState: s32'NmlAtk5D'
     gotoLabel: s32'Loop'
     beginLabel: s32'End'
     sprite: s32'cal208_08', 3
-    clearUpon: (FRAME_STEP)
+    clearUpon: (IDLING)
     attackEndDelay: 
     addWhiffCancelOption: s32'NmlAtk6D'
     enableWhiffCancel: 1
@@ -5405,18 +5418,18 @@ beginState: s32'NmlAtk6D'
             smartRandomVoiceLine: s16'vCAL_ATKAby_04', 100, s16'', 0, s16'', 0, s16'', 0
         endIf: 
         else: 
-            Unknown310: 13, 4, 2, 45, 0, 3
-            smartRandomVoiceLine: s16'vCAL_ATKAby_04', 100, s16'', 0, s16'', 0, s16'', 0
-        endIf: 
-        else: 
-            Unknown310: 9, 4, 2, 47, 0, 1
-            smartRandomVoiceLine: s16'vCAL_ATKAby_04', 100, s16'', 0, s16'', 0, s16'', 0
-        endIf: 
-        else: 
-            smartRandomVoiceLine: s16'vCAL_ATKAby_06', 100, s16'', 0, s16'', 0, s16'', 0
+            objectIfOperation: (IS_LESSER_OR_EQUAL), (STACK0), Mem(ActReg0), Val(3)
+                smartRandomVoiceLine: s16'vCAL_ATKAby_04', 100, s16'', 0, s16'', 0, s16'', 0
+            endIf: 
+            else: 
+                objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg2), Val(1)
+                    smartRandomVoiceLine: s16'vCAL_ATKAby_04', 100, s16'', 0, s16'', 0, s16'', 0
+                endIf: 
+                else: 
+                    smartRandomVoiceLine: s16'vCAL_ATKAby_06', 100, s16'', 0, s16'', 0, s16'', 0
+                endElse: 
+            endElse: 
         endElse: 
-    endElse: 
-    endElse: 
     endIf: 
     if: Mem(ActReg7)
         isObjectActive: (STACK0)
@@ -5424,18 +5437,18 @@ beginState: s32'NmlAtk6D'
             smartRandomVoiceLine: s16'vCAL_ATKAby_05', 100, s16'', 0, s16'', 0, s16'', 0
         endIf: 
         else: 
-            Unknown310: 13, 4, 2, 45, 0, 3
-            smartRandomVoiceLine: s16'vCAL_ATKAby_05', 100, s16'', 0, s16'', 0, s16'', 0
-        endIf: 
-        else: 
-            Unknown310: 9, 4, 2, 47, 0, 1
-            smartRandomVoiceLine: s16'vCAL_ATKAby_05', 100, s16'', 0, s16'', 0, s16'', 0
-        endIf: 
-        else: 
-            smartRandomVoiceLine: s16'vCAL_ATKAby_07', 100, s16'', 0, s16'', 0, s16'', 0
+            objectIfOperation: (IS_LESSER_OR_EQUAL), (STACK0), Mem(ActReg0), Val(3)
+                smartRandomVoiceLine: s16'vCAL_ATKAby_05', 100, s16'', 0, s16'', 0, s16'', 0
+            endIf: 
+            else: 
+                objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg2), Val(1)
+                    smartRandomVoiceLine: s16'vCAL_ATKAby_05', 100, s16'', 0, s16'', 0, s16'', 0
+                endIf: 
+                else: 
+                    smartRandomVoiceLine: s16'vCAL_ATKAby_07', 100, s16'', 0, s16'', 0, s16'', 0
+                endElse: 
+            endElse: 
         endElse: 
-    endElse: 
-    endElse: 
     endIf: 
     sprite: s32'cal209_01', 3
     isObjectActive: (STACK0)
@@ -5445,14 +5458,14 @@ beginState: s32'NmlAtk6D'
         deactivateObjectByName: s32'cal_RenkinBall_ChargeEff'
     endIf: 
     else: 
-        Unknown310: 9, 4, 2, 47, 0, 1
-        createObject: s32'cal_RenkinBall', (PLAYER)
-        stackObject: (STACK0), (PREVIOUS)
-        deactivateObjectByName: s32'cal_RenkinBall_ChargeEff'
-    endIf: 
-    else: 
-        Unknown1793: 4, 25
-    endElse: 
+        objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg2), Val(1)
+            createObject: s32'cal_RenkinBall', (PLAYER)
+            stackObject: (STACK0), (PREVIOUS)
+            deactivateObjectByName: s32'cal_RenkinBall_ChargeEff'
+        endIf: 
+        else: 
+            Unknown1793: 4, 25
+        endElse: 
     endElse: 
     sprite: s32'cal209_02', 3
     sprite: s32'cal209_03', 3
@@ -5505,9 +5518,9 @@ beginState: s32'NmlAtkDash6A'
     sprite: s32'cal220_01', 3
     createObject: s32'cal_220_Eff', (PLAYER)
     sprite: s32'cal220_02', 2
-    sendSignalToAction: s32'cal_220_Eff', 25
+    sendSignalToAction: s32'cal_220_Eff', (SIGNAL2)
     sprite: s32'cal220_03', 3
-    sendSignalToAction: s32'cal_220_Eff', 26
+    sendSignalToAction: s32'cal_220_Eff', (SIGNAL3)
     hit: 
     attackVoiceLine: 1, -1
     cmnSfx: s32'SE_BTL_SwingWeaponLognM'
@@ -5567,7 +5580,7 @@ beginState: s32'NmlAtkDash6B'
     deactivateObjectByName: s32'cal_221_Eff'
     deactivateObjectByName: s32'cal_221_SpeedLine'
     createObject: s32'cal_221_WeaponEnd', (PLAYER)
-    sendSignalToAction: s32'cal_221_WeaponSpawn', (SIGNAL_A)
+    sendSignalToAction: s32'cal_221_WeaponSpawn', (SIGNAL0)
     sprite: s32'cal221_12', 2
     sprite: s32'cal221_13', 2
     sprite: s32'cal221_14', 2
@@ -5585,7 +5598,7 @@ beginState: s32'NmlAtkDash6C'
         hitAirPushbackX: -6000
         hitAirPushbackY: -30000
         hitGravity: 0
-        wallPushback: 0, -2500
+        wallPushback: Val(-2500)
         hitstunAmount: 41
         counterHitstunAmount: 43
         crouchHitstunAddition: 0
@@ -5602,12 +5615,12 @@ beginState: s32'NmlAtkDash6C'
         clearUpon: 128
         upon: 99
             clearUpon: 99
-            Unknown310: 9, 22, 2, 30, 0, 1
-            Unknown310: 11, 22, 2, 18, 0, 121000
-            storeValueFromObject: (ENEMY), Mem(PosY), (SELF), Val(121000)
-        endIf: 
-    endIf: 
-    endUpon: 
+            objectIfOperation: (IS_EQUAL), (ENEMY), Mem(IsAir), Val(1)
+                objectIfOperation: (IS_LESSER), (ENEMY), Mem(PosY), Val(121000)
+                    storeValueFromObject: (ENEMY), Mem(PosY), (SELF), Val(121000)
+                endIf: 
+            endIf: 
+        endUpon: 
     endUpon: 
     sprite: s32'cal222_00', 2
     sprite: s32'cal222_01', 2
@@ -5687,7 +5700,7 @@ beginState: s32'GuardCrash'
     hit: 
     sprite: s32'cal350_08', 2
     sprite: s32'cal350_09', 4
-    sendSignalToAction: s32'cal_350_Eff', (SIGNAL_A)
+    sendSignalToAction: s32'cal_350_Eff', (SIGNAL0)
     sprite: s32'cal350_10', 4
     sprite: s32'cal350_11', 4
     sprite: s32'cal350_12', 4
@@ -5786,7 +5799,7 @@ beginState: s32'NmlAtkAir5C'
     characterSfx: s32'cal_01'
     sprite: s32'cal252_02', 2
     sprite: s32'cal252_03', 2
-    operation1: 2, 0, 50
+    operation1: (RANDOM_PERCENTAGE_IS_LESS), Val(50)
     if: Mem(Tmp)
         voiceLine: s16'vCAL_ATK_05'
     endIf: 
@@ -5846,40 +5859,40 @@ beginState: s32'NmlAtkAir5D'
     ifNot: Mem(ActReg7)
         isObjectActive: (STACK0)
         if: Mem(Tmp)
-            Unknown310: 9, 4, 2, 47, 0, 1
-            smartRandomVoiceLine: s16'vCAL_ATKAby_00', 100, s16'', 0, s16'', 0, s16'', 0
+            objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg2), Val(1)
+                smartRandomVoiceLine: s16'vCAL_ATKAby_00', 100, s16'', 0, s16'', 0, s16'', 0
+            endIf: 
+            else: 
+                objectIfOperation: (IS_LESSER_OR_EQUAL), (STACK0), Mem(ActReg0), Val(2)
+                    smartRandomVoiceLine: s16'vCAL_ATKAby_00', 100, s16'', 0, s16'', 0, s16'', 0
+                endIf: 
+                else: 
+                    smartRandomVoiceLine: s16'vCAL_ATKAby_02', 100, s16'', 0, s16'', 0, s16'', 0
+                endElse: 
+            endElse: 
         endIf: 
         else: 
-            Unknown310: 13, 4, 2, 45, 0, 2
             smartRandomVoiceLine: s16'vCAL_ATKAby_00', 100, s16'', 0, s16'', 0, s16'', 0
-        endIf: 
-        else: 
-            smartRandomVoiceLine: s16'vCAL_ATKAby_02', 100, s16'', 0, s16'', 0, s16'', 0
         endElse: 
-    endElse: 
-    endIf: 
-    else: 
-        smartRandomVoiceLine: s16'vCAL_ATKAby_00', 100, s16'', 0, s16'', 0, s16'', 0
-    endElse: 
     endIf: 
     if: Mem(ActReg7)
         isObjectActive: (STACK0)
         if: Mem(Tmp)
-            Unknown310: 9, 4, 2, 47, 0, 1
-            smartRandomVoiceLine: s16'vCAL_ATKAby_01', 100, s16'', 0, s16'', 0, s16'', 0
+            objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg2), Val(1)
+                smartRandomVoiceLine: s16'vCAL_ATKAby_01', 100, s16'', 0, s16'', 0, s16'', 0
+            endIf: 
+            else: 
+                objectIfOperation: (IS_LESSER_OR_EQUAL), (STACK0), Mem(ActReg0), Val(2)
+                    smartRandomVoiceLine: s16'vCAL_ATKAby_01', 100, s16'', 0, s16'', 0, s16'', 0
+                endIf: 
+                else: 
+                    smartRandomVoiceLine: s16'vCAL_ATKAby_03', 100, s16'', 0, s16'', 0, s16'', 0
+                endElse: 
+            endElse: 
         endIf: 
         else: 
-            Unknown310: 13, 4, 2, 45, 0, 2
             smartRandomVoiceLine: s16'vCAL_ATKAby_01', 100, s16'', 0, s16'', 0, s16'', 0
-        endIf: 
-        else: 
-            smartRandomVoiceLine: s16'vCAL_ATKAby_03', 100, s16'', 0, s16'', 0, s16'', 0
         endElse: 
-    endElse: 
-    endIf: 
-    else: 
-        smartRandomVoiceLine: s16'vCAL_ATKAby_01', 100, s16'', 0, s16'', 0, s16'', 0
-    endElse: 
     endIf: 
     sprite: s32'cal253_03', 1
     createObject: s32'cal_RenkinBall_AtkEff', (PLAYER)
@@ -5895,57 +5908,57 @@ beginState: s32'NmlAtkAir5D'
         stackObject: (STACK0), (PREVIOUS)
     endIf: 
     else: 
-        Unknown310: 9, 4, 2, 47, 0, 1
-        createObject: s32'cal_RenkinBall', (PLAYER)
-        stackObject: (STACK0), (PREVIOUS)
-    endIf: 
-    else: 
-        createObject: s32'cal_RenkinBall_Warp', (PLAYER)
-        moveObjectToOtherObject: (PREVIOUS), (STACK0)
-        Unknown1793: 4, 27
-        Unknown1793: 4, 23
-    endElse: 
+        objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg2), Val(1)
+            createObject: s32'cal_RenkinBall', (PLAYER)
+            stackObject: (STACK0), (PREVIOUS)
+        endIf: 
+        else: 
+            createObject: s32'cal_RenkinBall_Warp', (PLAYER)
+            moveObjectToOtherObject: (PREVIOUS), (STACK0)
+            Unknown1793: 4, 27
+            Unknown1793: 4, 23
+        endElse: 
     endElse: 
     upon: (BEFORE_EXIT)
         resetDefaultMeshSet: 
         isObjectActive: (STACK0)
         if: Mem(Tmp)
-            Unknown310: 9, 4, 2, 47, 0, 0
-            Unknown310: 9, 4, 2, 46, 0, 0
-            Unknown1793: 4, 24
+            objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg2), Val(0)
+                objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg1), Val(0)
+                    Unknown1793: 4, 24
+                endIf: 
+            endIf: 
         endIf: 
-    endIf: 
-    endIf: 
     endUpon: 
     sprite: s32'cal253_05ex', 2
     sprite: s32'cal253_06', 3
     physicsYImpulse: -1500
     velocityYPercentEachFrame: 102
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOperation: (IS_GREATER_OR_EQUAL), Mem(OnIdlingTime), Val(4)
             checkInput: (INPUT_HOLD_U)
             ifNot: Mem(Tmp)
-                clearUpon: (FRAME_STEP)
+                clearUpon: (IDLING)
                 gotoLabelRequests: s32'End'
             endIf: 
         endIf: 
         modifyVar: (ADD), Mem(ActReg0), Val(1)
         ifOperation: (IS_GREATER_OR_EQUAL), Mem(ActReg0), Val(20)
             storeValue: Mem(ActReg0), Val(0)
-            Unknown310: 9, 4, 2, 45, 0, 3
-            ifNot: Mem(ActReg7)
-                smartRandomVoiceLine: s16'vCAL_ATKAby_02', 100, s16'', 0, s16'', 0, s16'', 0
+            objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg0), Val(3)
+                ifNot: Mem(ActReg7)
+                    smartRandomVoiceLine: s16'vCAL_ATKAby_02', 100, s16'', 0, s16'', 0, s16'', 0
+                endIf: 
+                if: Mem(ActReg7)
+                    smartRandomVoiceLine: s16'vCAL_ATKAby_03', 100, s16'', 0, s16'', 0, s16'', 0
+                endIf: 
             endIf: 
-            if: Mem(ActReg7)
-                smartRandomVoiceLine: s16'vCAL_ATKAby_03', 100, s16'', 0, s16'', 0, s16'', 0
-            endIf: 
+            Unknown1793: 4, 23
         endIf: 
-        Unknown1793: 4, 23
-    endIf: 
-    ifOperation: (IS_LESSER_OR_EQUAL), Mem(PosY), Val(50000)
-        clearUpon: (FRAME_STEP)
-        gotoLabelRequests: s32'End'
-    endIf: 
+        ifOperation: (IS_LESSER_OR_EQUAL), Mem(PosY), Val(50000)
+            clearUpon: (IDLING)
+            gotoLabelRequests: s32'End'
+        endIf: 
     endUpon: 
     beginLabel: s32'Loop'
     sprite: s32'cal253_04', 3
@@ -5957,7 +5970,7 @@ beginState: s32'NmlAtkAir5D'
     gotoLabel: s32'Loop'
     beginLabel: s32'End'
     sprite: s32'cal253_05', 3
-    clearUpon: (FRAME_STEP)
+    clearUpon: (IDLING)
     addWhiffCancelOption: s32'NmlAtkAir6D'
     addWhiffCancelOption: s32'NmlAtkAir2D'
     enableWhiffCancel: 1
@@ -6010,30 +6023,30 @@ beginState: s32'NmlAtkAir6D'
         deactivateObjectByName: s32'cal_RenkinBall_ChargeEff_Air'
     endIf: 
     else: 
-        Unknown310: 9, 4, 2, 47, 0, 1
-        createObject: s32'cal_RenkinBall', (PLAYER)
-        stackObject: (STACK0), (PREVIOUS)
-        deactivateObjectByName: s32'cal_RenkinBall_ChargeEff_Air'
-    endIf: 
-    else: 
-        Unknown1793: 4, 26
-    endElse: 
+        objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg2), Val(1)
+            createObject: s32'cal_RenkinBall', (PLAYER)
+            stackObject: (STACK0), (PREVIOUS)
+            deactivateObjectByName: s32'cal_RenkinBall_ChargeEff_Air'
+        endIf: 
+        else: 
+            Unknown1793: 4, 26
+        endElse: 
     endElse: 
     ifNot: Mem(ActReg7)
-        Unknown310: 13, 4, 2, 45, 0, 3
-        smartRandomVoiceLine: s16'vCAL_ATKAby_04', 100, s16'', 0, s16'', 0, s16'', 0
-    endIf: 
-    else: 
-        smartRandomVoiceLine: s16'vCAL_ATKAby_06', 100, s16'', 0, s16'', 0, s16'', 0
-    endElse: 
+        objectIfOperation: (IS_LESSER_OR_EQUAL), (STACK0), Mem(ActReg0), Val(3)
+            smartRandomVoiceLine: s16'vCAL_ATKAby_04', 100, s16'', 0, s16'', 0, s16'', 0
+        endIf: 
+        else: 
+            smartRandomVoiceLine: s16'vCAL_ATKAby_06', 100, s16'', 0, s16'', 0, s16'', 0
+        endElse: 
     endIf: 
     if: Mem(ActReg7)
-        Unknown310: 13, 4, 2, 45, 0, 3
-        smartRandomVoiceLine: s16'vCAL_ATKAby_05', 100, s16'', 0, s16'', 0, s16'', 0
-    endIf: 
-    else: 
-        smartRandomVoiceLine: s16'vCAL_ATKAby_07', 100, s16'', 0, s16'', 0, s16'', 0
-    endElse: 
+        objectIfOperation: (IS_LESSER_OR_EQUAL), (STACK0), Mem(ActReg0), Val(3)
+            smartRandomVoiceLine: s16'vCAL_ATKAby_05', 100, s16'', 0, s16'', 0, s16'', 0
+        endIf: 
+        else: 
+            smartRandomVoiceLine: s16'vCAL_ATKAby_07', 100, s16'', 0, s16'', 0, s16'', 0
+        endElse: 
     endIf: 
     sprite: s32'cal253_02', 3
     sprite: s32'cal253_03', 3
@@ -6071,20 +6084,20 @@ beginState: s32'NmlAtkAir6D'
     velocityYPercentEachFrame: 102
     Unknown1793: 4, 26
     ifNot: Mem(ActReg7)
-        Unknown310: 13, 4, 2, 45, 0, 3
-        smartRandomVoiceLine: s16'vCAL_ATKAby_04', 100, s16'', 0, s16'', 0, s16'', 0
-    endIf: 
-    else: 
-        smartRandomVoiceLine: s16'vCAL_ATKAby_06', 100, s16'', 0, s16'', 0, s16'', 0
-    endElse: 
+        objectIfOperation: (IS_LESSER_OR_EQUAL), (STACK0), Mem(ActReg0), Val(3)
+            smartRandomVoiceLine: s16'vCAL_ATKAby_04', 100, s16'', 0, s16'', 0, s16'', 0
+        endIf: 
+        else: 
+            smartRandomVoiceLine: s16'vCAL_ATKAby_06', 100, s16'', 0, s16'', 0, s16'', 0
+        endElse: 
     endIf: 
     if: Mem(ActReg7)
-        Unknown310: 13, 4, 2, 45, 0, 3
-        smartRandomVoiceLine: s16'vCAL_ATKAby_05', 100, s16'', 0, s16'', 0, s16'', 0
-    endIf: 
-    else: 
-        smartRandomVoiceLine: s16'vCAL_ATKAby_07', 100, s16'', 0, s16'', 0, s16'', 0
-    endElse: 
+        objectIfOperation: (IS_LESSER_OR_EQUAL), (STACK0), Mem(ActReg0), Val(3)
+            smartRandomVoiceLine: s16'vCAL_ATKAby_05', 100, s16'', 0, s16'', 0, s16'', 0
+        endIf: 
+        else: 
+            smartRandomVoiceLine: s16'vCAL_ATKAby_07', 100, s16'', 0, s16'', 0, s16'', 0
+        endElse: 
     endIf: 
     sprite: s32'cal253_05', 3
     sprite: s32'cal253_06', 3
@@ -6122,30 +6135,30 @@ beginState: s32'NmlAtkAir2D'
         deactivateObjectByName: s32'cal_RenkinBall_ChargeEff_Air'
     endIf: 
     else: 
-        Unknown310: 9, 4, 2, 47, 0, 1
-        createObject: s32'cal_RenkinBall', (PLAYER)
-        stackObject: (STACK0), (PREVIOUS)
-        deactivateObjectByName: s32'cal_RenkinBall_ChargeEff_Air'
-    endIf: 
-    else: 
-        Unknown1793: 4, 26
-    endElse: 
+        objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg2), Val(1)
+            createObject: s32'cal_RenkinBall', (PLAYER)
+            stackObject: (STACK0), (PREVIOUS)
+            deactivateObjectByName: s32'cal_RenkinBall_ChargeEff_Air'
+        endIf: 
+        else: 
+            Unknown1793: 4, 26
+        endElse: 
     endElse: 
     ifNot: Mem(ActReg7)
-        Unknown310: 13, 4, 2, 45, 0, 3
-        smartRandomVoiceLine: s16'vCAL_ATKAby_04', 100, s16'', 0, s16'', 0, s16'', 0
-    endIf: 
-    else: 
-        smartRandomVoiceLine: s16'vCAL_ATKAby_06', 100, s16'', 0, s16'', 0, s16'', 0
-    endElse: 
+        objectIfOperation: (IS_LESSER_OR_EQUAL), (STACK0), Mem(ActReg0), Val(3)
+            smartRandomVoiceLine: s16'vCAL_ATKAby_04', 100, s16'', 0, s16'', 0, s16'', 0
+        endIf: 
+        else: 
+            smartRandomVoiceLine: s16'vCAL_ATKAby_06', 100, s16'', 0, s16'', 0, s16'', 0
+        endElse: 
     endIf: 
     if: Mem(ActReg7)
-        Unknown310: 13, 4, 2, 45, 0, 3
-        smartRandomVoiceLine: s16'vCAL_ATKAby_05', 100, s16'', 0, s16'', 0, s16'', 0
-    endIf: 
-    else: 
-        smartRandomVoiceLine: s16'vCAL_ATKAby_07', 100, s16'', 0, s16'', 0, s16'', 0
-    endElse: 
+        objectIfOperation: (IS_LESSER_OR_EQUAL), (STACK0), Mem(ActReg0), Val(3)
+            smartRandomVoiceLine: s16'vCAL_ATKAby_05', 100, s16'', 0, s16'', 0, s16'', 0
+        endIf: 
+        else: 
+            smartRandomVoiceLine: s16'vCAL_ATKAby_07', 100, s16'', 0, s16'', 0, s16'', 0
+        endElse: 
     endIf: 
     sprite: s32'cal253_02', 3
     sprite: s32'cal253_03', 3
@@ -6183,20 +6196,20 @@ beginState: s32'NmlAtkAir2D'
     velocityYPercentEachFrame: 102
     Unknown1793: 4, 26
     ifNot: Mem(ActReg7)
-        Unknown310: 13, 4, 2, 45, 0, 3
-        smartRandomVoiceLine: s16'vCAL_ATKAby_04', 100, s16'', 0, s16'', 0, s16'', 0
-    endIf: 
-    else: 
-        smartRandomVoiceLine: s16'vCAL_ATKAby_06', 100, s16'', 0, s16'', 0, s16'', 0
-    endElse: 
+        objectIfOperation: (IS_LESSER_OR_EQUAL), (STACK0), Mem(ActReg0), Val(3)
+            smartRandomVoiceLine: s16'vCAL_ATKAby_04', 100, s16'', 0, s16'', 0, s16'', 0
+        endIf: 
+        else: 
+            smartRandomVoiceLine: s16'vCAL_ATKAby_06', 100, s16'', 0, s16'', 0, s16'', 0
+        endElse: 
     endIf: 
     if: Mem(ActReg7)
-        Unknown310: 13, 4, 2, 45, 0, 3
-        smartRandomVoiceLine: s16'vCAL_ATKAby_05', 100, s16'', 0, s16'', 0, s16'', 0
-    endIf: 
-    else: 
-        smartRandomVoiceLine: s16'vCAL_ATKAby_07', 100, s16'', 0, s16'', 0, s16'', 0
-    endElse: 
+        objectIfOperation: (IS_LESSER_OR_EQUAL), (STACK0), Mem(ActReg0), Val(3)
+            smartRandomVoiceLine: s16'vCAL_ATKAby_05', 100, s16'', 0, s16'', 0, s16'', 0
+        endIf: 
+        else: 
+            smartRandomVoiceLine: s16'vCAL_ATKAby_07', 100, s16'', 0, s16'', 0, s16'', 0
+        endElse: 
     endIf: 
     sprite: s32'cal253_05', 3
     sprite: s32'cal253_06', 3
@@ -6422,7 +6435,6 @@ beginState: s32'NmlAtkAirThrow'
     cmnSfx: s32'SE_BTL_SwingBlowM'
     sprite: s32'cal302_02', 5
     hit: 
-    landingRecovery: 5, 1
     sprite: s32'cal302_03', 3
     attackEndDelay: 
     sprite: s32'cal302_04', 3
@@ -6473,6 +6485,7 @@ beginState: s32'AirThrowExe'
     callSubroutine: s32'Face_Change'
     sprite: s32'cal303_02', 3
     Unknown1675: 
+    landingRecovery: 5, 1
     backThrowDirection: 
     Unknown538: 24
     exPointFReset: (PLAYER), 140000, 0
@@ -6520,7 +6533,7 @@ beginState: s32'Trap_A'
     endUpon: 
     sprite: s32'cal404_00', 2
     sprite: s32'cal404_01', 3
-    findState: s32'cal_Trap_Land_nee', 5, 0, 0
+    findState: s32'cal_Trap_Land_nee', (STACK1), Val(0)
     if: Mem(Tmp)
         Unknown1793: 5, 23
     endIf: 
@@ -6547,7 +6560,7 @@ beginState: s32'Trap_A'
     sprite: s32'cal404_06', 3
     sprite: s32'cal404_07', 1
     sprite: s32'cal404_07', 2
-    sendSignalToAction: s32'cal_404_Flash_1P', (SIGNAL_A)
+    sendSignalToAction: s32'cal_404_Flash_1P', (SIGNAL0)
     sprite: s32'cal404_08', 3
     sprite: s32'cal404_09', 3
     sprite: s32'cal404_10', 3
@@ -6563,7 +6576,7 @@ beginState: s32'Trap_B'
     endUpon: 
     sprite: s32'cal404_00', 2
     sprite: s32'cal404_01', 3
-    findState: s32'cal_Trap_Land_nee', 5, 0, 0
+    findState: s32'cal_Trap_Land_nee', (STACK1), Val(0)
     if: Mem(Tmp)
         Unknown1793: 5, 23
     endIf: 
@@ -6590,7 +6603,7 @@ beginState: s32'Trap_B'
     sprite: s32'cal404_06', 3
     sprite: s32'cal404_07', 1
     sprite: s32'cal404_07', 2
-    sendSignalToAction: s32'cal_404_Flash_1P', (SIGNAL_A)
+    sendSignalToAction: s32'cal_404_Flash_1P', (SIGNAL0)
     sprite: s32'cal404_08', 3
     sprite: s32'cal404_09', 3
     sprite: s32'cal404_10', 3
@@ -6606,7 +6619,7 @@ beginState: s32'Trap_C'
     endUpon: 
     sprite: s32'cal404_00', 2
     sprite: s32'cal404_01', 3
-    sendSignalToAction: s32'cal_Trap_Land_nee', (SIGNAL_A)
+    sendSignalToAction: s32'cal_Trap_Land_nee', (SIGNAL0)
     sprite: s32'cal404_02', 3
     sprite: s32'cal404_03', 2
     sprite: s32'cal404_04', 2
@@ -6632,7 +6645,7 @@ beginState: s32'Trap_C'
     sprite: s32'cal404_06', 3
     sprite: s32'cal404_07', 1
     sprite: s32'cal404_07', 2
-    sendSignalToAction: s32'cal_404_Flash_1P', (SIGNAL_A)
+    sendSignalToAction: s32'cal_404_Flash_1P', (SIGNAL0)
     sprite: s32'cal404_08', 3
     callSubroutine: s32'cmnExSkill_ColorEnd_S'
     sprite: s32'cal404_09', 3
@@ -6649,8 +6662,8 @@ beginState: s32'Trap_D'
     endUpon: 
     sprite: s32'cal404_00', 2
     sprite: s32'cal404_01', 3
-    sendSignalToAction: s32'cal_Trap_Land_nee', (SIGNAL_A)
-    sendSignalToAction: s32'cal_Trap_Air_spi', (SIGNAL_A)
+    sendSignalToAction: s32'cal_Trap_Land_nee', (SIGNAL0)
+    sendSignalToAction: s32'cal_Trap_Air_spi', (SIGNAL0)
     Unknown1793: 8, 24
     sprite: s32'cal404_02', 3
     sprite: s32'cal404_03', 2
@@ -6680,7 +6693,7 @@ beginState: s32'Trap_D'
     sprite: s32'cal404_06', 3
     sprite: s32'cal404_07', 1
     sprite: s32'cal404_07', 2
-    sendSignalToAction: s32'cal_404_Flash_1P', (SIGNAL_A)
+    sendSignalToAction: s32'cal_404_Flash_1P', (SIGNAL0)
     sprite: s32'cal404_05', 2
     sprite: s32'cal404_08', 3
     callSubroutine: s32'cmnExSkill_ColorEnd_S'
@@ -6700,7 +6713,7 @@ beginState: s32'Trap_Air_A'
     haltMomentum: 1
     landingRecovery: 3, 1
     sprite: s32'cal405_01', 3
-    findState: s32'cal_Trap_Air_spi', 6, 0, 0
+    findState: s32'cal_Trap_Air_spi', (STACK2), Val(0)
     if: Mem(Tmp)
         Unknown1793: 6, 23
     endIf: 
@@ -6729,7 +6742,7 @@ beginState: s32'Trap_Air_A'
     resetGravity: 
     sprite: s32'cal405_07', 1
     sprite: s32'cal405_07', 2
-    sendSignalToAction: s32'cal_404_Flash_1P', (SIGNAL_A)
+    sendSignalToAction: s32'cal_404_Flash_1P', (SIGNAL0)
     sprite: s32'cal405_08', 3
     sprite: s32'cal405_09', 3
     sprite: s32'cal405_10', 3
@@ -6754,7 +6767,7 @@ beginState: s32'Trap_Air_B'
     haltMomentum: 1
     landingRecovery: 3, 1
     sprite: s32'cal405_01', 3
-    findState: s32'cal_Trap_Air_spi', 6, 0, 0
+    findState: s32'cal_Trap_Air_spi', (STACK2), Val(0)
     if: Mem(Tmp)
         Unknown1793: 6, 23
     endIf: 
@@ -6783,7 +6796,7 @@ beginState: s32'Trap_Air_B'
     resetGravity: 
     sprite: s32'cal405_07', 1
     sprite: s32'cal405_07', 2
-    sendSignalToAction: s32'cal_404_Flash_1P', (SIGNAL_A)
+    sendSignalToAction: s32'cal_404_Flash_1P', (SIGNAL0)
     sprite: s32'cal405_08', 3
     sprite: s32'cal405_09', 3
     sprite: s32'cal405_10', 3
@@ -6808,7 +6821,7 @@ beginState: s32'Trap_Air_C'
     haltMomentum: 1
     landingRecovery: 3, 1
     sprite: s32'cal405_01', 3
-    sendSignalToAction: s32'cal_Trap_Air_spi', (SIGNAL_A)
+    sendSignalToAction: s32'cal_Trap_Air_spi', (SIGNAL0)
     storeValue: Mem(PlayerVal1), Val(1)
     sprite: s32'cal405_02', 3
     sprite: s32'cal405_03', 2
@@ -6836,7 +6849,7 @@ beginState: s32'Trap_Air_C'
     resetGravity: 
     sprite: s32'cal405_07', 1
     sprite: s32'cal405_07', 2
-    sendSignalToAction: s32'cal_404_Flash_1P', (SIGNAL_A)
+    sendSignalToAction: s32'cal_404_Flash_1P', (SIGNAL0)
     sprite: s32'cal405_08', 3
     callSubroutine: s32'cmnExSkill_ColorEnd_S'
     sprite: s32'cal405_09', 3
@@ -6863,9 +6876,10 @@ beginState: s32'Trap_Air_D'
     sprite: s32'cal405_00', 2
     haltMomentum: 1
     landingRecovery: 6, 1
+    gotoLabelUpon: (TOUCH_GROUND), s32'Landing'
     sprite: s32'cal405_01', 3
-    sendSignalToAction: s32'cal_Trap_Land_nee', (SIGNAL_A)
-    sendSignalToAction: s32'cal_Trap_Air_spi', (SIGNAL_A)
+    sendSignalToAction: s32'cal_Trap_Land_nee', (SIGNAL0)
+    sendSignalToAction: s32'cal_Trap_Air_spi', (SIGNAL0)
     Unknown1793: 8, 24
     storeValue: Mem(PlayerVal1), Val(1)
     sprite: s32'cal405_02', 3
@@ -6896,7 +6910,7 @@ beginState: s32'Trap_Air_D'
     sprite: s32'cal405_06', 3
     sprite: s32'cal405_07', 1
     sprite: s32'cal405_07', 2
-    sendSignalToAction: s32'cal_404_Flash_1P', (SIGNAL_A)
+    sendSignalToAction: s32'cal_404_Flash_1P', (SIGNAL0)
     sprite: s32'cal405_05', 3
     sprite: s32'cal405_06', 3
     sprite: s32'cal405_08', 3
@@ -6914,6 +6928,15 @@ beginState: s32'Trap_Air_D'
     sprite: s32'cal024_03', 3
     endSprite: 
     gotoLabel: s32'downloop'
+    beginLabel: s32'Landing'
+    sprite: s32'cal010_00', 3
+    sprite: s32'cal010_01', 2
+    sprite: s32'cal010_19', 1
+    sprite: s32'cal010_19', 3
+    callSubroutine: s32'cmnNandemoCancel'
+    sprite: s32'cal010_20', 4
+    sprite: s32'cal010_21', 4
+    sprite: s32'cal010_22', 4
 endState: 
 
 beginState: s32'AntiAir_A'
@@ -6934,30 +6957,30 @@ beginState: s32'AntiAir_A'
     sprite: s32'cal400_05', 3
     isObjectActive: (STACK0)
     if: Mem(Tmp)
-        Unknown310: 15, 4, 2, 47, 0, 1
-        createObject: s32'cal_RenkinBall_Warp', (PLAYER)
-        moveObjectToOtherObject: (PREVIOUS), (STACK0)
-        Unknown1793: 4, 27
-        createObject: s32'cal_RenkinBall_Warp', (PLAYER)
-        moveObjectToOtherObject: (PREVIOUS), (STACK0)
-        createObject: s32'ShotSousaiObject', (PLAYER)
-        storeValue: Mem(ActReg0), Val(1)
-        upon: (BEFORE_EXIT)
-            isObjectActive: (STACK0)
-            if: Mem(Tmp)
-                Unknown310: 9, 4, 2, 47, 0, 0
-                Unknown310: 9, 4, 2, 46, 0, 0
-                Unknown1793: 4, 24
-            endIf: 
+        objectIfOperation: (IS_NOT_EQUAL), (STACK0), Mem(ActReg2), Val(1)
+            createObject: s32'cal_RenkinBall_Warp', (PLAYER)
+            moveObjectToOtherObject: (PREVIOUS), (STACK0)
+            Unknown1793: 4, 27
+            createObject: s32'cal_RenkinBall_Warp', (PLAYER)
+            moveObjectToOtherObject: (PREVIOUS), (STACK0)
+            createObject: s32'ShotSousaiObject', (PLAYER)
+            storeValue: Mem(ActReg0), Val(1)
+            upon: (BEFORE_EXIT)
+                isObjectActive: (STACK0)
+                if: Mem(Tmp)
+                    objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg2), Val(0)
+                        objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg1), Val(0)
+                            Unknown1793: 4, 24
+                        endIf: 
+                    endIf: 
+                endIf: 
+            endUpon: 
         endIf: 
     endIf: 
-    endUpon: 
-    endIf: 
-    endIf: 
     sprite: s32'cal400_06', 3
-    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL_A)
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL0)
     sprite: s32'cal400_07', 2
-    sendSignalToAction: s32'cal_400_Eff_nee', 24
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL1)
     sprite: s32'cal400_07', 1
     attackEndDelay: 
     sprite: s32'cal400_08', 3
@@ -6965,22 +6988,22 @@ beginState: s32'AntiAir_A'
     sprite: s32'cal400_10', 4
     sprite: s32'cal400_11', 4
     sprite: s32'cal400_12', 3
-    sendSignalToAction: s32'cal_400_Eff_nee', 30
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL7)
     sprite: s32'cal400_13', 2
-    sendSignalToAction: s32'cal_400_Eff_nee', 31
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL8)
     sprite: s32'cal400_14', 2
-    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL_B)
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL9)
     sprite: s32'cal400_15', 2
     if: Mem(ActReg0)
         deactivateObjectByName: s32'ShotSousaiObject'
         isObjectActive: (STACK0)
         if: Mem(Tmp)
-            Unknown310: 9, 4, 2, 47, 0, 0
-            Unknown310: 9, 4, 2, 46, 0, 0
-            Unknown1793: 4, 24
+            objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg2), Val(0)
+                objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg1), Val(0)
+                    Unknown1793: 4, 24
+                endIf: 
+            endIf: 
         endIf: 
-    endIf: 
-    endIf: 
     endIf: 
     sprite: s32'cal400_16', 2
     sprite: s32'cal400_17', 2
@@ -7005,30 +7028,30 @@ beginState: s32'AntiAir_B'
     sprite: s32'cal400_05', 3
     isObjectActive: (STACK0)
     if: Mem(Tmp)
-        Unknown310: 15, 4, 2, 47, 0, 1
-        createObject: s32'cal_RenkinBall_Warp', (PLAYER)
-        moveObjectToOtherObject: (PREVIOUS), (STACK0)
-        Unknown1793: 4, 27
-        createObject: s32'cal_RenkinBall_Warp', (PLAYER)
-        moveObjectToOtherObject: (PREVIOUS), (STACK0)
-        createObject: s32'ShotSousaiObject', (PLAYER)
-        storeValue: Mem(ActReg0), Val(1)
-        upon: (BEFORE_EXIT)
-            isObjectActive: (STACK0)
-            if: Mem(Tmp)
-                Unknown310: 9, 4, 2, 47, 0, 0
-                Unknown310: 9, 4, 2, 46, 0, 0
-                Unknown1793: 4, 24
-            endIf: 
+        objectIfOperation: (IS_NOT_EQUAL), (STACK0), Mem(ActReg2), Val(1)
+            createObject: s32'cal_RenkinBall_Warp', (PLAYER)
+            moveObjectToOtherObject: (PREVIOUS), (STACK0)
+            Unknown1793: 4, 27
+            createObject: s32'cal_RenkinBall_Warp', (PLAYER)
+            moveObjectToOtherObject: (PREVIOUS), (STACK0)
+            createObject: s32'ShotSousaiObject', (PLAYER)
+            storeValue: Mem(ActReg0), Val(1)
+            upon: (BEFORE_EXIT)
+                isObjectActive: (STACK0)
+                if: Mem(Tmp)
+                    objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg2), Val(0)
+                        objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg1), Val(0)
+                            Unknown1793: 4, 24
+                        endIf: 
+                    endIf: 
+                endIf: 
+            endUpon: 
         endIf: 
     endIf: 
-    endUpon: 
-    endIf: 
-    endIf: 
     sprite: s32'cal400_06', 3
-    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL_A)
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL0)
     sprite: s32'cal400_07', 2
-    sendSignalToAction: s32'cal_400_Eff_nee', 24
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL1)
     sprite: s32'cal400_07', 1
     attackEndDelay: 
     sprite: s32'cal400_08', 3
@@ -7036,22 +7059,22 @@ beginState: s32'AntiAir_B'
     sprite: s32'cal400_10', 3
     sprite: s32'cal400_11', 3
     sprite: s32'cal400_12', 2
-    sendSignalToAction: s32'cal_400_Eff_nee', 30
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL7)
     sprite: s32'cal400_13', 2
-    sendSignalToAction: s32'cal_400_Eff_nee', 31
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL8)
     sprite: s32'cal400_14', 2
-    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL_B)
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL9)
     sprite: s32'cal400_15', 2
     if: Mem(ActReg0)
         deactivateObjectByName: s32'ShotSousaiObject'
         isObjectActive: (STACK0)
         if: Mem(Tmp)
-            Unknown310: 9, 4, 2, 47, 0, 0
-            Unknown310: 9, 4, 2, 46, 0, 0
-            Unknown1793: 4, 24
+            objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg2), Val(0)
+                objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg1), Val(0)
+                    Unknown1793: 4, 24
+                endIf: 
+            endIf: 
         endIf: 
-    endIf: 
-    endIf: 
     endIf: 
     sprite: s32'cal400_16', 2
     sprite: s32'cal400_17', 2
@@ -7075,30 +7098,30 @@ beginState: s32'AntiAir_C'
     sprite: s32'cal400_05', 3
     isObjectActive: (STACK0)
     if: Mem(Tmp)
-        Unknown310: 15, 4, 2, 47, 0, 1
-        createObject: s32'cal_RenkinBall_Warp', (PLAYER)
-        moveObjectToOtherObject: (PREVIOUS), (STACK0)
-        Unknown1793: 4, 27
-        createObject: s32'cal_RenkinBall_Warp', (PLAYER)
-        moveObjectToOtherObject: (PREVIOUS), (STACK0)
-        createObject: s32'ShotSousaiObject', (PLAYER)
-        storeValue: Mem(ActReg0), Val(1)
-        upon: (BEFORE_EXIT)
-            isObjectActive: (STACK0)
-            if: Mem(Tmp)
-                Unknown310: 9, 4, 2, 47, 0, 0
-                Unknown310: 9, 4, 2, 46, 0, 0
-                Unknown1793: 4, 24
-            endIf: 
+        objectIfOperation: (IS_NOT_EQUAL), (STACK0), Mem(ActReg2), Val(1)
+            createObject: s32'cal_RenkinBall_Warp', (PLAYER)
+            moveObjectToOtherObject: (PREVIOUS), (STACK0)
+            Unknown1793: 4, 27
+            createObject: s32'cal_RenkinBall_Warp', (PLAYER)
+            moveObjectToOtherObject: (PREVIOUS), (STACK0)
+            createObject: s32'ShotSousaiObject', (PLAYER)
+            storeValue: Mem(ActReg0), Val(1)
+            upon: (BEFORE_EXIT)
+                isObjectActive: (STACK0)
+                if: Mem(Tmp)
+                    objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg2), Val(0)
+                        objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg1), Val(0)
+                            Unknown1793: 4, 24
+                        endIf: 
+                    endIf: 
+                endIf: 
+            endUpon: 
         endIf: 
     endIf: 
-    endUpon: 
-    endIf: 
-    endIf: 
     sprite: s32'cal400_06', 3
-    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL_A)
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL0)
     sprite: s32'cal400_07', 2
-    sendSignalToAction: s32'cal_400_Eff_nee', 24
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL1)
     sprite: s32'cal400_07', 1
     attackEndDelay: 
     sprite: s32'cal400_08', 3
@@ -7107,22 +7130,22 @@ beginState: s32'AntiAir_C'
     sprite: s32'cal400_11', 4
     callSubroutine: s32'cmnExSkill_ColorEnd_L'
     sprite: s32'cal400_12', 3
-    sendSignalToAction: s32'cal_400_Eff_nee', 30
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL7)
     sprite: s32'cal400_13', 2
-    sendSignalToAction: s32'cal_400_Eff_nee', 31
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL8)
     sprite: s32'cal400_14', 2
-    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL_B)
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL9)
     sprite: s32'cal400_15', 2
     if: Mem(ActReg0)
         deactivateObjectByName: s32'ShotSousaiObject'
         isObjectActive: (STACK0)
         if: Mem(Tmp)
-            Unknown310: 9, 4, 2, 47, 0, 0
-            Unknown310: 9, 4, 2, 46, 0, 0
-            Unknown1793: 4, 24
+            objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg2), Val(0)
+                objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg1), Val(0)
+                    Unknown1793: 4, 24
+                endIf: 
+            endIf: 
         endIf: 
-    endIf: 
-    endIf: 
     endIf: 
     sprite: s32'cal400_16', 2
     sprite: s32'cal400_17', 2
@@ -7132,8 +7155,8 @@ endState:
 beginState: s32'AntiAir_D'
     upon: (IMMEDIATE)
         callSubroutine: s32'cmnSpecialAttackD_Init'
-        upon: (SIGNAL_A)
-            clearUpon: (SIGNAL_A)
+        upon: (SIGNAL0)
+            clearUpon: (SIGNAL0)
             invulnForce: 1
             gotoLabelRequests: s32'Lock'
         endUpon: 
@@ -7149,9 +7172,9 @@ beginState: s32'AntiAir_D'
     smartRandomVoiceLine: s16'vCAL_ATKS_102', 100, s16'', 0, s16'', 0, s16'', 0
     sprite: s32'cal400_05', 5
     sprite: s32'cal400_06', 3
-    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL_A)
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL0)
     sprite: s32'cal400_07', 2
-    sendSignalToAction: s32'cal_400_Eff_nee', 24
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL1)
     sprite: s32'cal400_07', 1
     attackEndDelay: 
     sprite: s32'cal400_08', 3
@@ -7160,22 +7183,22 @@ beginState: s32'AntiAir_D'
     sprite: s32'cal400_11', 3
     callSubroutine: s32'cmnExSkill_ColorEnd_S'
     sprite: s32'cal400_12', 3
-    sendSignalToAction: s32'cal_400_Eff_nee', 30
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL7)
     sprite: s32'cal400_13', 2
-    sendSignalToAction: s32'cal_400_Eff_nee', 31
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL8)
     sprite: s32'cal400_14', 2
-    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL_B)
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL9)
     sprite: s32'cal400_15', 2
     if: Mem(ActReg0)
         deactivateObjectByName: s32'ShotSousaiObject'
         isObjectActive: (STACK0)
         if: Mem(Tmp)
-            Unknown310: 9, 4, 2, 47, 0, 0
-            Unknown310: 9, 4, 2, 46, 0, 0
-            Unknown1793: 4, 24
+            objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg2), Val(0)
+                objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg1), Val(0)
+                    Unknown1793: 4, 24
+                endIf: 
+            endIf: 
         endIf: 
-    endIf: 
-    endIf: 
     endIf: 
     sprite: s32'cal400_16', 2
     sprite: s32'cal400_17', 2
@@ -7184,22 +7207,22 @@ beginState: s32'AntiAir_D'
     beginLabel: s32'Lock'
     sprite: s32'cal400_12', 3
     faceOpponent: 
-    sendSignalToAction: s32'cal_400_Eff_nee', 30
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL7)
     sprite: s32'cal400_13', 2
-    sendSignalToAction: s32'cal_400_Eff_nee', 31
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL8)
     sprite: s32'cal400_14', 2
-    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL_B)
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL9)
     sprite: s32'cal400_15', 2
     if: Mem(ActReg0)
         deactivateObjectByName: s32'ShotSousaiObject'
         isObjectActive: (STACK0)
         if: Mem(Tmp)
-            Unknown310: 9, 4, 2, 47, 0, 0
-            Unknown310: 9, 4, 2, 46, 0, 0
-            Unknown1793: 4, 24
+            objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg2), Val(0)
+                objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg1), Val(0)
+                    Unknown1793: 4, 24
+                endIf: 
+            endIf: 
         endIf: 
-    endIf: 
-    endIf: 
     endIf: 
     sprite: s32'cal224_01', 3
     callSubroutine: s32'cmn_DelEXSkillEff'
@@ -7209,7 +7232,7 @@ beginState: s32'AntiAir_D'
     sprite: s32'cal224_03', 4
     sprite: s32'cal224_04', 6
     sprite: s32'cal224_05', 2
-    sendSignalToAction: s32'cal400_U_AddAtk', (SIGNAL_A)
+    sendSignalToAction: s32'cal400_U_AddAtk', (SIGNAL0)
     sprite: s32'cal224_06', 1
     createObject: s32'cal_400_EnshutuCamera', (PLAYER)
     grabOrRelease: 
@@ -7266,7 +7289,7 @@ beginState: s32'Assault_A'
     sprite: s32'cal403_08', 3
     sprite: s32'cal403_09', 1
     velocityXPercentEachFrame: 90
-    sendSignalToAction: s32'cal_403_Eff', (SIGNAL_A)
+    sendSignalToAction: s32'cal_403_Eff', (SIGNAL0)
     sprite: s32'cal403_10', 2147483647
     attackEndDelay: 
     beginLabel: s32'landing'
@@ -7290,7 +7313,7 @@ beginState: s32'Assault_B'
         groundHitEffect: (AIR_FACE_UP)
         airHitEffect: (AIR_FACE_UP)
         hitAirPushbackX: 20000
-        wallPushback: 0, 1900
+        wallPushback: Val(1900)
         untechAmount: 30
         comboLimitScaling: 2
         counterHitWallBounceCount: 1
@@ -7328,7 +7351,7 @@ beginState: s32'Assault_B'
     sprite: s32'cal403_06', 3
     sprite: s32'cal403_09', 1
     velocityXPercentEachFrame: 90
-    sendSignalToAction: s32'cal_403_Eff', (SIGNAL_A)
+    sendSignalToAction: s32'cal_403_Eff', (SIGNAL0)
     sprite: s32'cal403_10', 2147483647
     attackEndDelay: 
     beginLabel: s32'landing'
@@ -7389,7 +7412,7 @@ beginState: s32'Assault_C'
     sprite: s32'cal403_06', 3
     sprite: s32'cal403_09', 1
     velocityXPercentEachFrame: 90
-    sendSignalToAction: s32'cal_403_Eff', (SIGNAL_A)
+    sendSignalToAction: s32'cal_403_Eff', (SIGNAL0)
     sprite: s32'cal403_10', 2147483647
     attackEndDelay: 
     beginLabel: s32'landing'
@@ -7474,7 +7497,7 @@ beginState: s32'Assault_D'
     sprite: s32'cal403_09', 1
     hit: 
     velocityXPercentEachFrame: 90
-    sendSignalToAction: s32'cal_403_Eff', (SIGNAL_A)
+    sendSignalToAction: s32'cal_403_Eff', (SIGNAL0)
     ignorePushback: 1
     sprite: s32'cal403_10ex', 2147483647
     beginLabel: s32'LandingAtk'
@@ -7484,7 +7507,7 @@ beginState: s32'Assault_D'
     hitAirPushbackX: 30000
     hitAirPushbackY: 16000
     hitstop: 18
-    wallPushback: 0, 2800
+    wallPushback: Val(2800)
     guardEffectEconomy: 0
     beginLabel: s32'AtkEnd'
     sprite: s32'cal403_11ex', 3
@@ -7503,10 +7526,10 @@ endState:
 beginSubroutine: s32'Warp_CollapseEff'
     isObjectActive: (STACK0)
     if: Mem(Tmp)
-        Unknown310: 9, 4, 2, 47, 0, 0
-        createObject: s32'cal_RenkinBall_Warp', (PLAYER)
-        moveObjectToOtherObject: (PREVIOUS), (STACK0)
-    endIf: 
+        objectIfOperation: (IS_EQUAL), (STACK0), Mem(ActReg2), Val(0)
+            createObject: s32'cal_RenkinBall_Warp', (PLAYER)
+            moveObjectToOtherObject: (PREVIOUS), (STACK0)
+        endIf: 
     endIf: 
 endSubroutine: 
 
@@ -7622,7 +7645,7 @@ beginState: s32'Warp_C'
         airHitEffect: (AIR_LAUNCH)
         hitAirPushbackX: 3000
         hitAirPushbackY: 26000
-        wallPushback: 0, 0
+        wallPushback: Val(0)
         hitstop: 12
         enemyHitstopAddition: 5, 0, 4
         attackThroughArmor: 1
@@ -7657,15 +7680,15 @@ beginState: s32'Warp_C'
     haltMomentum: 1
     if: Mem(ActReg0)
         pushPositionY: 
-        Unknown310: 13, 22, 2, 21, 0, 85000
-        faceOpponent: 
-        setPositionX: 1515000
-    endIf: 
-    else: 
-        moveToPosType: 22, 100
-        addPositionX: 200000
-    endElse: 
-    popPositionY: 
+        objectIfOperation: (IS_LESSER_OR_EQUAL), (ENEMY), Mem(BackWallDistance), Val(85000)
+            faceOpponent: 
+            setPositionX: 1515000
+        endIf: 
+        else: 
+            moveToPosType: 22, 100
+            addPositionX: 200000
+        endElse: 
+        popPositionY: 
     endIf: 
     else: 
         ifOperation: (IS_LESSER_OR_EQUAL), Mem(EnemyFrontDistance), Val(200000)
@@ -7708,7 +7731,7 @@ beginState: s32'Warp_D'
         hitAirPushbackY: -180000
         groundBounceCount: 1
         groundBounceYVelocityPercent: 18
-        wallPushback: 0, 100
+        wallPushback: Val(100)
         damageEffect: 2, s32'CAL_SPHitEff_Long'
         ignorePushback: 1
         upon: (HIT)
@@ -7717,17 +7740,17 @@ beginState: s32'Warp_D'
         endUpon: 
         gotoLabelUpon: (TOUCH_GROUND), s32'Landing'
     endUpon: 
-    sprite: s32'cal406_00', 2
+    sprite: s32'cal406_00', 1
     haltMomentum: 1
     callSubroutine: s32'cmnMuteki'
     uiBattleText: 6
-    sprite: s32'cal406_01', 2
+    sprite: s32'cal406_01', 1
     createObject: s32'cal_406_StatueSpawnEff', (PLAYER)
     smartRandomVoiceLine: s16'vCAL_ATKS_104', 100, s16'', 0, s16'', 0, s16'', 0
-    sprite: s32'cal406_02', 2
-    sprite: s32'cal406_03', 2
-    sprite: s32'cal406_04', 2
-    sprite: s32'cal406_05', 2
+    sprite: s32'cal406_02', 1
+    sprite: s32'cal406_03', 1
+    sprite: s32'cal406_04', 1
+    sprite: s32'cal406_05', 1
     sprite: s32'cal406_05', 8
     deactivateObjectByName: s32'cal_406_StatueSpawnEff'
     createObject: s32'cal_406_Eff_stf', (PLAYER)
@@ -7736,7 +7759,7 @@ beginState: s32'Warp_D'
     callSubroutine: s32'Warp_CollapseEff'
     sprite: s32'keep', 5
     attackEndDelay: 
-    sendSignalToAction: s32'cal_406_Eff_stf', (SIGNAL_A)
+    sendSignalToAction: s32'cal_406_Eff_stf', (SIGNAL0)
     sprite: s32'cal307_12', 1
     physicsXImpulse: -280000
     callSubroutine: s32'cmnExSkill_ColorEnd_S'
@@ -7935,7 +7958,7 @@ beginState: s32'Warp_Air_C'
         airHitEffect: (AIR_LAUNCH)
         hitAirPushbackX: 3000
         hitAirPushbackY: 26000
-        wallPushback: 0, 0
+        wallPushback: Val(0)
         hitstop: 12
         enemyHitstopAddition: 10, 0, 4
         attackThroughArmor: 1
@@ -7981,17 +8004,17 @@ beginState: s32'Warp_Air_C'
     haltMomentum: 1
     if: Mem(ActReg0)
         pushPositionY: 
-        Unknown310: 13, 22, 2, 21, 0, 85000
-        storeValueFromObject: (SELF), Mem(Tmp), (ENEMY), Mem(Dir)
-        ifOperation: (IS_NOT_EQUAL), Mem(Dir), Mem(Tmp)
-            setPositionX: 1515000
+        objectIfOperation: (IS_LESSER_OR_EQUAL), (ENEMY), Mem(BackWallDistance), Val(85000)
+            storeValueFromObject: (SELF), Mem(Tmp), (ENEMY), Mem(Dir)
+            ifOperation: (IS_NOT_EQUAL), Mem(Dir), Mem(Tmp)
+                setPositionX: 1515000
+            endIf: 
         endIf: 
-    endIf: 
-    else: 
-        moveToPosType: 22, 100
-        addPositionX: 150000
-    endElse: 
-    popPositionY: 
+        else: 
+            moveToPosType: 22, 100
+            addPositionX: 150000
+        endElse: 
+        popPositionY: 
     endIf: 
     else: 
         ifOperation: (IS_LESSER_OR_EQUAL), Mem(EnemyFrontDistance), Val(150000)
@@ -8055,7 +8078,7 @@ beginState: s32'Warp_Air_D'
         counterHitGroundBounceXVelocityPercent: 11
         attackThroughArmor: 1
         enemyHitstopAddition: 0, 0, 0
-        wallPushback: 0, 800
+        wallPushback: Val(800)
         isAirUnblockable: 0
         attackFrontDirection: 2
         damageEffect: 2, s32'CAL_SPHitEff_Long'
@@ -8103,20 +8126,20 @@ beginState: s32'Warp_Air_D'
     endIf: 
     attackEndDelay: 
     sprite: s32'cal020_05', 1
-    sendSignalToAction: s32'cal_406_Eff_stf', (SIGNAL_A)
+    sendSignalToAction: s32'cal_406_Eff_stf', (SIGNAL0)
     addPositionX: 350000
     setPositionY: 200000
-    Unknown310: 12, 23, 2, 17, 0, 1515000
-    Unknown310: 12, 22, 2, 17, 0, 1515000
-    setPositionX: 1415000
-    endIf: 
+    objectIfOperation: (IS_GREATER_OR_EQUAL), (SELF), Mem(PosX), Val(1515000)
+        objectIfOperation: (IS_GREATER_OR_EQUAL), (ENEMY), Mem(PosX), Val(1515000)
+            setPositionX: 1415000
+        endIf: 
     endIf: 
     else: 
-        Unknown310: 13, 23, 2, 17, 0, -1515000
-        Unknown310: 13, 22, 2, 17, 0, -1515000
-        setPositionX: 1415000
-    endIf: 
-    endIf: 
+        objectIfOperation: (IS_LESSER_OR_EQUAL), (SELF), Mem(PosX), Val(-1515000)
+            objectIfOperation: (IS_LESSER_OR_EQUAL), (ENEMY), Mem(PosX), Val(-1515000)
+                setPositionX: 1415000
+            endIf: 
+        endIf: 
     endElse: 
     callSubroutine: s32'cmnExSkill_ColorEnd_S'
     Unknown2050: 1
@@ -8187,7 +8210,7 @@ beginState: s32'Cal_Ougi'
             endElse: 
             if: Mem(ActReg0)
                 ifNot: Mem(ActReg1)
-                    Unknown963: 0, -10000
+                    modifyBravePointValue: Val(-10000)
                     callSubroutine: s32'cmn_Ougi_AttackRate2Init'
                 endIf: 
             endIf: 
@@ -8203,8 +8226,8 @@ beginState: s32'Cal_Ougi'
     superFreeze: 3, 119, 122, 122
     ignoreSuperFreezeFromAlly: 1
     spriteTimeAdd: 107
-    upon: 50
-        clearUpon: 50
+    upon: (SUPERFREEZE)
+        clearUpon: (SUPERFREEZE)
         upon: (BEFORE_EXIT)
             callSubroutine: s32'cmnOugi_ON_FINALIZE'
         endUpon: 
@@ -8214,7 +8237,7 @@ beginState: s32'Cal_Ougi'
         playAnimation: s32'cal430cs', 0
         playCameraAnimation: s32'cal430cs', 23, 0, 0
         Unknown374: 0
-        upon: (FRAME_STEP)
+        upon: (IDLING)
             ifOnFrame: Val(0)
                 setMotionBlurAmount: 0
                 Unknown2583: 4000, 0, 3, 180000, 38500, 2200
@@ -8265,7 +8288,7 @@ beginState: s32'Cal_Ougi'
         endUpon: 
     endUpon: 
     sprite: s32'cal430_03', 1
-    clearUpon: (FRAME_STEP)
+    clearUpon: (IDLING)
     callSubroutine: s32'cmnOugi_StartCutSceneEnd'
     createObject: s32'cal_430_SpawnEff', (PLAYER)
     sprite: s32'cal430_03', 3
@@ -8281,12 +8304,12 @@ beginState: s32'Cal_Ougi'
     sprite: s32'cal430_05ex', 3
     hit: 
     ignorePushback: 1
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOperation: (IS_GREATER_OR_EQUAL), Mem(EnemyDistanceX), Val(350000)
-            wallPushback: 0, -600
+            wallPushback: Val(-600)
         endIf: 
         else: 
-            wallPushback: 0, 200
+            wallPushback: Val(200)
         endElse: 
     endUpon: 
     sprite: s32'cal430_06', 3
@@ -8325,7 +8348,7 @@ beginState: s32'Cal_Ougi'
     sprite: s32'cal430_05', 3
     clearUpon: (HIT)
     clearUpon: 78
-    clearUpon: (FRAME_STEP)
+    clearUpon: (IDLING)
     hit: 
     damage: 500
     hitstop: 10
@@ -8337,7 +8360,7 @@ beginState: s32'Cal_Ougi'
     magnetismX: 0, 0, 0, 0, 0
     magnetismY: 0, 0, 0, 0, 0
     damageEffect: 2, s32'CAL_SPHitEff_Long'
-    wallPushback: 0, 0
+    wallPushback: Val(0)
     Unknown1048: 0
     ignorePushback: 0
     if: Mem(ActReg0)
@@ -8363,7 +8386,7 @@ beginState: s32'Cal_Ougi'
         endUpon: 
     endIf: 
     sprite: s32'cal430_06', 3
-    Unknown1302: 
+    counterhitAttackEndDelay: 
     sprite: s32'cal430_07', 3
     sprite: s32'cal430_08', 3
     sprite: s32'cal430_09', 3
@@ -8387,7 +8410,7 @@ beginState: s32'Cal_Kaihou'
         hitstop: 3
         hitAirPushbackX: 30000
         hitAirPushbackY: 10000
-        wallPushback: 0, 500
+        wallPushback: Val(500)
         groundHitEffect: (AIR_FACE_UP)
         airHitEffect: (AIR_FACE_UP)
         groundBounceXVelocityPercent: 30
@@ -8403,7 +8426,7 @@ beginState: s32'Cal_Kaihou'
                 groundHitEffect: (AIR_STRONG)
                 airHitEffect: (AIR_STRONG)
                 hitAirPushbackY: 4000
-                wallPushbackOnHit: 0, 2000
+                wallPushbackOnHit: Val(2000)
                 hitstunAmount: 100
                 attackHitPositionType: 1, 150000, 0
             endIf: 
@@ -8425,7 +8448,7 @@ beginState: s32'Cal_Kaihou'
         upon: 78
             clearUpon: 78
             if: Mem(ActReg0)
-                Unknown963: 0, -20000
+                modifyBravePointValue: Val(-20000)
                 callSubroutine: s32'cmn_Kaihou_AttackRate2Init'
             endIf: 
         endUpon: 
@@ -8442,8 +8465,8 @@ beginState: s32'Cal_Kaihou'
     superFreeze: 3, 119, 124, 124
     ignoreSuperFreezeFromAlly: 1
     spriteTimeAdd: 123
-    upon: 50
-        clearUpon: 50
+    upon: (SUPERFREEZE)
+        clearUpon: (SUPERFREEZE)
         upon: (BEFORE_EXIT)
             callSubroutine: s32'cmnKaihou_ON_FINALIZE'
         endUpon: 
@@ -8456,7 +8479,7 @@ beginState: s32'Cal_Kaihou'
         createObject: s32'cal_440_cs_Ray', (PLAYER)
         createObject: s32'cal_440_cs_Ray2', (PLAYER)
         Unknown374: 0
-        upon: (FRAME_STEP)
+        upon: (IDLING)
             ifOnFrame: Val(0)
                 setMotionBlurAmount: 0
                 Unknown2583: 31000, 0, 3, 97200, 75600, 21700
@@ -8511,7 +8534,7 @@ beginState: s32'Cal_Kaihou'
         endUpon: 
     endUpon: 
     sprite: s32'cal440_03', 1
-    clearUpon: (FRAME_STEP)
+    clearUpon: (IDLING)
     callSubroutine: s32'cmnKaihou_StartCutSceneEnd'
     createObject: s32'cal_440_AtkRay', (PLAYER)
     createObject: s32'cal_440_Gold_Matome', (PLAYER)
@@ -8569,7 +8592,7 @@ beginState: s32'Cal_Kaihou'
     endIf: 
     sprite: s32'cal440_08', 3
     ifNot: Mem(ActReg0)
-        Unknown1302: 
+        counterhitAttackEndDelay: 
     endIf: 
     clearUpon: (HIT)
     sprite: s32'cal440_06', 3
@@ -8588,8 +8611,8 @@ beginState: s32'Cal_Kaihou'
     sprite: s32'cal440_11', 3
     sprite: s32'cal440_12', 3
     sprite: s32'cal440_13', 3
-    sendSignalToAction: s32'cal_440_Gold_Matome', (SIGNAL_A)
-    sendSignalToAction: s32'cal_440_PPOverRay', (SIGNAL_A)
+    sendSignalToAction: s32'cal_440_Gold_Matome', (SIGNAL0)
+    sendSignalToAction: s32'cal_440_PPOverRay', (SIGNAL0)
     sprite: s32'cal440_14', 3
     sprite: s32'cal440_15', 3
     sprite: s32'cal440_16', 3
@@ -8623,13 +8646,13 @@ beginState: s32'Cal_Kaihou'
         playAnimation: s32'xxx_cal441cs', 0
         callSubroutine: s32'CAL441csDamage'
     endRunOnObject: 
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOnFrame: Val(0)
             fadeOutStart: 0, 1
             createObject: s32'cal_441_PPOverRay', (PLAYER)
             createObject: s32'cal_441_BG', (PLAYER)
             createObject: s32'cal_441_GoldCovered_Hide', (PLAYER)
-            sendSignalToAction: s32'cal_440_Gold', 24
+            sendSignalToAction: s32'cal_440_Gold', (SIGNAL1)
             deactivateObjectByName: s32'cal_440_PPOverRay'
             characterSfx: s32'cal_kaihou_01'
             Unknown2583: 31000, 0, 3, 89300, 75600, 3000
@@ -8702,9 +8725,9 @@ beginState: s32'Cal_Kaihou'
             voiceLine: s16'vCAL_ATKK_00_b'
         endIf: 
         ifOnFrame: Val(69)
-            sendSignalToAction: s32'cal_441_PPOverRay', (SIGNAL_A)
-            sendSignalToAction: s32'cal_441_BG', (SIGNAL_A)
-            sendSignalToAction: s32'cal_441_Statue', (SIGNAL_A)
+            sendSignalToAction: s32'cal_441_PPOverRay', (SIGNAL0)
+            sendSignalToAction: s32'cal_441_BG', (SIGNAL0)
+            sendSignalToAction: s32'cal_441_Statue', (SIGNAL0)
             deactivateObjectByName: s32'cal_441_GoldCovered_Front'
             deactivateObjectByName: s32'cal_441_GoldCovered_Hide'
             createObject: s32'cal_441_GroundGold', (PLAYER)
@@ -8859,7 +8882,7 @@ beginState: s32'Cal_Kaihou'
             killType: (NORMAL)
             ifOperation: (IS_LESSER_OR_EQUAL), Mem(FrontWallDistance), Val(500000)
                 setPositionX: 1000000
-                sendSignalToAction: s32'cal_440_Gold', 26
+                sendSignalToAction: s32'cal_440_Gold', (SIGNAL3)
             endIf: 
             cmnSfx: s32'SE_BTL_HitCritical'
             characterSfx: s32'cal_kaihou_03'
@@ -8885,9 +8908,9 @@ beginState: s32'Cal_Kaihou'
     deactivateObjectByName: s32'cal_441_BG'
     deactivateObjectByName: s32'cal_441_TwinkleLoop'
     deactivateObjectByName: s32'cal_441_GroundGold'
-    sendSignalToAction: s32'cal_441_WhiteOut02', (SIGNAL_A)
-    sendSignalToAction: s32'cal_441_PPOverRay', 24
-    sendSignalToAction: s32'cal_440_Gold', 25
+    sendSignalToAction: s32'cal_441_WhiteOut02', (SIGNAL0)
+    sendSignalToAction: s32'cal_441_PPOverRay', (SIGNAL1)
+    sendSignalToAction: s32'cal_440_Gold', (SIGNAL2)
     createObject: s32'cal_440_Statue', (PLAYER)
     runOnObject: (PREVIOUS)
         addPositionX: 300000
@@ -8912,7 +8935,7 @@ beginState: s32'Cal_Kaihou'
             resetGravity: 
             Unknown2050: 1
         endRunOnObject: 
-        sendSignalToAction: s32'cal_440_Gold_Matome', (SIGNAL_A)
+        sendSignalToAction: s32'cal_440_Gold_Matome', (SIGNAL0)
     endIf: 
     callSubroutine: s32'cmnLock_End_AtkInit'
     airHitEffect: (AIR_FACE_UP)
@@ -8942,7 +8965,7 @@ beginState: s32'RoundStart_Run'
         addPositionX: -1000000
         physicsXImpulse: 15000
     endUpon: 
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOperation: (IS_EQUAL), Mem(OnIdlingTime), Val(49)
             gotoLabelRequests: s32'end'
         endIf: 
@@ -8986,7 +9009,7 @@ beginState: s32'RoundStart_Jump'
         physicsYImpulse: 35000
         gotoLabelUpon: (TOUCH_GROUND), s32'Landing'
     endUpon: 
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOperation: (IS_EQUAL), Mem(OnIdlingTime), Val(80)
             gotoLabelRequests: s32'end'
         endIf: 
@@ -9021,7 +9044,7 @@ beginState: s32'RoundStart_Fall'
         setGravity: 1400
         gotoLabelUpon: (TOUCH_GROUND), s32'Landing'
     endUpon: 
-    upon: (FRAME_STEP)
+    upon: (IDLING)
         ifOperation: (IS_EQUAL), Mem(OnIdlingTime), Val(80)
             gotoLabelRequests: s32'end'
         endIf: 
@@ -9080,23 +9103,23 @@ beginState: s32'RoundStart_Performance'
     sprite: s32'cal400_11', 2
     sprite: s32'cal400_11', 1
     createObject: s32'cal_400_Eff_nee', (PLAYER)
-    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL_A)
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL0)
     deactivateObjectByName: s32'cal_400_SwitchSmokeEff'
     sprite: s32'cal400_11', 1
-    sendSignalToAction: s32'cal_400_Eff_nee', 24
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL1)
     sprite: s32'cal400_11', 60
     sprite: s32'cal400_12', 5
-    sendSignalToAction: s32'cal_400_Eff_nee', 30
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL7)
     runOnObject: (PREVIOUS)
         setSpriteTime: 5, Mem(Tmp)
     endRunOnObject: 
     sprite: s32'cal400_13', 5
-    sendSignalToAction: s32'cal_400_Eff_nee', 31
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL8)
     runOnObject: (PREVIOUS)
         setSpriteTime: 5, Mem(Tmp)
     endRunOnObject: 
     sprite: s32'cal400_14', 3
-    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL_B)
+    sendSignalToAction: s32'cal_400_Eff_nee', (SIGNAL9)
     sprite: s32'cal400_15', 3
     sprite: s32'cal400_16', 3
     sprite: s32'cal400_17', 3
@@ -9240,6 +9263,11 @@ beginState: s32'CmnActStandTurn'
         endIf: 
         if: Mem(PlayerVal1)
             storeValue: Mem(ActReg7), Val(11)
+        endIf: 
+    endIf: 
+    ifPlayerCharacter: s16'ksh'
+        if: Mem(PlayerVal0)
+            storeValue: Mem(ActReg7), Val(508)
         endIf: 
     endIf: 
     gotoIfOperation: s32'438_A', (IS_EQUAL), Mem(ActReg7), Val(10)
@@ -9790,6 +9818,26 @@ beginState: s32'CmnActMidGuardLoop'
             storeValue: Mem(ActReg7), Val(41)
         endIf: 
     endIf: 
+    ifPlayerCharacter: s16'ksh'
+        if: Mem(PlayerVal0)
+            addWhiffCancelOption: s32'Dodge_Dragon'
+            storeValue: Mem(ActReg7), Val(505)
+            checkLastStateName: s32'CmnActHighGuardLoop'
+            if: Mem(Tmp)
+                storeValue: Mem(ActReg6), Val(1)
+            endIf: 
+            storeValue: Mem(ActReg7), Val(505)
+            checkLastStateName: s32'CmnActMidGuardEnd'
+            if: Mem(Tmp)
+                storeValue: Mem(ActReg6), Val(1)
+            endIf: 
+            storeValue: Mem(ActReg7), Val(505)
+            checkLastStateName: s32'CmnActCrouchGuardLoop'
+            if: Mem(Tmp)
+                storeValue: Mem(ActReg6), Val(1)
+            endIf: 
+        endIf: 
+    endIf: 
     enableWhiffCancel: 1
     addWhiffCancelOption: s32'CmnActDodge'
     addWhiffCancelOption: s32'CmnActEvasivemove'
@@ -9885,6 +9933,12 @@ beginState: s32'CmnActMidGuardEnd'
             storeValue: Mem(ActReg7), Val(41)
         endIf: 
     endIf: 
+    ifPlayerCharacter: s16'ksh'
+        if: Mem(PlayerVal0)
+            addWhiffCancelOption: s32'Dodge_Dragon'
+            storeValue: Mem(ActReg7), Val(505)
+        endIf: 
+    endIf: 
     enableWhiffCancel: 1
     addWhiffCancelOption: s32'CmnActDodge'
     addWhiffCancelOption: s32'CmnActEvasivemove'
@@ -9913,6 +9967,26 @@ beginState: s32'CmnActHighGuardLoop'
     ifPlayerCharacter: s16'nrm'
         if: Mem(PlayerVal0)
             storeValue: Mem(ActReg7), Val(41)
+        endIf: 
+    endIf: 
+    ifPlayerCharacter: s16'ksh'
+        if: Mem(PlayerVal0)
+            addWhiffCancelOption: s32'Dodge_Dragon'
+            storeValue: Mem(ActReg7), Val(505)
+            checkLastStateName: s32'CmnActHighGuardLoop'
+            if: Mem(Tmp)
+                onSpriteChange: s32'xxx040_04'
+            endIf: 
+            storeValue: Mem(ActReg7), Val(505)
+            checkLastStateName: s32'CmnActMidGuardEnd'
+            if: Mem(Tmp)
+                onSpriteChange: s32'xxx040_04'
+            endIf: 
+            storeValue: Mem(ActReg7), Val(505)
+            checkLastStateName: s32'CmnActCrouchGuardLoop'
+            if: Mem(Tmp)
+                onSpriteChange: s32'xxx040_04'
+            endIf: 
         endIf: 
     endIf: 
     enableWhiffCancel: 1
@@ -10010,6 +10084,12 @@ beginState: s32'CmnActHighGuardEnd'
             storeValue: Mem(ActReg7), Val(41)
         endIf: 
     endIf: 
+    ifPlayerCharacter: s16'ksh'
+        if: Mem(PlayerVal0)
+            addWhiffCancelOption: s32'Dodge_Dragon'
+            storeValue: Mem(ActReg7), Val(505)
+        endIf: 
+    endIf: 
     enableWhiffCancel: 1
     addWhiffCancelOption: s32'CmnActDodge'
     addWhiffCancelOption: s32'CmnActEvasivemove'
@@ -10035,6 +10115,26 @@ beginState: s32'CmnActHighGuardEnd'
 endState: 
 
 beginState: s32'CmnActCrouchGuardLoop'
+    ifPlayerCharacter: s16'ksh'
+        if: Mem(PlayerVal0)
+            addWhiffCancelOption: s32'Dodge_Dragon'
+            storeValue: Mem(ActReg7), Val(505)
+            checkLastStateName: s32'CmnActHighGuardLoop'
+            if: Mem(Tmp)
+                onSpriteChange: s32'xxx040_04'
+            endIf: 
+            storeValue: Mem(ActReg7), Val(505)
+            checkLastStateName: s32'CmnActMidGuardEnd'
+            if: Mem(Tmp)
+                onSpriteChange: s32'xxx040_04'
+            endIf: 
+            storeValue: Mem(ActReg7), Val(505)
+            checkLastStateName: s32'CmnActCrouchGuardLoop'
+            if: Mem(Tmp)
+                onSpriteChange: s32'xxx040_04'
+            endIf: 
+        endIf: 
+    endIf: 
     enableWhiffCancel: 1
     addWhiffCancelOption: s32'CmnActDodge'
     addWhiffCancelOption: s32'CmnActEvasivemove'
@@ -10097,6 +10197,12 @@ beginState: s32'CmnActCrouchGuardLoop'
 endState: 
 
 beginState: s32'CmnActCrouchGuardEnd'
+    ifPlayerCharacter: s16'ksh'
+        if: Mem(PlayerVal0)
+            addWhiffCancelOption: s32'Dodge_Dragon'
+            storeValue: Mem(ActReg7), Val(505)
+        endIf: 
+    endIf: 
     enableWhiffCancel: 1
     addWhiffCancelOption: s32'CmnActDodge'
     addWhiffCancelOption: s32'CmnActEvasivemove'
@@ -10371,7 +10477,7 @@ beginState: s32'CmnActLockReject'
     exitState: 
     beginLabel: s32'Osoi'
     sprite: s32'xxx080_07', 2
-    physicsXImpulse: -5000
+    physicsXImpulse: -45000
     velocityXPercentEachFrame: 90
     attackEndDelay: 
     sprite: s32'xxx080_08', 3
